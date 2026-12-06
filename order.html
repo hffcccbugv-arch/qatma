@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     صفحة الأوردر — مطعم قطمة
-     بتعرض السلة اللي اتعملت من صفحة المنيو، وتحسب الإجمالي،
-     وتاخد بيانات العميل، وبعدين تفتح واتساب برسالة الطلب جاهزة.
+     الصفحة: الأوردر
+     المسؤول: يوسف الناظر
+     الملفات: css/base.css + css/order.css + js/order.js
+     ----------------------------------------------------------
+     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
      ========================================================== -->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الأوردر | مطعم قطمة</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/order.css">
 </head>
 <body>
 
@@ -84,7 +87,7 @@
           <textarea id="notes" rows="2" placeholder="مثلاً: من غير بصل"></textarea>
         </div>
 
-        <!-- زرار تأكيد الطلب: بينادي دالة submitOrder في js/cart.js -->
+        <!-- زرار تأكيد الطلب: بينادي دالة submitOrder في js/order.js -->
         <button class="btn btn-primary" style="width:100%;" onclick="submitOrder()">ابعت الأوردر على واتساب</button>
         <p class="empty-note" style="margin-top:10px; font-size:13px;">
           لما تدوس، هيتفتح واتساب برسالة فيها طلبك، وانت تبعت الرسالة للمطعم.
@@ -119,10 +122,11 @@
           </p>
         </div>
       </div>
-      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.<br>
+        الصفحة دي من عمل: <span class="page-owner">يوسف الناظر</span></p>
     </div>
   </footer>
 
-  <script src="js/cart.js"></script>
+  <script src="js/order.js"></script>
 </body>
 </html>
