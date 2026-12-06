@@ -1,0 +1,21 @@
+/* ==========================================================
+   الملف: css/orders.css
+   المسؤول: مازن محمد رشاد
+   ----------------------------------------------------------
+   تنسيق صفحة "الطلبات المحفوظة" بس: كارت لكل طلب.
+   ========================================================== */
+
+/* ---------- ١) كارت الطلب ---------- */
+.order-record {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  background: var(--paper);
+}
+
+.order-record h3 { font-size: 17px; margin-bottom: 4px; }
+.order-record p { font-size: 14px; color: var(--muted); }
+
+/* ---------- ٢) زرار المسح ---------- */
+.clear-btn { margin-top: 16px; }
