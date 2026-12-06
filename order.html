@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     صفحة الأوردر — مطعم قطمة
+     بتعرض السلة اللي اتعملت من صفحة المنيو، وتحسب الإجمالي،
+     وتاخد بيانات العميل، وبعدين تفتح واتساب برسالة الطلب جاهزة.
+     ========================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأوردر | مطعم قطمة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">ق</span>
+        <span>قطمة</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="menu.html">المنيو</a>
+        <a class="active" href="order.html">الأوردر <span id="cart-count"></span></a>
+        <a href="about.html">عن المطعم</a>
+      </nav>
+      <a class="header-phone" dir="ltr" href="tel:+201001234567">0100 123 4567</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="page-head">
+      <h1>الأوردر</h1>
+      <p>راجع طلبك، اكتب بياناتك، وابعت الأوردر على واتساب في خطوة واحدة.</p>
+    </div>
+
+    <div class="order-layout">
+
+      <!-- ===== العمود الأول: السلة (بيترسم بالجافاسكريبت) ===== -->
+      <section class="card">
+        <h2>السلة</h2>
+        <div id="cart-box">
+          <!-- الجافاسكريبت بيحط هنا سطور السلة -->
+        </div>
+        <div class="total-row">
+          <span>الإجمالي</span>
+          <span><span id="cart-total">0</span> جنيه</span>
+        </div>
+        <p class="empty-note" style="margin-top:10px;">التوصيل بيتحدد حسب المنطقة وقت التأكيد.</p>
+      </section>
+
+      <!-- ===== العمود الثاني: بيانات العميل ===== -->
+      <section class="card">
+        <h2>بياناتك</h2>
+
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" type="text" placeholder="اسمك إيه؟">
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" type="tel" placeholder="01xxxxxxxxx">
+        </div>
+
+        <div class="field">
+          <label for="type">نوع الطلب</label>
+          <select id="type">
+            <option value="توصيل">توصيل للبيت</option>
+            <option value="استلام">استلام من المطعم</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="address">العنوان (لو توصيل)</label>
+          <textarea id="address" rows="2" placeholder="الشارع والعلامة المميزة"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="notes">ملاحظات</label>
+          <textarea id="notes" rows="2" placeholder="مثلاً: من غير بصل"></textarea>
+        </div>
+
+        <!-- زرار تأكيد الطلب: بينادي دالة submitOrder في js/cart.js -->
+        <button class="btn btn-primary" style="width:100%;" onclick="submitOrder()">ابعت الأوردر على واتساب</button>
+        <p class="empty-note" style="margin-top:10px; font-size:13px;">
+          لما تدوس، هيتفتح واتساب برسالة فيها طلبك، وانت تبعت الرسالة للمطعم.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>قطمة</h4>
+          <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتحضّر بعد الطلب.</p>
+        </div>
+        <div>
+          <h4>الصفحات</h4>
+          <p>
+            <a href="index.html">الرئيسية</a><br>
+            <a href="menu.html">المنيو</a><br>
+            <a href="order.html">الأوردر</a><br>
+            <a href="about.html">عن المطعم</a>
+          </p>
+        </div>
+        <div>
+          <h4>تواصل</h4>
+          <p>
+            <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
+            <a href="orders.html">الطلبات المحفوظة (لوحة التحكم)</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>
