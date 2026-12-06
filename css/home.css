@@ -22,7 +22,7 @@
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--olive);
-  background: rgba(70, 88, 58, 0.1);
+  background: var(--soft);
   padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 18px;
@@ -65,7 +65,7 @@
 .feature-icon {
   width: 44px; height: 44px;
   border-radius: 12px;
-  background: rgba(185, 59, 33, 0.1);
+  background: var(--soft);
   color: var(--primary);
   display: grid; place-items: center;
   margin-bottom: 14px;
@@ -91,9 +91,9 @@
 
 .dish-top { height: 120px; display: grid; place-items: center; }
 
-.dish-top.tomato { background: #f6e0d8; }
-.dish-top.olive  { background: #e6ebdd; }
-.dish-top.gold   { background: #f7ecd6; }
+.dish-top.tomato { background: #eaf1ee; }
+.dish-top.olive  { background: #eef1ea; }
+.dish-top.gold   { background: #f3efe4; }
 
 .dish-body { padding: 20px; }
 .dish-body h3 { font-size: 20px; margin-bottom: 4px; }
@@ -102,9 +102,9 @@
 /* ---------- ٤) شريط العرض ---------- */
 .offer {
   margin: 60px auto;
-  background: var(--olive);
-  color: #f6f1e6;
-  border-radius: 24px;
+  background: var(--primary);
+  color: #f2f7f5;
+  border-radius: var(--radius);
   padding: 34px 30px;
   display: flex;
   align-items: center;
@@ -120,7 +120,7 @@
   background: rgba(255, 255, 255, 0.14);
   border: 1px dashed rgba(255, 255, 255, 0.5);
   padding: 10px 18px;
-  border-radius: 12px;
+  border-radius: 8px;
   font-weight: 800;
   letter-spacing: 1px;
 }
