@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     الصفحة الرئيسية — مطعم قطمة
+     الصفحة متقسّمة لأقسام، كل قسم مكتوب فوقه تعليق يوضّح وظيفته
+     ========================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- ١) بيانات الصفحة: الترميز والعنوان اللي يظهر في تاب المتصفح -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قطمة | مشويات ومأكولات مصرية في الإسماعيلية</title>
+  <meta name="description" content="قطمة مطعم مشويات ومأكولات مصرية في الإسماعيلية. اطلب أونلاين أو كلمنا للتوصيل.">
+  <!-- ٢) ملف التنسيق الوحيد للموقع -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== الهيدر: اللوجو + روابط الصفحات + رقم التليفون ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">ق</span>
+        <span>قطمة</span>
+      </a>
+      <nav class="nav">
+        <a class="active" href="index.html">الرئيسية</a>
+        <a href="menu.html">المنيو</a>
+        <a href="order.html">الأوردر</a>
+        <a href="about.html">عن المطعم</a>
+      </nav>
+      <a class="header-phone" dir="ltr" href="tel:+201001234567">0100 123 4567</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== قسم الترحيب: العنوان الرئيسي + زرارين + رسمة الطبق ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">مطعم مصري · الإسماعيلية</span>
+          <h1>أكل بيتي على الفحم،<br><span>وصل لباب بيتك</span></h1>
+          <p>
+            كل حاجة في قطمة بتتحضّر بعد ما تطلب، مش معمولة قبلها. مشويات على الفحم،
+            ساندوتشات طازة، وأسعار على قد الإيد.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="menu.html">اطلب من المنيو</a>
+            <a class="btn btn-outline" href="about.html">عنواننا ومواعيدنا</a>
+          </div>
+          <p class="hero-note">توصيل داخل الإسماعيلية · من ١٢ الظهر لحد ٢ بعد نص الليل</p>
+        </div>
+
+        <!-- رسمة الطبق: SVG يعني رسمة بالأكواد، مش صورة -->
+        <div class="hero-art">
+          <svg viewBox="0 0 420 420" width="380" height="380" role="img" aria-label="طبق مشويات على الفحم">
+            <circle cx="210" cy="220" r="165" fill="#fffdf8" stroke="#e6dbc8" stroke-width="3"/>
+            <circle cx="210" cy="220" r="126" fill="none" stroke="#e6dbc8" stroke-width="2" stroke-dasharray="6 8"/>
+            <!-- سيخين كباب -->
+            <line x1="118" y1="286" x2="302" y2="168" stroke="#8f2c18" stroke-width="7" stroke-linecap="round"/>
+            <line x1="118" y1="238" x2="302" y2="120" stroke="#8f2c18" stroke-width="7" stroke-linecap="round"/>
+            <!-- قطع اللحم على الأسياخ -->
+            <g fill="#b93b21">
+              <rect x="146" y="246" width="44" height="26" rx="9" transform="rotate(-32 168 259)"/>
+              <rect x="188" y="219" width="44" height="26" rx="9" transform="rotate(-32 210 232)"/>
+              <rect x="230" y="192" width="44" height="26" rx="9" transform="rotate(-32 252 205)"/>
+              <rect x="146" y="198" width="44" height="26" rx="9" transform="rotate(-32 168 211)"/>
+              <rect x="188" y="171" width="44" height="26" rx="9" transform="rotate(-32 210 184)"/>
+              <rect x="230" y="144" width="44" height="26" rx="9" transform="rotate(-32 252 157)"/>
+            </g>
+            <!-- قطعة ليمون -->
+            <circle cx="288" cy="268" r="26" fill="#d9a54a"/>
+            <circle cx="288" cy="268" r="16" fill="#f7ecd6"/>
+            <!-- ورق أخضر -->
+            <path d="M128 300c-14-16-6-38 14-40 6 16-2 32-14 40z" fill="#46583a"/>
+            <path d="M156 306c-4-18 10-34 30-30-2 16-14 28-30 30z" fill="#5c7250"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== قسم المميزات: ٣ كروت قصيرة ===== -->
+    <section class="features">
+      <div class="container features-grid">
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0c0-2 1-3.5 2.5-4.5 0 2 .5 3 1.5 3.5C9.5 8 10 5 12 2z"/></svg>
+          </div>
+          <h3>على الفحم بجد</h3>
+          <p>المشويات كلها بتتحضّر وقت الطلب على الفحم، مش متعمولة قبلها بساعتين.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>توصيل في ٢٥ دقيقة</h3>
+          <p>أوردرات وسط الإسماعيلية بتوصل في حدود ٢٥ دقيقة، والباقي بنكلمك نقولك الميعاد.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12.5 12.5 3H20v7.5L10.5 20z"/><circle cx="16.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>أسعار على قد الإيد</h3>
+          <p>وجبة كاملة تبدأ من ١٤٠ جنيه، وساندوتشات من ٤٥ جنيه، من غير أي رسوم مخفية.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== قسم الأطباق المشهورة: ٣ كروت ===== -->
+    <section class="visit">
+      <div class="container">
+        <div class="section-head">
+          <h2>أشهر حاجة عندنا</h2>
+          <p>تلات أطباق بيطلبهم معظم الناس، جرّبهم وانت تعرف ليه.</p>
+        </div>
+
+        <div class="dishes">
+          <article class="dish-card">
+            <div class="dish-top tomato">
+              <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#b93b21" stroke-width="2.6" stroke-linecap="round"><path d="M7 22h34a17 17 0 0 1-34 0z"/><path d="M17 14c0-3 4-3 4-6M24 14c0-3 4-3 4-6M31 14c0-3 4-3 4-6"/></svg>
+            </div>
+            <div class="dish-body">
+              <h3>كفتة مشوية</h3>
+              <p>لحمة مفرومة بالتوابل، على الفحم، ومعاها طحينة وسلطة.</p>
+              <span class="price">180 <small>جنيه</small></span>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top olive">
+              <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#46583a" stroke-width="2.6" stroke-linecap="round"><path d="M7 22h34a17 17 0 0 1-34 0z"/><path d="M17 14c0-3 4-3 4-6M24 14c0-3 4-3 4-6M31 14c0-3 4-3 4-6"/></svg>
+            </div>
+            <div class="dish-body">
+              <h3>شيش طاووق</h3>
+              <p>صدور فراخ متبلة بالزبادي والليمون، مع بطاطس مقلية.</p>
+              <span class="price">190 <small>جنيه</small></span>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <div class="dish-top gold">
+              <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#b98a2e" stroke-width="2.6" stroke-linecap="round"><path d="M7 22h34a17 17 0 0 1-34 0z"/><path d="M17 14c0-3 4-3 4-6M24 14c0-3 4-3 4-6M31 14c0-3 4-3 4-6"/></svg>
+            </div>
+            <div class="dish-body">
+              <h3>شاورما فراخ</h3>
+              <p>عيش بلدي طازة، شاورما فراخ، طحينة ومخلل.</p>
+              <span class="price">95 <small>جنيه</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== شريط العرض الأسبوعي ===== -->
+    <section class="container">
+      <div class="offer">
+        <div>
+          <h2>عرض الأسبوع: قطمتين مشويات</h2>
+          <p>وجبتين مشويات + ٢ مشروب بـ ٣٢٠ جنيه بدل ٣٨٠. العرض ساري لحد آخر الأسبوع.</p>
+        </div>
+        <span class="offer-code">كود: قطمتين</span>
+      </div>
+    </section>
+
+    <!-- ===== قسم الزيارة: العنوان والمواعيد والتليفون ===== -->
+    <section class="visit">
+      <div class="container">
+        <div class="section-head">
+          <h2>تعالى لنا أو كلمنا</h2>
+          <p>احنا في قلب الإسماعيلية، والتليفون مفتوح على طول.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-card">
+            <h3>العنوان</h3>
+            <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية.</p>
+          </div>
+          <div class="visit-card">
+            <h3>المواعيد</h3>
+            <p>كل يوم من ١٢ الظهر لحد ٢ بعد نص الليل، بما فيهم الجمعة.</p>
+          </div>
+          <div class="visit-card">
+            <h3>كلمنا</h3>
+            <p>0100 123 4567<br>أو اطلب من <a href="menu.html">المنيو</a> على طول.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>قطمة</h4>
+          <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتحضّر بعد الطلب.</p>
+        </div>
+        <div>
+          <h4>الصفحات</h4>
+          <p>
+            <a href="index.html">الرئيسية</a><br>
+            <a href="menu.html">المنيو</a><br>
+            <a href="order.html">الأوردر</a><br>
+            <a href="about.html">عن المطعم</a>
+          </p>
+        </div>
+        <div>
+          <h4>تواصل</h4>
+          <p>
+            <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
+            <a href="orders.html">الطلبات المحفوظة (لوحة التحكم)</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- ملف الجافاسكريبت: بيتحمّل في آخر الصفحة عشان ما يعطّلش التحميل -->
+  <script src="js/cart.js"></script>
+</body>
+</html>
