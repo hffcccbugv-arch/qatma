@@ -33,7 +33,7 @@ document.getElementById('submitRating').addEventListener('click', function () {
 document.getElementById('complaintForm').addEventListener('submit', function (event) {
   event.preventDefault();
   document.getElementById('complaintFeedback').textContent =
-    'Thank you for your message. This is a demo form and does not send messages. Please call 0100 123 4567 to contact us.';
+    'Thank you for your message. This is a demo form and does not send messages. Please call 01270781980 to contact us.';
   event.target.reset();
 });
 

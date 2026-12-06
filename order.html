@@ -1,104 +1,126 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     Page: Order online
-     Owner: Ziad / زياد
-     Files: css/base.css + css/order + js/order.js
+     الصفحة: أوردر أونلاين
+     المسؤول: زياد
+     الملفات: css/base.css + css/order + js/order.js
      ========================================================== -->
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101a2b">
-  <title>Order online — Qatmah</title>
+  <meta name="theme-color" content="#152136">
+  <title>أوردر أونلاين | قطمة</title>
+  <meta name="description" content="اطلب من مطعم قطمة أونلاين: اختار الأطباق، ظبط الكميات، وابعت طلبك على واتساب.">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="قطمة">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="أوردر أونلاين من قطمة">
+  <meta property="og:description" content="اطلب من مطعم قطمة أونلاين: اختار الأطباق، ظبط الكميات، وابعت طلبك على واتساب.">
+  <meta property="og:image" content="https://hffcccbugv-arch.github.io/qatma/icons/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://hffcccbugv-arch.github.io/qatma/order.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="أوردر أونلاين من قطمة">
+  <meta name="twitter:description" content="اطلب من مطعم قطمة أونلاين: اختار الأطباق، ظبط الكميات، وابعت طلبك على واتساب.">
+  <meta name="twitter:image" content="https://hffcccbugv-arch.github.io/qatma/icons/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/order.css">
 </head>
 <body>
-  <div class="announcement"><span class="announcement-dot"></span> GOOD FOOD, GOOD MOOD <span class="announcement-sep">✳</span> MADE FRESH EVERY DAY</div>
+  <div class="announcement"><span class="announcement-dot"></span> أكل حلو ومزاج أحلى <span class="announcement-sep">✳</span> بيتعمل طازة كل يوم</div>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Qatmah home">
-      <span class="brand-symbol">q<span>.</span></span>
-      <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
+    <a class="brand" href="index.html" aria-label="قطمة">
+      <img class="brand-symbol" src="icons/logo.svg" alt="" width="43" height="43">
+      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
     </a>
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">☰</button>
     <nav class="main-nav" id="mainNav">
-      <a href="index.html">Home</a>
-      <a href="menu.html">Menu</a>
-      <a href="order.html">Order online</a>
-      <a href="about.html">Our story</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html">الرئيسية</a>
+      <a href="menu.html">المنيو</a>
+      <a href="order.html">أوردر أونلاين</a>
+      <a href="about.html#reservation">احجز طاولتك</a>
+      <a href="contact.html">كلمنا والتقييم</a>
     </nav>
-    <button class="header-cart" id="openCart"><span class="bag-icon">▱</span><span>My bag</span><b id="headerCartCount">0</b></button>
+    <button class="header-cart" id="openCart"><span class="bag-icon">▱</span><span>السلة</span><b id="headerCartCount">0</b></button>
   </header>
 
   <main>
     <section class="delivery-section section-pad" id="delivery">
       <div class="delivery-heading">
-        <div><div class="eyebrow"><span></span> YOUR FAVOURITES, AT YOUR DOOR</div><h2>Order <em>Delivery.</em></h2><p>Choose your favourites, adjust quantities, and add them to your bag.</p></div>
-        <div class="delivery-badge"><span>✳</span><b>GOOD FOOD<br>ON THE WAY</b></div>
+        <div><div class="eyebrow"><span></span> أكلك المفضل لحد باب البيت</div><h2>أوردر <em>دليفري.</em></h2><p>اختار الأطباق، ظبط الكميات، وضيفها للسلة.</p></div>
+        <div class="delivery-badge"><span>✳</span><b>أكل حلو<br>في السكة</b></div>
       </div>
-      <div class="category-tabs" id="categoryTabs" aria-label="Menu categories"></div>
+      <div class="category-tabs" id="categoryTabs" aria-label="أقسام المنيو"></div>
       <div class="delivery-grid" id="deliveryGrid"></div>
-      <div class="delivery-foot"><span>✳</span> YOUR ORDER, YOUR WAY. ADD A LITTLE EXTRA OF WHAT YOU LOVE.</div>
+      <div class="delivery-foot"><span>✳</span> طلبك على مزاجك. زوّد شوية من اللي بتحبه.</div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-main">
       <a class="brand brand-footer" href="index.html">
-        <span class="brand-symbol">q<span>.</span></span>
-        <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
+        <img class="brand-symbol" src="icons/logo.svg" alt="" width="43" height="43">
+        <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
       </a>
       <p>
-        Good food. Better moments.<br>That's the Qatmah way.<br>
-        <a href="https://wa.me/201001234567">WhatsApp</a> ·
-        <a href="https://www.facebook.com/">Facebook</a> ·
-        <a href="https://www.instagram.com/">Instagram</a> ·
-        <a href="tel:+201001234567">0100 123 4567</a>
+        أكل حلو. لحظات أحلى.<br>دي طريقة قطمة.<br>
+        <a href="https://wa.me/201270781980">واتساب</a> ·
+        <a href="https://www.facebook.com/">فيسبوك</a> ·
+        <a href="https://www.instagram.com/">انستجرام</a> ·
+        <a dir="ltr" href="tel:+201270781980">01270781980</a>
       </p>
       <div class="footer-nav">
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="order.html">Order online</a>
-        <a href="about.html">Our story</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html">الرئيسية</a>
+        <a href="menu.html">المنيو</a>
+        <a href="order.html">أوردر أونلاين</a>
+        <a href="about.html#reservation">احجز طاولتك</a>
+        <a href="contact.html">كلمنا والتقييم</a>
+        <a href="contact.html#feedback">الشكاوى والاقتراحات</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Qatmah. All rights reserved.</span>
-      <span>MADE FOR GOOD MOMENTS <b>✳</b></span>
+      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
+      <span>بيتعمل بحب <b>✳</b></span>
     </div>
   </footer>
+
+  <!-- زرار واتساب ثابت في الركن -->
+  <a class="wa-float" href="https://wa.me/201270781980?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%82%D8%B7%D9%85%D8%A9" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">واتساب</a>
   <div class="drawer-shade" id="drawerShade"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Your shopping bag">
-    <div class="drawer-head"><div><span class="eyebrow"><span></span> YOUR ORDER</span><h3>Your bag <small id="drawerCount">0 items</small></h3></div><button class="close-button" id="closeCart" aria-label="Close bag">×</button></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة الطلب">
+    <div class="drawer-head"><div><span class="eyebrow"><span></span> طلبك</span><h3>السلة <small id="drawerCount">٠ صنف</small></h3></div><button class="close-button" id="closeCart" aria-label="اقفل السلة">×</button></div>
     <div class="drawer-items" id="cartItems"></div>
     <div class="drawer-summary">
-      <div class="summary-row"><span>Subtotal</span><b id="subtotal">EGP 0</b></div>
-      <div class="summary-row"><span>Delivery fee</span><b id="deliveryFee">EGP 35</b></div>
-      <div class="summary-row summary-total"><span>Total</span><b id="grandTotal">EGP 35</b></div>
-      <small>Delivery fee is a sample amount and can be changed.</small>
-      <button class="button button-dark button-full" id="goCheckout">Continue to details <span>↗</span></button>
+      <div class="summary-row"><span>المجموع</span><b id="subtotal">٠ ج.م</b></div>
+      <div class="summary-row"><span>التوصيل</span><b id="deliveryFee">٣٥ ج.م</b></div>
+      <div class="summary-row summary-total"><span>الإجمالي</span><b id="grandTotal">٣٥ ج.م</b></div>
+      <small>سعر التوصيل مبلغ تجريبي وبيتغير.</small>
+      <button class="button button-dark button-full" id="goCheckout">كمّل بياناتك <span>↗</span></button>
     </div>
   </aside>
 
   <div class="checkout-shade" id="checkoutShade">
     <form class="checkout-panel" id="checkoutForm">
       <button type="button" class="close-button checkout-close" id="closeCheckout">×</button>
-      <div class="eyebrow"><span></span> FINAL STEP</div><h3>Where should we<br><em>bring the good stuff?</em></h3>
-      <p class="checkout-lead">Add your contact details and delivery address.</p>
-      <label>Full name<input name="name" required placeholder="Your full name"></label>
-      <label>Phone number<input name="phone" type="tel" required placeholder="01xxxxxxxxx"></label>
-      <label>Delivery address<textarea name="address" rows="2" required placeholder="Street, area, building, floor..."></textarea></label>
-      <label>Extra notes <span class="optional">(optional)</span><textarea name="notes" rows="2" placeholder="Landmark or anything we should know"></textarea></label>
-      <div class="order-review"><div class="summary-row"><span>Items subtotal</span><b id="checkoutSubtotal">EGP 0</b></div><div class="summary-row"><span>Delivery</span><b id="checkoutDelivery">EGP 35</b></div><div class="summary-row summary-total"><span>Total to pay</span><b id="checkoutGrandTotal">EGP 35</b></div></div>
-      <button class="button button-dark button-full" type="submit">Confirm my order <span>↗</span></button>
+      <div class="eyebrow"><span></span> آخر خطوة</div><h3>نوصّلهولك<br><em>فين؟</em></h3>
+      <p class="checkout-lead">اكتب بياناتك وعنوان التوصيل.</p>
+      <label>الاسم<input name="name" required placeholder="اسمك بالكامل"></label>
+      <label>رقم الموبايل<input name="phone" type="tel" required placeholder="01xxxxxxxxx"></label>
+      <label>العنوان<textarea name="address" rows="2" required placeholder="الشارع، المنطقة، رقم العمارة، الدور..."></textarea></label>
+      <label>ملاحظات <span class="optional">(اختياري)</span><textarea name="notes" rows="2" placeholder="علامة مميزة أو أي حاجة لازم نعرفها"></textarea></label>
+      <div class="order-review"><div class="summary-row"><span>مجموع الأصناف</span><b id="checkoutSubtotal">٠ ج.م</b></div><div class="summary-row"><span>التوصيل</span><b id="checkoutDelivery">٣٥ ج.م</b></div><div class="summary-row summary-total"><span>الإجمالي</span><b id="checkoutGrandTotal">٣٥ ج.م</b></div></div>
+      <button class="button button-dark button-full" type="submit">أكد الطلب <span>↗</span></button>
       <div class="form-feedback" id="checkoutFeedback" role="status"></div>
-      <small class="demo-disclaimer">Demo checkout: this website shows a confirmation only. It does not send orders or take payments.</small>
+      <small class="demo-disclaimer">الطلب بيفتح واتساب برسالة فيها كل التفاصيل، والمطعم هو اللي بيأكد.</small>
     </form>
   </div>
   <div class="toast" id="toast" role="status"></div>

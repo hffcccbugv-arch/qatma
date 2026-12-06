@@ -13,11 +13,20 @@ var pages = [
 
 var index = 0;
 
+function preloadNext() {
+  if (index + 2 < pages.length) {
+    new Image().src = pages[index + 2];
+    new Image().src = pages[index + 3];
+  }
+}
+
 function showPages() {
   document.getElementById('pageRight').src = pages[index];
   document.getElementById('pageLeft').src = pages[index + 1];
   document.getElementById('pageNumber').textContent =
     'PAGES ' + (index + 1) + ' - ' + (index + 2) + ' OF ' + pages.length;
+
+  preloadNext();
 }
 
 function nextPage() {

@@ -9,8 +9,8 @@
 .book {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px;
+  gap: 12px;
+  padding: 4px 0;
 }
 
 .book-pages {
@@ -25,19 +25,30 @@
   margin: 0;
 }
 
+/* a fixed ratio keeps the book from jumping while the new page loads */
+.book-pages img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 660 / 904;
+  object-fit: cover;
+  background: #1d2d45;
+}
+
 .book-arrow {
   border: 1px solid #536078;
   background: #1d2d45;
   color: #e8d9c2;
   border-radius: 3px;
-  padding: 14px 10px;
-  font: 800 8px 'DM Sans', sans-serif;
+  padding: 18px 14px;
+  min-width: 74px;
+  font: 800 9px 'DM Sans', sans-serif;
   letter-spacing: 0.12em;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.book-arrow:hover {
+.book-arrow:hover,
+.book-arrow:focus-visible {
   background: #843348;
   border-color: #a44b60;
   color: #fff4e6;
@@ -46,13 +57,17 @@
 @media (max-width: 650px) {
   .book {
     flex-wrap: wrap;
+    gap: 8px;
   }
 
   .book-pages {
+    order: -1;
+    flex-basis: 100%;
     grid-template-columns: 1fr;
   }
 
   .book-arrow {
     flex: 1;
+    padding: 14px 10px;
   }
 }

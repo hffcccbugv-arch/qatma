@@ -17,3 +17,16 @@
     display: none;
   }
 }
+
+/* the "see the whole menu" link under the three dishes */
+.section-more {
+  text-align: center;
+  margin-top: 26px;
+}
+
+/* the dish link on the home page looks like the add button in the order page */
+.delivery-card .add-cart-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}

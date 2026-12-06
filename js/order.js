@@ -1,46 +1,46 @@
 /* Order page: delivery menu, bag, checkout */
 
 var PRODUCTS = [
-  {id:1,  name:'صينية الشيش',            cat:'oriental',   price:650, tag:'صواني شرقي', desc:'صينية الشيش على الطريقة الشرقية.', img:'images/kebab.jpg'},
-  {id:2,  name:'صينية الشواية',          cat:'oriental',   price:1200, tag:'صواني شرقي', desc:'تشكيلة مشويات مع الإضافات.', img:'images/kebab.jpg'},
+  {id:1,  name:'صينية الشيش',            cat:'oriental',   price:650, tag:'صواني شرقي', desc:'صينية الشيش على الطريقة الشرقية.', img:''},
+  {id:2,  name:'صينية الشواية',          cat:'oriental',   price:1200, tag:'صواني شرقي', desc:'تشكيلة مشويات مع الإضافات.', img:''},
   {id:3,  name:'شوربة لسان عصفور',       cat:'soups',      price:35,  tag:'الشوربات',   desc:'شوربة لسان عصفور.', img:''},
-  {id:4,  name:'شوربة فراخ بالكريمة',    cat:'soups',      price:140, tag:'الشوربات',   desc:'شوربة فراخ بالكريمة.', img:'images/chicken.jpg'},
-  {id:5,  name:'فتة شاورما فراخ',        cat:'fattah',     price:140, tag:'فتة',        desc:'فتة شاورما فراخ.', img:'images/shawarma.jpg'},
-  {id:6,  name:'فتة شاورما لحم',         cat:'fattah',     price:165, tag:'فتة',        desc:'فتة شاورما لحم.', img:'images/shawarma.jpg'},
+  {id:4,  name:'شوربة فراخ بالكريمة',    cat:'soups',      price:140, tag:'الشوربات',   desc:'شوربة فراخ بالكريمة.', img:''},
+  {id:5,  name:'فتة شاورما فراخ',        cat:'fattah',     price:140, tag:'فتة',        desc:'فتة شاورما فراخ.', img:''},
+  {id:6,  name:'فتة شاورما لحم',         cat:'fattah',     price:165, tag:'فتة',        desc:'فتة شاورما لحم.', img:''},
   {id:7,  name:'محشي مشكل',              cat:'mahshi',     price:65,  tag:'المحاشي',    desc:'سعر يبدأ من 65 جنيه.', img:''},
   {id:8,  name:'محشي ورق عنب',           cat:'mahshi',     price:85,  tag:'المحاشي',    desc:'سعر يبدأ من 85 جنيه.', img:''},
   {id:9,  name:'ممبار',                  cat:'mahshi',     price:200, tag:'المحاشي',    desc:'ممبار.', img:''},
   {id:10, name:'مكرونة بشاميل',          cat:'pasta',      price:170, tag:'المكرونات',  desc:'مكرونة بشاميل.', img:''},
   {id:11, name:'نيجرسكو',                cat:'pasta',      price:190, tag:'المكرونات',  desc:'نيجرسكو.', img:''},
-  {id:12, name:'فراخ ألفريدو',           cat:'pasta',      price:190, tag:'المكرونات',  desc:'فراخ ألفريدو.', img:'images/chicken.jpg'},
+  {id:12, name:'فراخ ألفريدو',           cat:'pasta',      price:190, tag:'المكرونات',  desc:'فراخ ألفريدو.', img:''},
   {id:13, name:'أرز',                    cat:'appetizers', price:35,  tag:'المقبلات',   desc:'أرز.', img:''},
   {id:14, name:'سمبوسة جبنة',            cat:'appetizers', price:75,  tag:'المقبلات',   desc:'سمبوسة جبنة.', img:''},
   {id:15, name:'حواوشي',                 cat:'appetizers', price:140, tag:'المقبلات',   desc:'حواوشي.', img:''},
-  {id:16, name:'سلطة بلدي',              cat:'appetizers', price:35,  tag:'المقبلات',   desc:'طماطم وخيار وبصل وبقدونس.', img:'images/salad.jpg'},
-  {id:17, name:'حمص بالطحينة',           cat:'appetizers', price:30,  tag:'المقبلات',   desc:'حمص طازة بالطحينة وزيت الزيتون.', img:'images/hummus.jpg'},
+  {id:16, name:'سلطة بلدي',              cat:'appetizers', price:35,  tag:'المقبلات',   desc:'طماطم وخيار وبصل وبقدونس.', img:'images/salad.jpg', pop:true},
+  {id:17, name:'حمص بالطحينة',           cat:'appetizers', price:30,  tag:'المقبلات',   desc:'حمص طازة بالطحينة وزيت الزيتون.', img:'images/hummus.jpg', pop:true},
   {id:18, name:'طاجن بطاطس سادة',        cat:'casseroles', price:45,  tag:'الطواجن',    desc:'طاجن بطاطس سادة.', img:''},
   {id:19, name:'طاجن ملوخية',            cat:'casseroles', price:50,  tag:'الطواجن',    desc:'طاجن ملوخية.', img:''},
   {id:20, name:'طاجن بامية سادة',        cat:'casseroles', price:50,  tag:'الطواجن',    desc:'طاجن بامية سادة.', img:''},
-  {id:21, name:'اسكليت فراخ',            cat:'skillet',    price:210, tag:'اسكليت',     desc:'اسكليت فراخ.', img:'images/chicken.jpg'},
-  {id:22, name:'اسكليت كبدة',            cat:'skillet',    price:260, tag:'اسكليت',     desc:'اسكليت كبدة.', img:'images/kebab.jpg'},
+  {id:21, name:'اسكليت فراخ',            cat:'skillet',    price:210, tag:'اسكليت',     desc:'اسكليت فراخ.', img:''},
+  {id:22, name:'اسكليت كبدة',            cat:'skillet',    price:260, tag:'اسكليت',     desc:'اسكليت كبدة.', img:''},
   {id:23, name:'شيش طاووق',              cat:'grills',     price:145, tag:'المشويات',   desc:'السعر للربع كيلو؛ نصف كيلو 265، كيلو 520.', img:'images/shish.jpg', pop:true},
-  {id:24, name:'كفتة',                   cat:'grills',     price:255, tag:'المشويات',   desc:'السعر للربع كيلو؛ نصف كيلو 500، كيلو 990.', img:'images/kebab.jpg'},
-  {id:25, name:'ريش ضاني',               cat:'grills',     price:320, tag:'المشويات',   desc:'السعر للربع كيلو؛ كيلو 1200.', img:'images/kebab.jpg'},
-  {id:26, name:'فراخ تكا',               cat:'grills',     price:105, tag:'المشويات',   desc:'السعر للربع كيلو؛ نصف كيلو 210، كيلو 410.', img:'images/chicken.jpg'},
+  {id:24, name:'كفتة',                   cat:'grills',     price:255, tag:'المشويات',   desc:'السعر للربع كيلو؛ نصف كيلو 500، كيلو 990.', img:'images/kebab.jpg', pop:true},
+  {id:25, name:'ريش ضاني',               cat:'grills',     price:320, tag:'المشويات',   desc:'السعر للربع كيلو؛ كيلو 1200.', img:''},
+  {id:26, name:'فراخ تكا',               cat:'grills',     price:105, tag:'المشويات',   desc:'السعر للربع كيلو؛ نصف كيلو 210، كيلو 410.', img:'images/chicken.jpg', pop:true},
   {id:27, name:'شاورما فراخ',            cat:'shawarma',   price:80,  tag:'الشاورما',   desc:'صاج شاورما فراخ.', img:'images/shawarma.jpg', pop:true},
   {id:28, name:'شاورما لحم',             cat:'shawarma',   price:100, tag:'الشاورما',   desc:'صاج شاورما لحم.', img:'images/shawarma.jpg'},
-  {id:29, name:'بوول شاورما فراخ',       cat:'shawarma',   price:265, tag:'الشاورما',   desc:'طبق شاورما فراخ.', img:'images/shawarma.jpg'},
-  {id:30, name:'سندوتش شيش',             cat:'sandwiches', price:110, tag:'السندوتشات', desc:'سندوتش شيش.', img:'images/shish.jpg'},
-  {id:31, name:'سندوتش كفتة',            cat:'sandwiches', price:110, tag:'السندوتشات', desc:'سندوتش كفتة.', img:'images/kebab.jpg'},
+  {id:29, name:'بوول شاورما فراخ',       cat:'shawarma',   price:265, tag:'الشاورما',   desc:'طبق شاورما فراخ.', img:''},
+  {id:30, name:'سندوتش شيش',             cat:'sandwiches', price:110, tag:'السندوتشات', desc:'سندوتش شيش.', img:''},
+  {id:31, name:'سندوتش كفتة',            cat:'sandwiches', price:110, tag:'السندوتشات', desc:'سندوتش كفتة.', img:''},
   {id:32, name:'سندوتش بطاطس',           cat:'sandwiches', price:45,  tag:'السندوتشات', desc:'سندوتش بطاطس.', img:''},
-  {id:33, name:'عربي دبل فراخ',          cat:'arabi',      price:200, tag:'عربي',       desc:'عربي دبل فراخ.', img:'images/chicken.jpg'},
-  {id:34, name:'كلاسيك تشيكن برجر',      cat:'burgers',    price:160, tag:'البرجر',     desc:'Classic Chick Burger.', img:'images/chicken.jpg'},
-  {id:35, name:'إكستريم بيف برجر',       cat:'burgers',    price:230, tag:'البرجر',     desc:'Extreme Beef Burger.', img:'images/kebab.jpg'},
-  {id:36, name:'كريسبي 3 قطع',           cat:'crispy',     price:195, tag:'الكريسبي',   desc:'3 قطع كريسبي مع البطاطس والإضافات.', img:'images/chicken.jpg'},
+  {id:33, name:'عربي دبل فراخ',          cat:'arabi',      price:200, tag:'عربي',       desc:'عربي دبل فراخ.', img:''},
+  {id:34, name:'كلاسيك تشيكن برجر',      cat:'burgers',    price:160, tag:'البرجر',     desc:'Classic Chick Burger.', img:''},
+  {id:35, name:'إكستريم بيف برجر',       cat:'burgers',    price:230, tag:'البرجر',     desc:'Extreme Beef Burger.', img:''},
+  {id:36, name:'كريسبي 3 قطع',           cat:'crispy',     price:195, tag:'الكريسبي',   desc:'3 قطع كريسبي مع البطاطس والإضافات.', img:''},
   {id:37, name:'بطاطس فريز',             cat:'fries',      price:35,  tag:'البطاطس',    desc:'بطاطس فريز.', img:''},
-  {id:38, name:'Chocolate Brownie',      cat:'desserts',   price:105, tag:'Sweet ending', desc:'Rich chocolate brownie, soft in the middle.', img:'images/dessert.jpg', pop:true},
-  {id:39, name:'Berry Cheesecake',       cat:'desserts',   price:125, tag:'A little treat', desc:'Creamy cheesecake with a sweet berry topping.', img:'images/dessert.jpg'},
-  {id:40, name:'Iced Coffee',            cat:'icedcoffee', price:75,  tag:'Iced coffee', desc:'Smooth coffee served cold over ice.', img:'images/lemonade.jpg', pop:true}
+  {id:38, name:'Chocolate Brownie',      cat:'desserts',   price:105, tag:'Sweet ending', desc:'Rich chocolate brownie, soft in the middle.', img:''},
+  {id:39, name:'Berry Cheesecake',       cat:'desserts',   price:125, tag:'A little treat', desc:'Creamy cheesecake with a sweet berry topping.', img:''},
+  {id:40, name:'Iced Coffee',            cat:'icedcoffee', price:75,  tag:'Iced coffee', desc:'Smooth coffee served cold over ice.', img:''}
 ];
 
 var CATEGORIES = [
@@ -330,7 +330,7 @@ document.getElementById('checkoutForm').addEventListener('submit', function (eve
     message += 'Notes: ' + data.get('notes') + '\n';
   }
 
-  window.open('https://wa.me/201001234567?text=' + encodeURIComponent(message), '_blank');
+  window.open('https://wa.me/201270781980?text=' + encodeURIComponent(message), '_blank');
 
   document.getElementById('checkoutFeedback').innerHTML =
     '<b>Thank you, ' + data.get('name') + '!</b><br>Your order is ready to send on WhatsApp. Total: ' + money(subtotal() + DELIVERY_FEE) + '.';

@@ -21,7 +21,7 @@ form.addEventListener('submit', function (event) {
   message += 'Time: ' + data.get('time') + '\n';
   message += 'Guests: ' + data.get('guests');
 
-  window.open('https://wa.me/201001234567?text=' + encodeURIComponent(message), '_blank');
+  window.open('https://wa.me/201270781980?text=' + encodeURIComponent(message), '_blank');
 
   feedback.textContent = 'Thank you, ' + data.get('name') + '! Your table request for ' +
     data.get('guests') + ' on ' + data.get('date') + ' at ' + data.get('time') +

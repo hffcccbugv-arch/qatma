@@ -127,3 +127,152 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#2e476a66 0,transparent 
 .closing-banner{background:radial-gradient(circle at 80% 20%,#a4405955,transparent 30%),linear-gradient(120deg,#111c2e,#2b4260)}
 .footer{background:#111c2e}
 .cart-drawer,.checkout-panel{background:#1c2c44}
+
+/* ==========================================================
+   النسخة العربية: اتجاه من اليمين للشمال + مقاسات أوضح للقراية
+   ========================================================== */
+html { direction: rtl; }
+body { font-family: 'Cairo', 'DM Sans', sans-serif; text-align: right; }
+
+h1, h2, h3, h4, .hero h1, .section-pad h2, .story-copy h2,
+.reservation-intro h2, .closing-banner h2, .feedback-heading h2 {
+  font-family: 'Cairo', 'Playfair Display', serif;
+  letter-spacing: 0;
+}
+
+.hero h1, .section-pad h2, .story-copy h2,
+.reservation-intro h2, .closing-banner h2 {
+  font-size: clamp(28px, 4.2vw, 52px);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.section-top h2, .delivery-heading h2 { font-size: clamp(24px, 3.2vw, 42px); }
+.menu-feature-copy h3 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.2; }
+.feedback-heading h2 { font-size: clamp(24px, 3.2vw, 42px); }
+.brand-word { letter-spacing: 0; }
+
+/* مقاسات النص العربي */
+.announcement { font-size: 11px; letter-spacing: 0; }
+.main-nav a { font-size: 13px; }
+.header-cart { font-size: 13px; }
+.button { font-size: 13px; gap: 10px; }
+.eyebrow { font-size: 11px; letter-spacing: 0; }
+.hero-copy > p, .reservation-intro > p, .story-copy > p, .section-top > p, .delivery-heading p { font-size: 14px; line-height: 1.9; }
+.hero-proof b, .hero-proof small { font-size: 12px; }
+.benefits b { font-size: 13px; }
+.benefits small { font-size: 11px; }
+.section-top > p { font-size: 13px; }
+.product-title-line h3 { font-size: 15px; }
+.product-price { font-size: 12px; direction: rtl; unicode-bidi: isolate; white-space: nowrap; }
+.product-details p { font-size: 12px; min-height: 0; }
+.product-label { font-size: 10px; letter-spacing: 0; text-transform: none; }
+.add-cart-btn { font-size: 12px; }
+.category-tabs button { font-size: 12px; }
+.items-count { font-size: 11px; letter-spacing: 0; }
+.delivery-foot { font-size: 11px; letter-spacing: 0; }
+.delivery-badge { font-size: 10px; }
+.footer-main > p { font-size: 12px; line-height: 2; }
+.footer-nav { font-size: 12px; }
+.footer-bottom { font-size: 10px; letter-spacing: 0; }
+.reservation-card label, .checkout-panel label { font-size: 12px; }
+.reservation-card input, .reservation-card select, .checkout-panel input, .checkout-panel textarea { font-size: 13px; }
+.form-card-heading h3 { font-size: 21px; }
+.form-card-heading p, .reservation-note small, .form-feedback, .checkout-lead { font-size: 12px; }
+.summary-row { font-size: 12px; }
+.summary-total { font-size: 14px; }
+.rating-hint { font-size: 12px; }
+.drawer-head h3 { font-size: 21px; }
+.cart-line h4 { font-size: 14px; }
+.underlined-link { font-size: 11px; letter-spacing: 0; }
+.menu-bottom-note { font-size: 11px; letter-spacing: 0; }
+.flipbook-top { font-size: 10px; letter-spacing: 0; }
+.mini-kicker { letter-spacing: 0; }
+.photo-sticker { font-size: 11px; }
+.closing-banner h2 em, h1 em, h2 em { font-style: normal; }
+
+/* منع أي عنصر إنه يخرج برة الشاشة */
+.section-top, .delivery-heading, .delivery-toolbar { flex-wrap: wrap; gap: 16px; }
+.category-tabs { max-width: 100%; overflow-x: auto; flex-wrap: wrap; padding-bottom: 10px; }
+.delivery-grid, .delivery-card, .menu-feature, .menu-gallery-wrap,
+.book-pages, .feedback-grid, .story-section, .reservation-section { min-width: 0; }
+.menu-bottom-note { flex-wrap: wrap; }
+h1, h2, h3, h4, p, li, small, b, span { overflow-wrap: break-word; }
+.hero { padding-left: 7.5%; padding-right: 7.5%; }
+.section-pad, .benefits, .footer, .closing-banner { padding-left: 7.5%; padding-right: 7.5%; }
+
+/* زرار واتساب ثابت */
+.wa-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: #fff4e6;
+  border: 1px solid #ffffff2e;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font: 800 12px 'Cairo', sans-serif;
+  box-shadow: 0 10px 30px #0b14234d;
+}
+.wa-float:hover { background: var(--clay); border-color: var(--clay); color: #fff4e6; }
+
+@media (max-width: 650px) {
+  .wa-float { bottom: 14px; left: 14px; padding: 9px 14px; font-size: 11px; }
+  .hero { padding-left: 6%; padding-right: 6%; }
+  .section-pad, .benefits, .footer, .closing-banner { padding-left: 6%; padding-right: 6%; }
+}
+
+/* الملصق الدائري على صورة الحكاية: جوه الصفحة بدل ما يخرج برة */
+.story-section { overflow: hidden; }
+.photo-sticker { right: auto; left: -30px; }
+@media (max-width: 650px) {
+  .photo-sticker { left: 16px; right: auto; bottom: -20px; }
+}
+
+/* ===== تقييمات الزوار (بيانات تجريبية للمشروع) ===== */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.review {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px 22px;
+}
+
+.review-stars {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.review p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.review b { font-size: 12px; color: var(--deep); }
+
+@media (max-width: 900px) {
+  .reviews { grid-template-columns: 1fr; }
+}
+
+/* اللوجو المربع في الهيدر والفوتر */
+img.brand-symbol {
+  border-radius: 11px;
+  border: 0;
+  background: transparent;
+  object-fit: contain;
+}
+.brand-footer img.brand-symbol { background: transparent; }

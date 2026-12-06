@@ -14,7 +14,7 @@ Double click `index.html`, or open the folder in VS Code and use Live Server.
 | Menu (flip book) | مازن | `menu.html` · `css/menu.css` · `js/menu.js` · `menu-pages/` |
 | Order online | زياد | `order.html` · `css/order.css` · `js/order.js` |
 | Our story + reservations | عمر أ | `about.html` · `css/about.css` · `js/about.js` |
-| Contact + feedback | يوسف ب + عمر ب | `contact.html` · `css/contact.css` · `js/contact.js` |
+| Contact & feedback | يوسف ب + عمر ب | `contact.html` · `css/contact.css` · `js/contact.js` |
 
 `css/base.css` is the shared stylesheet (colours, fonts, header, footer, buttons, cards, bag drawer) — owner: مازن.
 
@@ -25,6 +25,14 @@ Double click `index.html`, or open the folder in VS Code and use Live Server.
 - The bag is saved in `localStorage` because the site is static (no server).
 - Orders and reservations open WhatsApp with a ready message (`wa.me`).
 - Dish photos live in `images/`, menu pages in `menu-pages/`.
+
+## Extra bits
+
+- `icons/` holds the logo (`logo.svg`), the favicon sizes, the 512 icon and the
+  `og-image.jpg` used when the link is shared on WhatsApp or Facebook.
+- The reviews on the home page and the contact page are **demo data written for
+  the project** (names, stars and words are not real customers).
+- The floating WhatsApp button and the "Book your table" link are on every page.
 
 ## Notes
 
