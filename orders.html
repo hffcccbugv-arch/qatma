@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     صفحة "الطلبات المحفوظة" — لوحة تحكم بسيطة
+     بتقرأ الطلبات اللي اتبعتت من نفس المتصفح وتعرضها في ليستة.
+     ملاحظة: لأن الموقع ستاتيك، الطلبات بتتخزن في متصفح الجهاز
+     اللي عمل الطلب بس (localStorage)، مش في سيرفر.
+     ========================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الطلبات المحفوظة | مطعم قطمة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">ق</span>
+        <span>قطمة</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="menu.html">المنيو</a>
+        <a href="order.html">الأوردر <span id="cart-count"></span></a>
+        <a href="about.html">عن المطعم</a>
+      </nav>
+      <a class="header-phone" dir="ltr" href="tel:+201001234567">0100 123 4567</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="page-head">
+      <h1>الطلبات المحفوظة</h1>
+      <p>كل طلب اتبعت من المتصفح ده بيظهر هنا، عشان المطعم يتابع الأوردرات.</p>
+    </div>
+
+    <section class="card" style="margin-bottom:60px;">
+      <!-- الجافاسكريبت بيحط الطلبات هنا -->
+      <div id="orders-box"></div>
+      <button class="btn btn-outline btn-small" style="margin-top:16px;" onclick="clearOrders()">مسح كل الطلبات</button>
+    </section>
+
+  </main>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>قطمة</h4>
+          <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتحضّر بعد الطلب.</p>
+        </div>
+        <div>
+          <h4>الصفحات</h4>
+          <p>
+            <a href="index.html">الرئيسية</a><br>
+            <a href="menu.html">المنيو</a><br>
+            <a href="order.html">الأوردر</a><br>
+            <a href="about.html">عن المطعم</a>
+          </p>
+        </div>
+        <div>
+          <h4>تواصل</h4>
+          <p>
+            <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
+            <a href="orders.html">الطلبات المحفوظة (لوحة التحكم)</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>
