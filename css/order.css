@@ -1,0 +1,88 @@
+/* ==========================================================
+   الملف: css/order.css
+   المسؤول: يوسف الناظر
+   ----------------------------------------------------------
+   تنسيق صفحة الأوردر بس: السلة، سطور الأصناف، زراير
+   الكمية، سطر الإجمالي، وفورم بيانات العميل.
+   ========================================================== */
+
+/* ---------- ١) تقسيم الصفحة لعمودين ---------- */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;   /* السلة أوسع من الفورم */
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 70px;
+}
+
+/* ---------- ٢) سطر الصنف في السلة ---------- */
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-line:last-child { border-bottom: none; }
+
+.cart-line small { color: var(--muted); }
+
+/* ---------- ٣) زراير الكمية ---------- */
+.qty-box { display: flex; align-items: center; gap: 8px; }
+
+.qty-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qty-btn:hover { background: var(--cream); }
+
+.remove-btn {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- ٤) سطر الإجمالي ---------- */
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+/* ---------- ٥) فورم بيانات العميل ---------- */
+.field { margin-bottom: 14px; }
+
+.field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 15px;
+  background: #fff;
+}
+
+.field input:focus, .field textarea:focus { outline: 2px solid var(--primary); }
+
+.submit-btn { width: 100%; }
+
+/* ---------- ٦) الموبايل ---------- */
+@media (max-width: 860px) {
+  .order-layout { grid-template-columns: 1fr; }
+}
