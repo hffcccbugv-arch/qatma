@@ -1,0 +1,463 @@
+/* ==========================================================
+   ملف التنسيق الوحيد للموقع — مطعم قطمة
+   الفكرة: كل قسم في الموقع له قسم هنا بنفس الاسم،
+   والألوان كلها متعرّفة مرة واحدة فوق في (١) عشان
+   تغيير لون واحد يغيّر الموقع كله.
+   ========================================================== */
+
+/* ---------- ١) المتغيرات: الألوان والخط والمسافات ---------- */
+:root {
+  --cream: #fbf5ea;          /* لون الخلفية الأساسي */
+  --paper: #fffdf8;          /* لون الكروت والأسطح */
+  --ink: #241f1a;            /* لون النص الغامق */
+  --muted: #6b6156;          /* نص ثانوي (رمادي دافي) */
+  --primary: #b93b21;        /* اللون الأساسي (طماطم محروق) */
+  --primary-dark: #8f2c18;   /* نفس اللون أغمق للضغط */
+  --olive: #46583a;          /* أخضر زيتوني للتفاصيل */
+  --gold: #d9a54a;           /* ذهبي للأسعار والعروض */
+  --line: #e6dbc8;           /* لون الخطوط الفاصلة */
+  --radius: 18px;            /* تقويس الزوايا */
+  --shadow: 0 12px 30px rgba(36, 31, 26, 0.08);
+  --font: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+}
+
+/* ---------- ٢) تصفير بسيط: نشيل الهوامش الافتراضية ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--cream);
+  /* نقشة نقاط خفيفة في الخلفية بتتعمل بـ gradient متكرر */
+  background-image: radial-gradient(rgba(185, 59, 33, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  line-height: 1.8;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; }
+
+/* ---------- ٣) أدوات مشتركة: الحاوية والأزرار ---------- */
+.container {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+
+.btn-small { padding: 8px 16px; font-size: 14px; }
+
+/* ---------- ٤) الهيدر: اللوجو وروابط الصفحات ---------- */
+.header {
+  position: sticky;              /* يفضل فوق وهو ثابت */
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 245, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
+
+.logo-mark {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.nav { display: flex; gap: 22px; font-size: 16px; font-weight: 600; }
+
+.nav a { padding-bottom: 4px; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a.active { border-color: var(--primary); color: var(--primary); }
+
+.header-phone {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* ---------- ٥) قسم الترحيب (Hero) ---------- */
+.hero { padding: 70px 0 60px; }
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;   /* النص أوسع من الرسمة */
+  gap: 40px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--olive);
+  background: rgba(70, 88, 58, 0.1);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4.6vw, 54px);   /* clamp: حجم يتغير مع عرض الشاشة */
+  line-height: 1.25;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.hero h1 span { color: var(--primary); }
+
+.hero p { font-size: 18px; color: var(--muted); max-width: 46ch; margin-bottom: 26px; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+.hero-art { justify-self: center; }
+
+/* ---------- ٦) قسم المميزات (٣ كروت) ---------- */
+.features { padding: 20px 0 60px; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(185, 59, 33, 0.1);
+  color: var(--primary);
+  display: grid; place-items: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.feature h3 { font-size: 19px; margin-bottom: 6px; }
+.feature p { font-size: 15px; color: var(--muted); }
+
+/* ---------- ٧) قسم الأطباق المشهورة ---------- */
+.section-head { margin-bottom: 28px; }
+
+.section-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
+
+.section-head p { color: var(--muted); }
+
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dish-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.dish-top {
+  height: 120px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+}
+
+.dish-top.tomato { background: #f6e0d8; }
+.dish-top.olive  { background: #e6ebdd; }
+.dish-top.gold   { background: #f7ecd6; }
+
+.dish-body { padding: 20px; }
+
+.dish-body h3 { font-size: 20px; margin-bottom: 4px; }
+
+.dish-body p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+
+.price {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.price small { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* ---------- ٨) شريط العرض ---------- */
+.offer {
+  margin: 60px auto;
+  background: var(--olive);
+  color: #f6f1e6;
+  border-radius: 24px;
+  padding: 34px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.offer h2 { font-size: 24px; margin-bottom: 6px; }
+.offer p { font-size: 15px; opacity: 0.9; }
+
+.offer-code {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ---------- ٩) قسم الزيارة: العنوان والمواعيد ---------- */
+.visit { padding: 20px 0 70px; }
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.visit-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.visit-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--olive); }
+.visit-card p { font-size: 15px; color: var(--muted); }
+
+/* ---------- ١٠) الفوتر ---------- */
+.footer {
+  background: var(--ink);
+  color: #e9e2d5;
+  padding: 44px 0 26px;
+  margin-top: 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 30px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer h4 { font-size: 16px; margin-bottom: 10px; color: #fff; }
+.footer p, .footer a { font-size: 14px; color: #c9c0b1; }
+.footer a:hover { color: #fff; }
+.footer-bottom { padding-top: 18px; font-size: 13px; color: #a89f92; }
+
+/* ---------- ١١) عنوان الصفحة الداخلية (المنيو/الأوردر) ---------- */
+.page-head {
+  padding: 50px 0 30px;
+  text-align: center;
+}
+
+.page-head h1 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; margin-bottom: 8px; }
+.page-head p { color: var(--muted); }
+
+/* ---------- ١٢) شريط أقسام المنيو ---------- */
+.cat-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0 34px;
+}
+
+.cat-nav a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cat-nav a:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- ١٣) قسم المنيو ---------- */
+.menu-section { padding-bottom: 46px; scroll-margin-top: 90px; }
+
+.menu-section h2 {
+  font-size: 24px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.menu-list { display: grid; gap: 12px; }
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.menu-item-info h3 { font-size: 18px; }
+.menu-item-info p { font-size: 14px; color: var(--muted); }
+
+.menu-item-side { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+
+/* ---------- ١٤) صفحة الأوردر: السلة والفورم ---------- */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 70px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 { font-size: 20px; margin-bottom: 16px; }
+
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-line:last-child { border-bottom: none; }
+
+.qty-box { display: flex; align-items: center; gap: 8px; }
+
+.qty-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.empty-note { color: var(--muted); font-size: 15px; }
+
+/* فورم بيانات العميل */
+.field { margin-bottom: 14px; }
+
+.field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 15px;
+  background: #fff;
+}
+
+.field input:focus, .field textarea:focus { outline: 2px solid var(--primary); }
+
+/* ---------- ١٥) صفحة الطلبات المحفوظة ---------- */
+.order-record {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  background: var(--paper);
+}
+
+.order-record h3 { font-size: 17px; margin-bottom: 4px; }
+.order-record p { font-size: 14px; color: var(--muted); }
+
+/* ---------- ١٦) الشاشات الصغيرة (الموبايل) ---------- */
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero p { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-art { order: -1; max-width: 300px; }
+  .features-grid, .dishes, .visit-grid, .footer-grid { grid-template-columns: 1fr; }
+  .order-layout { grid-template-columns: 1fr; }
+  .nav { display: none; }   /* في الموبايل بنخفي القائمة ونعتمد على الفوتر */
+}
+
+/* ---------- ١٧) الأرقام: نعرضها بالاتجاه اللاتيني عشان متتقلبش ---------- */
+/* المشكلة: في صفحة عربية (rtl) الرقم "0100 123 4567" بيظهر معكوس.
+   الحل: نخلي اتجاه عنصر الرقم ltr بس، والباقي يفضل rtl. */
+.header-phone, [dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
