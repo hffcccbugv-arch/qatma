@@ -1,0 +1,75 @@
+/* ==========================================================
+   الملف: css/menu.css
+   المسؤول: يوسف برديسي
+   ----------------------------------------------------------
+   تنسيق صفحة المنيو بس: شريط الأقسام، عنوان كل قسم،
+   وسطر كل صنف (الاسم والوصف والسعر وزرار الإضافة).
+   ========================================================== */
+
+/* ---------- ١) شريط أقسام المنيو ---------- */
+.cat-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0 34px;
+}
+
+.cat-nav a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cat-nav a:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- ٢) قسم المنيو ---------- */
+.menu-section { padding-bottom: 46px; scroll-margin-top: 90px; }
+
+.menu-section h2 {
+  font-size: 24px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* الخط الرفيع اللي بيكمّل عنوان القسم */
+.menu-section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.menu-list { display: grid; gap: 12px; }
+
+/* ---------- ٣) سطر الصنف ---------- */
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.menu-item-info h3 { font-size: 18px; }
+.menu-item-info p { font-size: 14px; color: var(--muted); }
+
+.menu-item-side { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+
+/* ---------- ٤) دعوة آخر الصفحة ---------- */
+.menu-cta { margin-bottom: 60px; text-align: center; }
+.menu-cta p { margin-bottom: 16px; }
+
+/* ---------- ٥) الموبايل ---------- */
+@media (max-width: 600px) {
+  .menu-item { flex-direction: column; align-items: flex-start; }
+  .menu-item-side { width: 100%; justify-content: space-between; }
+}
