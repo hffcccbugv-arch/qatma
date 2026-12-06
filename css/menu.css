@@ -29,7 +29,7 @@
 .book-pages img {
   display: block;
   width: 100%;
-  aspect-ratio: 660 / 904;
+  aspect-ratio: 560 / 767;
   object-fit: cover;
   background: #1d2d45;
 }
@@ -71,3 +71,7 @@
     padding: 14px 10px;
   }
 }
+
+/* بدون حركة تقيلة في الكتاب */
+.book-arrow, .book-pages img, .button { transition: none; }
+.button:hover { transform: none; }

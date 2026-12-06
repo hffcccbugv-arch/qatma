@@ -34,7 +34,7 @@ for (var i = 0; i < stars.length; i++) {
       }
     }
 
-    hint.textContent = 'You selected ' + rating + ' out of 5 stars. Send it on the feedback page.';
+    hint.textContent = 'اخترت ' + rating + ' من ٥ نجوم. كمّل التقييم في صفحة كلمنا.';
   });
 }
 

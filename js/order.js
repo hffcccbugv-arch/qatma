@@ -34,13 +34,13 @@ var PRODUCTS = [
   {id:31, name:'سندوتش كفتة',            cat:'sandwiches', price:110, tag:'السندوتشات', desc:'سندوتش كفتة.', img:''},
   {id:32, name:'سندوتش بطاطس',           cat:'sandwiches', price:45,  tag:'السندوتشات', desc:'سندوتش بطاطس.', img:''},
   {id:33, name:'عربي دبل فراخ',          cat:'arabi',      price:200, tag:'عربي',       desc:'عربي دبل فراخ.', img:''},
-  {id:34, name:'كلاسيك تشيكن برجر',      cat:'burgers',    price:160, tag:'البرجر',     desc:'Classic Chick Burger.', img:''},
-  {id:35, name:'إكستريم بيف برجر',       cat:'burgers',    price:230, tag:'البرجر',     desc:'Extreme Beef Burger.', img:''},
+  {id:34, name:'كلاسيك تشيكن برجر',      cat:'burgers',    price:160, tag:'البرجر',     desc:'برجر فراخ كلاسيك.', img:''},
+  {id:35, name:'إكستريم بيف برجر',       cat:'burgers',    price:230, tag:'البرجر',     desc:'برجر لحم إكستريم.', img:''},
   {id:36, name:'كريسبي 3 قطع',           cat:'crispy',     price:195, tag:'الكريسبي',   desc:'3 قطع كريسبي مع البطاطس والإضافات.', img:''},
   {id:37, name:'بطاطس فريز',             cat:'fries',      price:35,  tag:'البطاطس',    desc:'بطاطس فريز.', img:''},
-  {id:38, name:'Chocolate Brownie',      cat:'desserts',   price:105, tag:'Sweet ending', desc:'Rich chocolate brownie, soft in the middle.', img:''},
-  {id:39, name:'Berry Cheesecake',       cat:'desserts',   price:125, tag:'A little treat', desc:'Creamy cheesecake with a sweet berry topping.', img:''},
-  {id:40, name:'Iced Coffee',            cat:'icedcoffee', price:75,  tag:'Iced coffee', desc:'Smooth coffee served cold over ice.', img:''}
+  {id:38, name:'براوني شوكولاتة',      cat:'desserts',   price:105, tag:'الحلويات', desc:'براوني شوكولاتة طري من جوه.', img:''},
+  {id:39, name:'تشيز كيك توت',       cat:'desserts',   price:125, tag:'الحلويات', desc:'تشيز كيك كريمي بصوص التوت.', img:''},
+  {id:40, name:'آيس كوفي',            cat:'icedcoffee', price:75,  tag:'الآيس كوفي', desc:'قهوة باردة مع تلج.', img:''}
 ];
 
 var CATEGORIES = [
@@ -122,7 +122,7 @@ function subtotal() {
 function productCard(product) {
   var photo = product.img
     ? '<div class="product-photo" style="background-image:url(' + product.img + ')"><span class="product-label">' + product.tag + '</span></div>'
-    : '<div class="product-text-banner"><span class="product-label">' + product.tag + '</span><span class="product-monogram">Q.</span></div>';
+    : '<div class="product-text-banner"><span class="product-label">' + product.tag + '</span><span class="product-monogram">ق</span></div>';
 
   return '<article class="delivery-card">' + photo +
     '<div class="product-details">' +
@@ -226,7 +226,7 @@ function addItem(id) {
   saveBag(bag);
   renderProducts();
   renderBag();
-  showToast('Added to your bag.');
+  showToast('اتضاف للسلة.');
 }
 
 function renderBag() {
@@ -236,7 +236,7 @@ function renderBag() {
   var fee = count ? DELIVERY_FEE : 0;
 
   document.getElementById('headerCartCount').textContent = count;
-  document.getElementById('drawerCount').textContent = count + (count === 1 ? ' item' : ' items');
+  document.getElementById('drawerCount').textContent = count + ' صنف';
   document.getElementById('subtotal').textContent = money(sub);
   document.getElementById('deliveryFee').textContent = money(fee);
   document.getElementById('grandTotal').textContent = money(sub + fee);
@@ -247,7 +247,7 @@ function renderBag() {
   var box = document.getElementById('cartItems');
 
   if (bag.length === 0) {
-    box.innerHTML = '<div class="empty-bag"><span>♡</span><b>Your bag is waiting.</b><small>Add something delicious from our menu.</small></div>';
+    box.innerHTML = '<div class="empty-bag"><span>♡</span><b>السلة فاضية.</b><small>ضيف حاجة حلوة من المنيو.</small></div>';
     return;
   }
 
@@ -256,7 +256,7 @@ function renderBag() {
   for (var i = 0; i < bag.length; i++) {
     var product = findProduct(bag[i].id);
     html += '<div class="cart-line"><div><h4>' + product.name + '</h4>' +
-      '<small>' + money(product.price) + ' each · ' + money(product.price * bag[i].qty) + '</small></div>' +
+      '<small>' + money(product.price) + ' للواحد · ' + money(product.price * bag[i].qty) + '</small></div>' +
       '<div class="cart-line-right"><div class="quantity-stepper">' +
         '<button type="button" onclick="changeQty(' + product.id + ', -1)">−</button>' +
         '<span>' + bag[i].qty + '</span>' +
@@ -293,7 +293,7 @@ document.getElementById('drawerShade').addEventListener('click', closeCart);
 
 document.getElementById('goCheckout').addEventListener('click', function () {
   if (bagCount() === 0) {
-    showToast('Your bag is empty — choose something first.');
+    showToast('السلة فاضية، اختار طبق الأول.');
     return;
   }
 
@@ -310,7 +310,7 @@ document.getElementById('checkoutForm').addEventListener('submit', function (eve
 
   var data = new FormData(event.target);
   var bag = getBag();
-  var message = 'New order from the Qatmah website\n';
+  var message = 'أوردر جديد من موقع قطمة\n';
   message += '----------------\n';
 
   for (var i = 0; i < bag.length; i++) {
@@ -319,21 +319,21 @@ document.getElementById('checkoutForm').addEventListener('submit', function (eve
   }
 
   message += '----------------\n';
-  message += 'Subtotal: ' + money(subtotal()) + '\n';
-  message += 'Delivery: ' + money(DELIVERY_FEE) + '\n';
-  message += 'Total: ' + money(subtotal() + DELIVERY_FEE) + '\n';
-  message += 'Name: ' + data.get('name') + '\n';
-  message += 'Phone: ' + data.get('phone') + '\n';
-  message += 'Address: ' + data.get('address') + '\n';
+  message += 'المجموع: ' + money(subtotal()) + '\n';
+  message += 'التوصيل: ' + money(DELIVERY_FEE) + '\n';
+  message += 'الإجمالي: ' + money(subtotal() + DELIVERY_FEE) + '\n';
+  message += 'الاسم: ' + data.get('name') + '\n';
+  message += 'الموبايل: ' + data.get('phone') + '\n';
+  message += 'العنوان: ' + data.get('address') + '\n';
 
   if (data.get('notes')) {
-    message += 'Notes: ' + data.get('notes') + '\n';
+    message += 'ملاحظات: ' + data.get('notes') + '\n';
   }
 
   window.open('https://wa.me/201270781980?text=' + encodeURIComponent(message), '_blank');
 
   document.getElementById('checkoutFeedback').innerHTML =
-    '<b>Thank you, ' + data.get('name') + '!</b><br>Your order is ready to send on WhatsApp. Total: ' + money(subtotal() + DELIVERY_FEE) + '.';
+    '<b>شكرًا يا ' + data.get('name') + '!</b><br>طلبك جاهز تبعته على واتساب.';
 
   saveBag([]);
   renderProducts();

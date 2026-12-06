@@ -24,7 +24,7 @@ function showPages() {
   document.getElementById('pageRight').src = pages[index];
   document.getElementById('pageLeft').src = pages[index + 1];
   document.getElementById('pageNumber').textContent =
-    'PAGES ' + (index + 1) + ' - ' + (index + 2) + ' OF ' + pages.length;
+    'صفحة ' + (index + 1) + ' - ' + (index + 2) + ' من ' + pages.length;
 
   preloadNext();
 }

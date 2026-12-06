@@ -15,7 +15,7 @@ for (var i = 0; i < stars.length; i++) {
       }
     }
 
-    document.getElementById('ratingHint').textContent = 'You selected ' + rating + ' out of 5 stars.';
+    document.getElementById('ratingHint').textContent = 'اخترت ' + rating + ' من ٥ نجوم.';
     document.getElementById('ratingFeedback').textContent = '';
   });
 }
@@ -24,16 +24,16 @@ document.getElementById('submitRating').addEventListener('click', function () {
   var box = document.getElementById('ratingFeedback');
 
   if (rating === 0) {
-    box.textContent = 'Please select a star rating first.';
+    box.textContent = 'اختار عدد النجوم الأول.';
   } else {
-    box.textContent = 'Thank you for your rating! (This demo does not save ratings to a server.)';
+    box.textContent = 'شكرًا على تقييمك!';
   }
 });
 
 document.getElementById('complaintForm').addEventListener('submit', function (event) {
   event.preventDefault();
   document.getElementById('complaintFeedback').textContent =
-    'Thank you for your message. This is a demo form and does not send messages. Please call 01270781980 to contact us.';
+    'وصلتنا رسالتك، شكرًا إنك قلت لنا. (الفورم تجريبي ومش بيتبعت لسيرفر)';
   event.target.reset();
 });
 

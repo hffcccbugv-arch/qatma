@@ -14,18 +14,16 @@ form.addEventListener('submit', function (event) {
   event.preventDefault();
 
   var data = new FormData(form);
-  var message = 'Reservation at Qatmah\n';
-  message += 'Name: ' + data.get('name') + '\n';
-  message += 'Phone: ' + data.get('phone') + '\n';
-  message += 'Date: ' + data.get('date') + '\n';
-  message += 'Time: ' + data.get('time') + '\n';
-  message += 'Guests: ' + data.get('guests');
+  var message = 'حجز طاولة في قطمة\n';
+  message += 'الاسم: ' + data.get('name') + '\n';
+  message += 'الموبايل: ' + data.get('phone') + '\n';
+  message += 'التاريخ: ' + data.get('date') + '\n';
+  message += 'الوقت: ' + data.get('time') + '\n';
+  message += 'عدد الأفراد: ' + data.get('guests');
 
   window.open('https://wa.me/201270781980?text=' + encodeURIComponent(message), '_blank');
 
-  feedback.textContent = 'Thank you, ' + data.get('name') + '! Your table request for ' +
-    data.get('guests') + ' on ' + data.get('date') + ' at ' + data.get('time') +
-    ' is ready to send on WhatsApp.';
+  feedback.textContent = 'شكرًا يا ' + data.get('name') + '! حجزك جاهز تبعته على واتساب.';
 
   form.reset();
   setMinDate();
