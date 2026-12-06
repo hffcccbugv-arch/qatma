@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     الصفحة: الأوردر
-     المسؤول: يوسف أ
+     الصفحة: أوردر أونلاين
+     المسؤول: زياد
      الملفات: css/base.css + css/order.css + js/order.js
      ----------------------------------------------------------
      كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
@@ -10,120 +10,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الأوردر | مطعم قطمة</title>
+  <title>أوردر أونلاين | قطمة</title>
+  <!-- خطوط جوجل: خط عربي للعناوين وخط للأرقام والنصوص -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/order.css">
 </head>
 <body>
+  <div class="announcement">أكل حلو ومزاج أحلى بيتعمل طازة كل يوم</div>
 
-  <!-- ===== الهيدر ===== -->
-  <header class="header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html">
-        <span class="logo-mark">ق</span>
-        <span>قطمة</span>
-      </a>
-      <nav class="nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="menu.html">المنيو</a>
-        <a class="active" href="order.html">الأوردر <span id="cart-count"></span></a>
-        <a href="about.html">عن المطعم</a>
-      </nav>
-      <a class="header-phone" dir="ltr" href="tel:+201001234567">0100 123 4567</a>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-symbol">ق</span>
+      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="menu.html">المنيو</a>
+      <a href="order.html" class="active">أوردر أونلاين</a>
+      <a href="about.html">عن المطعم</a>
+      <a href="contact.html">كلمنا</a>
+    </nav>
+    <a class="header-cart" href="order.html"><span>السلة</span> <b id="cart-count">0</b></a>
   </header>
 
-  <main class="container">
-
+  <main>
+    <!-- عنوان الصفحة -->
     <div class="page-head">
-      <h1>الأوردر</h1>
-      <p>راجع طلبك، اكتب بياناتك، وابعت الأوردر على واتساب في خطوة واحدة.</p>
+      <div class="eyebrow" style="justify-content:center;">دليفري</div>
+      <h1>أوردر أونلاين</h1>
+      <p>اختار أطباقك، عدّل الكميات، وبعدين كمّل بياناتك في الشيك أوت.</p>
     </div>
 
-    <div class="order-layout">
-
-      <!-- ===== العمود الأول: السلة (بيترسم بالجافاسكريبت) ===== -->
-      <section class="card">
-        <h2>السلة</h2>
-        <div id="cart-box">
-          <!-- الجافاسكريبت بيحط هنا سطور السلة -->
+    <!-- شبكة الدليفري بالصور -->
+    <section class="section-pad" style="padding-top:20px;">
+      <div class="delivery-head">
+        <div>
+          <h2>أطباقنا <em style="font-style:normal; color:var(--clay-dark);">الجاهزة للتوصيل</em></h2>
+          <p>كل طبق بصورة وسعر، ودوس «أضف» عشان يدخل السلة.</p>
         </div>
-        <div class="total-row">
-          <span>الإجمالي</span>
-          <span><span id="cart-total">0</span> جنيه</span>
+        <button class="button button-outline" onclick="openCart()">افتح السلة (<span id="cart-count-inline">0</span>)</button>
+      </div>
+
+      <div class="grid-4">
+        <article class="dish">
+          <img src="images/kebab.jpg" alt="كباب مشوي">
+          <div class="dish-body">
+            <h3>كباب مشوي</h3>
+            <div class="dish-foot">
+              <span class="dish-price">210 <small>جنيه</small></span>
+              <button class="button button-small" data-id="kebab" data-name="كباب مشوي" data-price="210" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/shish.jpg" alt="شيش طاووق">
+          <div class="dish-body">
+            <h3>شيش طاووق</h3>
+            <div class="dish-foot">
+              <span class="dish-price">190 <small>جنيه</small></span>
+              <button class="button button-small" data-id="shish" data-name="شيش طاووق" data-price="190" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/chicken.jpg" alt="ربع فرخة مشوية">
+          <div class="dish-body">
+            <h3>ربع فرخة مشوية</h3>
+            <div class="dish-foot">
+              <span class="dish-price">140 <small>جنيه</small></span>
+              <button class="button button-small" data-id="chicken" data-name="ربع فرخة مشوية" data-price="140" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/shawarma.jpg" alt="شاورما فراخ">
+          <div class="dish-body">
+            <h3>شاورما فراخ</h3>
+            <div class="dish-foot">
+              <span class="dish-price">95 <small>جنيه</small></span>
+              <button class="button button-small" data-id="shawarma" data-name="شاورما فراخ" data-price="95" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/salad.jpg" alt="سلطة بلدي">
+          <div class="dish-body">
+            <h3>سلطة بلدي</h3>
+            <div class="dish-foot">
+              <span class="dish-price">35 <small>جنيه</small></span>
+              <button class="button button-small" data-id="salad" data-name="سلطة بلدي" data-price="35" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/hummus.jpg" alt="حمص بالطحينة">
+          <div class="dish-body">
+            <h3>حمص بالطحينة</h3>
+            <div class="dish-foot">
+              <span class="dish-price">30 <small>جنيه</small></span>
+              <button class="button button-small" data-id="hummus" data-name="حمص بالطحينة" data-price="30" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/dessert.jpg" alt="كنافة بالكريمة">
+          <div class="dish-body">
+            <h3>كنافة بالكريمة</h3>
+            <div class="dish-foot">
+              <span class="dish-price">85 <small>جنيه</small></span>
+              <button class="button button-small" data-id="dessert" data-name="كنافة بالكريمة" data-price="85" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+        <article class="dish">
+          <img src="images/lemonade.jpg" alt="ليمون بالنعناع">
+          <div class="dish-body">
+            <h3>ليمون بالنعناع</h3>
+            <div class="dish-foot">
+              <span class="dish-price">40 <small>جنيه</small></span>
+              <button class="button button-small" data-id="lemonade" data-name="ليمون بالنعناع" data-price="40" onclick="addToCart(this)">أضف</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- الشيك أوت -->
+    <section class="checkout">
+      <div class="checkout-card">
+        <h2>ملخص الطلب</h2>
+        <div class="checkout-summary" id="checkout-summary">
+          <p class="summary-line">السلة فاضية لحد دلوقتي.</p>
         </div>
-        <p class="empty-note" style="margin-top:10px;">التوصيل بيتحدد حسب المنطقة وقت التأكيد.</p>
-      </section>
+        <div class="summary-total"><span>الإجمالي</span><span><span id="checkout-total">0</span> جنيه</span></div>
+      </div>
 
-      <!-- ===== العمود الثاني: بيانات العميل ===== -->
-      <section class="card">
-        <h2>بياناتك</h2>
-
-        <div class="field">
-          <label for="name">الاسم</label>
+      <div class="checkout-card">
+        <h2>بيانات التوصيل</h2>
+        <label>الاسم
           <input id="name" type="text" placeholder="اسمك إيه؟">
-        </div>
-
-        <div class="field">
-          <label for="phone">رقم الموبايل</label>
+        </label>
+        <label>رقم الموبايل
           <input id="phone" type="tel" placeholder="01xxxxxxxxx">
-        </div>
-
-        <div class="field">
-          <label for="type">نوع الطلب</label>
-          <select id="type">
-            <option value="توصيل">توصيل للبيت</option>
-            <option value="استلام">استلام من المطعم</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="address">العنوان (لو توصيل)</label>
+        </label>
+        <label>العنوان
           <textarea id="address" rows="2" placeholder="الشارع والعلامة المميزة"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="notes">ملاحظات</label>
-          <textarea id="notes" rows="2" placeholder="مثلاً: من غير بصل"></textarea>
-        </div>
-
-        <!-- زرار تأكيد الطلب: بينادي دالة submitOrder في js/order.js -->
-        <button class="btn btn-primary" style="width:100%;" onclick="submitOrder()">ابعت الأوردر على واتساب</button>
-        <p class="empty-note" style="margin-top:10px; font-size:13px;">
-          لما تدوس، هيتفتح واتساب برسالة فيها طلبك، وانت تبعت الرسالة للمطعم.
-        </p>
-      </section>
-
-    </div>
+        </label>
+        <label>ملاحظات
+          <input id="notes" type="text" placeholder="مثلاً: من غير بصل">
+        </label>
+        <button class="button button-full" onclick="submitOrder()">أكد الطلب على واتساب</button>
+        <p class="form-note">لما تدوس، هيفتح واتساب برسالة فيها طلبك، وانت تبعت الرسالة للمطعم.</p>
+      </div>
+    </section>
   </main>
 
-  <!-- ===== الفوتر ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>قطمة</h4>
-          <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتحضّر بعد الطلب.</p>
-        </div>
-        <div>
-          <h4>الصفحات</h4>
-          <p>
-            <a href="index.html">الرئيسية</a><br>
-            <a href="menu.html">المنيو</a><br>
-            <a href="order.html">الأوردر</a><br>
-            <a href="about.html">عن المطعم</a>
-          </p>
-        </div>
-        <div>
-          <h4>تواصل</h4>
-          <p>
-            <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
-            <a href="orders.html">الطلبات المحفوظة (لوحة التحكم)</a>
-          </p>
-        </div>
+  <!-- سلة الأوردر: بتظهر لما تدوس على «افتح السلة» -->
+  <div class="cart-overlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h2>السلة</h2>
+      <button class="cart-close" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total"><span>الإجمالي</span><span><span id="cart-total">0</span> جنيه</span></div>
+    <button class="button button-full" onclick="closeCart()">كمّل الأوردر</button>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>قطمة</h4>
+        <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتعمل بعد الطلب.</p>
       </div>
-      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.<br>
-        الصفحة دي من عمل: <span class="page-owner">يوسف</span></p>
+      <div>
+        <h4>الصفحات</h4>
+        <p>
+          <a href="index.html">الرئيسية</a><br>
+          <a href="menu.html">المنيو</a><br>
+          <a href="order.html" class="active">أوردر أونلاين</a><br>
+          <a href="about.html">عن المطعم</a><br>
+          <a href="contact.html">كلمنا</a
+        </p>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <p>
+          <a href="https://wa.me/201001234567">واتساب</a><br>
+          <a href="https://www.facebook.com/qatma.restaurant">فيسبوك</a><br>
+          <a href="https://www.instagram.com/qatma.restaurant">انستجرام</a><br>
+          <a dir="ltr" href="tel:+201001234567">0100 123 4567</a>
+        </p>
+      </div>
+      <div>
+        <h4>العنوان</h4>
+        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
+      <span>الصفحة دي من عمل: <span class="page-owner">زياد</span></span>
     </div>
   </footer>
 

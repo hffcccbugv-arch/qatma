@@ -1,29 +1,60 @@
 /* ==========================================================
    الملف: js/order.js
-   المسؤول: يوسف الناظر
+   المسؤول: زياد (صفحة الأوردر أونلاين)
    ----------------------------------------------------------
-   الجافاسكريبت بتاع صفحة الأوردر بس. وظيفته:
-   ١) يعرض السلة اللي اتعملت في صفحة المنيو.
-   ٢) يعدّل الكمية أو يحذف صنف ويحسب الإجمالي.
-   ٣) ياخد بيانات العميل ويفتح واتساب برسالة الطلب.
-   ٤) يحفظ الطلب في المتصفح عشان يظهر في صفحة الطلبات.
+   وظايف الملف:
+   ١) إضافة طبق للسلة (addToCart).
+   ٢) عرض السلة في الدرج (renderCart).
+   ٣) تعديل الكمية أو حذف صنف.
+   ٤) تجهيز رسالة الطلب وفتح واتساب (submitOrder).
+
+   السلة بتتخزن في localStorage لأن الموقع ملفات ثابتة (مفيش سيرفر).
    ========================================================== */
 
-// ---------- ١) نقرأ السلة ----------
+var CART_KEY = 'qatma_cart';
+
+// قراءة السلة
 function getCart() {
-  var saved = localStorage.getItem('qatma_cart');
+  var saved = localStorage.getItem(CART_KEY);
   if (!saved) {
-    return [];               // مفيش حاجة محفوظة → مصفوفة فاضية
+    return [];
   }
   return JSON.parse(saved);
 }
 
-// ---------- ٢) نحفظ السلة ----------
+// حفظ السلة
 function saveCart(cart) {
-  localStorage.setItem('qatma_cart', JSON.stringify(cart));
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
 }
 
-// ---------- ٣) نحسب الإجمالي ----------
+// إضافة طبق
+// بتتنادى من زرار «أضف»: addToCart(this)
+function addToCart(button) {
+  var id = button.dataset.id;
+  var name = button.dataset.name;
+  var price = Number(button.dataset.price);
+
+  var cart = getCart();
+  var found = null;
+
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id === id) {
+      found = cart[i];
+    }
+  }
+
+  if (found) {
+    found.qty = found.qty + 1;  
+  } else {
+    cart.push({ id: id, name: name, price: price, qty: 1 });
+  }
+
+  saveCart(cart);
+  renderCart();
+  openCart();
+}
+
+// الإجمالي
 function cartTotal() {
   var cart = getCart();
   var total = 0;
@@ -35,34 +66,73 @@ function cartTotal() {
   return total;
 }
 
-// ---------- ٤) نعدّل الكمية ----------
-// diff = -1 لما ندوس ناقص، و +1 لما ندوس زائد
+// عرض السلة
+function renderCart() {
+  var box = document.getElementById('cart-items');
+  var cart = getCart();
+
+ 
+  var countEl = document.getElementById('cart-count');
+  var inlineEl = document.getElementById('cart-count-inline');
+  var count = 0;
+  for (var i = 0; i < cart.length; i++) {
+    count = count + cart[i].qty;
+  }
+  if (countEl) { countEl.textContent = count; }
+  if (inlineEl) { inlineEl.textContent = count; }
+
+  // لو السلة فاضية
+  if (cart.length === 0) {
+    box.innerHTML = '<p style="color:var(--muted); font-size:14px;">السلة فاضية. اختار من فوق.</p>';
+  } else {
+    var html = '';
+    for (var j = 0; j < cart.length; j++) {
+      var item = cart[j];
+      html += '<div class="cart-line">' +
+                '<div><b>' + item.name + '</b><small>' + item.price + ' × ' + item.qty + ' = ' + (item.price * item.qty) + ' جنيه</small></div>' +
+                '<div class="qty">' +
+                  '<button onclick="changeQty(\'' + item.id + '\', -1)">−</button>' +
+                  '<span>' + item.qty + '</span>' +
+                  '<button onclick="changeQty(\'' + item.id + '\', 1)">+</button>' +
+                '</div>' +
+              '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  // الإجمالي في الدرج والشيك أوت
+  document.getElementById('cart-total').textContent = cartTotal();
+  document.getElementById('checkout-total').textContent = cartTotal();
+  updateSummary();
+}
+
+// ملخص الشيك أوت
+function updateSummary() {
+  var box = document.getElementById('checkout-summary');
+  var cart = getCart();
+
+  if (cart.length === 0) {
+    box.innerHTML = '<p class="summary-line">السلة فاضية لحد دلوقتي.</p>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < cart.length; i++) {
+    html += '<div class="summary-line"><span>' + cart[i].name + ' × ' + cart[i].qty + '</span><span>' + (cart[i].price * cart[i].qty) + ' جنيه</span></div>';
+  }
+  box.innerHTML = html;
+}
+
+// تعديل الكمية
 function changeQty(id, diff) {
   var cart = getCart();
 
   for (var i = 0; i < cart.length; i++) {
     if (cart[i].id === id) {
       cart[i].qty = cart[i].qty + diff;
-
-      // لو الكمية وصلت صفر بنشيل الصنف من السلة
       if (cart[i].qty <= 0) {
-        cart.splice(i, 1);
+        cart.splice(i, 1);  
       }
-      break;   // لقينا الصنف، مفيش داعي نكمل لوب
-    }
-  }
-
-  saveCart(cart);
-  renderCart();
-}
-
-// ---------- ٥) نحذف صنف ----------
-function removeItem(id) {
-  var cart = getCart();
-
-  for (var i = 0; i < cart.length; i++) {
-    if (cart[i].id === id) {
-      cart.splice(i, 1);
       break;
     }
   }
@@ -71,126 +141,58 @@ function removeItem(id) {
   renderCart();
 }
 
-// ---------- ٦) نرسم السلة في الصفحة ----------
-function renderCart() {
-  var box = document.getElementById('cart-box');
-  if (!box) {
-    return;
-  }
-
-  var totalEl = document.getElementById('cart-total');
-  var cart = getCart();
-
-  // لو السلة فاضية
-  if (cart.length === 0) {
-    box.innerHTML = '<p class="empty-note">السلة فاضية. اختار من <a href="menu.html">المنيو</a> الأول.</p>';
-    totalEl.textContent = '0';
-    return;
-  }
-
-  // بنبني HTML لكل صنف ونحطه جوه الصندوق
-  var html = '';
-
-  for (var i = 0; i < cart.length; i++) {
-    var item = cart[i];
-    var lineTotal = item.price * item.qty;
-
-    html += '<div class="cart-line">' +
-              '<div>' +
-                '<strong>' + item.name + '</strong><br>' +
-                '<small>' + item.price + ' × ' + item.qty + ' = ' + lineTotal + ' جنيه</small>' +
-              '</div>' +
-              '<div class="qty-box">' +
-                '<button class="qty-btn" onclick="changeQty(\'' + item.id + '\', -1)">−</button>' +
-                '<span>' + item.qty + '</span>' +
-                '<button class="qty-btn" onclick="changeQty(\'' + item.id + '\', 1)">+</button>' +
-                '<button class="remove-btn" onclick="removeItem(\'' + item.id + '\')">حذف</button>' +
-              '</div>' +
-            '</div>';
-  }
-
-  box.innerHTML = html;
-  totalEl.textContent = cartTotal();
+// فتح وقفل الدرج
+function openCart() {
+  document.body.classList.add('cart-open');
 }
 
-// ---------- ٧) إتمام الطلب ----------
+function closeCart() {
+  document.body.classList.remove('cart-open');
+}
+
+// تأكيد الطلب
 function submitOrder() {
   var cart = getCart();
 
   if (cart.length === 0) {
-    alert('السلة فاضية، اختار من المنيو الأول.');
+    alert('السلة فاضية، اختار طبق الأول.');
     return;
   }
 
-  // بنقرأ اللي العميل كتبه في الفورم
   var name = document.getElementById('name').value;
   var phone = document.getElementById('phone').value;
-  var type = document.getElementById('type').value;
   var address = document.getElementById('address').value;
   var notes = document.getElementById('notes').value;
 
-  // تحقق بسيط: الاسم والموبايل مطلوبين
-  if (name === '' || phone === '') {
-    alert('اكتب اسمك ورقم الموبايل الأول.');
+  if (name === '' || phone === '' || address === '') {
+    alert('اكتب الاسم والموبايل والعنوان.');
     return;
   }
 
-  // بنبني نص الرسالة سطر سطر
   var message = 'أوردر جديد من موقع قطمة\n';
   message += '--------------------\n';
 
   for (var i = 0; i < cart.length; i++) {
-    var item = cart[i];
-    message += '• ' + item.name + ' × ' + item.qty + ' = ' + (item.price * item.qty) + ' جنيه\n';
+    message += '• ' + cart[i].name + ' × ' + cart[i].qty + ' = ' + (cart[i].price * cart[i].qty) + ' جنيه\n';
   }
 
   message += '--------------------\n';
   message += 'الإجمالي: ' + cartTotal() + ' جنيه\n';
   message += 'الاسم: ' + name + '\n';
   message += 'الموبايل: ' + phone + '\n';
-  message += 'نوع الطلب: ' + type + '\n';
-
-  if (address !== '') {
-    message += 'العنوان: ' + address + '\n';
-  }
+  message += 'العنوان: ' + address + '\n';
   if (notes !== '') {
     message += 'ملاحظات: ' + notes + '\n';
   }
 
-  // بنحفظ الطلب في المتصفح (يظهر في صفحة الطلبات المحفوظة)
-  saveOrder({
-    name: name,
-    phone: phone,
-    type: type,
-    address: address,
-    notes: notes,
-    total: cartTotal(),
-    items: cart,
-    time: new Date().toLocaleString('ar-EG')
-  });
+  // encodeURIComponent بتحوّل النص لصيغة تنفع في لينك
+  window.open('https://wa.me/201001234567?text=' + encodeURIComponent(message), '_blank');
 
-  // بنفتح واتساب والرسالة جاهزة.
-  // encodeURIComponent بتحوّل النص لصيغة تنفع تتحط في لينك.
-  var link = 'https://wa.me/201001234567?text=' + encodeURIComponent(message);
-  window.open(link, '_blank');
-
-  // بنفضّي السلة بعد ما الطلب اتبعت
   saveCart([]);
   renderCart();
-  alert('طلبك جاهز في واتساب. دوس إرسال عشان يوصل للمطعم.');
+  closeCart();
+  alert('طلبك جاهز في واتساب، دوس إرسال.');
 }
 
-// ---------- ٨) حفظ الطلب ----------
-function saveOrder(order) {
-  var saved = localStorage.getItem('qatma_orders');
-  var orders = [];
-  if (saved) {
-    orders = JSON.parse(saved);
-  }
-
-  orders.unshift(order);   // unshift بتحط الطلب الجديد في أول الليستة
-  localStorage.setItem('qatma_orders', JSON.stringify(orders));
-}
-
-// ---------- ٩) التشغيل أول ما الصفحة تفتح ----------
+// التشغيل
 renderCart();

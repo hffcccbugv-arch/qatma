@@ -1,0 +1,44 @@
+/* ==========================================================
+   الملف: css/contact.css
+   المسؤول: يوسف ب + عمر ب (صفحة كلمنا)
+   ----------------------------------------------------------
+   تنسيق صفحة التواصل: نجوم التقييم، فورم الشكاوى،
+   وكروت بيانات التواصل.
+   ========================================================== */
+
+/* ---------- ١) النجوم ---------- */
+.stars-input { display: flex; gap: 6px; margin-bottom: 18px; }
+.stars-input button {
+  background: none;
+  border: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: #d8d3c6;
+  padding: 0;
+}
+.stars-input button.on { color: var(--gold); }
+
+/* ---------- ٢) كروت التواصل ---------- */
+.contact-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.contact-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--green); }
+.contact-card p { font-size: 14.5px; color: var(--muted); }
+
+/* ---------- ٣) رسالة النجاح ---------- */
+.form-success {
+  background: var(--sage2);
+  border: 1px solid #cdd8c8;
+  color: var(--green);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 14px;
+  display: none;
+}
+.form-success.show { display: block; }
+
+/* ---------- ٤) الموبايل ---------- */
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr !important; }
+}
+

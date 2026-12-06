@@ -1,32 +1,38 @@
 /* ==========================================================
    الملف: js/about.js
-   المسؤول: عمر هشام
+   المسؤول: عمر أ (صفحة عن المطعم والحجز)
    ----------------------------------------------------------
-   الجافاسكريبت بتاع صفحة "عن المطعم" بس. وظيفته:
-   ١) يفتح ويقفل الأسئلة الشائعة.
-   ٢) يعرض عدد الأصناف في الهيدر.
+   وظيفتين بس:
+   ١) تجهيز رسالة الحجز وفتح واتساب.
+   ٢) عرض عدد الأصناف في السلة.
    ========================================================== */
 
-// ---------- ١) فتح وقفل سؤال ----------
-// الدالة دي بتتنادى من زرار السؤال: onclick="toggleFaq(this)"
-function toggleFaq(button) {
-  // الجواب هو العنصر اللي بعد الزرار في نفس الـ div
-  var item = button.parentElement;
-  var answer = item.querySelector('.faq-answer');
-  var plus = button.querySelector('.plus');
+// الحجز
+function submitReservation() {
+  var name = document.getElementById('res-name').value;
+  var phone = document.getElementById('res-phone').value;
+  var date = document.getElementById('res-date').value;
+  var guests = document.getElementById('res-guests').value;
+  var time = document.getElementById('res-time').value;
 
-  // classList.toggle بتضيف الكلاس لو مش موجود، وتشيله لو موجود
-  answer.classList.toggle('open');
-
-  // بنغيّر علامة + لـ − حسب الحالة
-  if (answer.classList.contains('open')) {
-    plus.textContent = '−';
-  } else {
-    plus.textContent = '+';
+  if (name === '' || phone === '' || date === '') {
+    alert('اكتب الاسم والموبايل والتاريخ.');
+    return;
   }
+
+  var message = 'حجز طاولة في قطمة\n';
+  message += 'الاسم: ' + name + '\n';
+  message += 'الموبايل: ' + phone + '\n';
+  message += 'التاريخ: ' + date + '\n';
+  message += 'الوقت: ' + time + '\n';
+  message += 'عدد الأفراد: ' + guests;
+
+  window.open('https://wa.me/201001234567?text=' + encodeURIComponent(message), '_blank');
+
+  document.getElementById('res-success').classList.add('show');
 }
 
-// ---------- ٢) عدد الأصناف في الهيدر ----------
+// عدد الأصناف في السلة
 function showCartCount() {
   var el = document.getElementById('cart-count');
   if (!el) {
@@ -45,8 +51,7 @@ function showCartCount() {
     count = count + cart[i].qty;
   }
 
-  el.textContent = count > 0 ? ' (' + count + ')' : '';
+  el.textContent = count;
 }
 
-// ---------- ٣) التشغيل ----------
 showCartCount();

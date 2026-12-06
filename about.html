@@ -1,157 +1,142 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     الصفحة: عن المطعم
-     المسؤول: يوسف ب
+     الصفحة: عن المطعم والحجز
+     المسؤول: عمر أ
      الملفات: css/base.css + css/about.css + js/about.js
      ----------------------------------------------------------
-     الصفحة فيها: حكاية المطعم، المواعيد والعنوان والتواصل،
-     أسئلة شائعة بتفتح وتقفل، وفريق المشروع.
+     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
      ========================================================== -->
 <html lang="ar" dir="rtl">
 <head>
-  <!-- ١) بيانات الصفحة -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>عن المطعم | قطمة</title>
-
-  <!-- ٢) ملفات التنسيق -->
+  <!-- خطوط جوجل: خط عربي للعناوين وخط للأرقام والنصوص -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
 
-  <!-- ===== الهيدر ===== -->
-  <header class="header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html">
-        <span class="logo-mark">ق</span>
-        <span>قطمة</span>
-      </a>
-      <nav class="nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="menu.html">المنيو</a>
-        <a href="order.html">الأوردر <span id="cart-count"></span></a>
-        <a class="active" href="about.html">عن المطعم</a>
-      </nav>
-      <a class="header-phone" dir="ltr" href="tel:+201001234567">0100 123 4567</a>
-    </div>
+  <div class="announcement">أكل حلو ومزاج أحلى بيتعمل طازة كل يوم</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-symbol">ق</span>
+      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="menu.html">المنيو</a>
+      <a href="order.html">أوردر أونلاين</a>
+      <a href="about.html" class="active">عن المطعم</a>
+      <a href="contact.html">كلمنا</a>
+    </nav>
+    <a class="header-cart" href="order.html"><span>السلة</span> <b id="cart-count">0</b></a>
   </header>
 
-  <main class="container">
 
-    <div class="page-head">
-      <h1>عن قطمة</h1>
-      <p>مطعم صغير، حكايته بسيطة: أكل بيتي يتعمل صح، وبسعر يقدر عليه الناس.</p>
-    </div>
-
-    <!-- ===== الحكاية ===== -->
-    <section class="card story">
-      <h2>حكايتنا</h2>
-      <p>
-        بدأنا سنة ٢٠١٩ بعربية فول وطعمية على ناصية الشارع، وكان كل همّنا إن الأكل
-        يطلع طازة وطعمه زي طعم البيت. بعد سنتين بقى عندنا مطبخ صغير في شارع الثلاثيني،
-        وزدنا المشويات على الفحم والساندوتشات. النهاردة بنطبخ نفس الأكل بنفس الطريقة،
-        بس بقينا نوصّله لحد باب البيت.
-      </p>
-    </section>
-
-    <!-- ===== المواعيد والعنوان والتواصل ===== -->
-    <div class="info-grid">
-
-      <div class="info-card">
-        <h3>المواعيد</h3>
-        <p>السبت – الخميس: ١٢ الظهر لحد ٢ بعد نص الليل.<br>الجمعة: ١ بعد الصلاة لحد ٢ بعد نص الليل.</p>
-      </div>
-
-      <div class="info-card">
-        <h3>العنوان</h3>
-        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية.<br>
-          <a href="https://maps.google.com/?q=Ismailia" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
-        </p>
-      </div>
-
-      <div class="info-card">
-        <h3>التواصل</h3>
-        <p>
-          تليفون: <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
-          واتساب: <a href="https://wa.me/201001234567" target="_blank" rel="noopener">ابعتلنا رسالة</a>
-        </p>
-      </div>
-
-    </div>
-
-    <!-- ===== الأسئلة الشائعة: كل سؤال زرار، والجواب تحته ===== -->
-    <section class="card faq">
-      <h2>أسئلة بتتكرر</h2>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>بتوصّلوا لأي مناطق؟</span>
-          <span class="plus">+</span>
-        </button>
-        <p class="faq-answer">بنوصّل كل الإسماعيلية. المناطق البعيدة بنكلم العميل نبلغه برسوم التوصيل قبل ما نطلع.</p>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>الأوردر بياخد قد إيه؟</span>
-          <span class="plus">+</span>
-        </button>
-        <p class="faq-answer">من ٢٠ لـ٢٥ دقيقة في وسط البلد، وأكتر شوية في الأوقات المزدحمة.</p>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>بتقبلوا الدفع إيه؟</span>
-          <span class="plus">+</span>
-        </button>
-        <p class="faq-answer">كاش مع الدليفري، أو تحويل على فودافون كاش. الدفع عند الاستلام متاح برضه.</p>
+  <main>
+    <!-- الحكاية -->
+    <section class="section-pad">
+      <div class="story">
+        <img src="images/story.jpg" alt="مشويات على الفحم">
+        <div>
+          <div class="eyebrow">حكايتنا</div>
+          <h2>تعالى زي ما انت.<br><em>وامشي مبسوط.</em></h2>
+          <p>بدأنا سنة ٢٠١٩ بعربية فول وطعمية على ناصية الشارع، وكان كل همّنا إن الأكل يطلع طازة وطعمه زي طعم البيت.</p>
+          <p>بعد سنتين بقى عندنا مطبخ صغير في شارع الثلاثيني، وزدنا المشويات على الفحم والساندوتشات. النهاردة بنطبخ نفس الأكل بنفس الطريقة، بس بقينا نوصّله لحد باب البيت.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== فريق المشروع: مين عمل إيه ===== -->
-    <section class="card team">
-      <h2>فريق المشروع</h2>
-      <p class="empty-note">المشروع ده من مادة Web Design &amp; Development، وكل عضو عمل صفحة بنفسه.</p>
-
-      <div class="team-list">
-        <div class="team-row"><span>مازن</span><span>الصفحة الرئيسية</span></div>
-        <div class="team-row"><span>زياد</span><span>صفحة المنيو</span></div>
-        <div class="team-row"><span>يوسف أ</span><span>صفحة الأوردر</span></div>
-        <div class="team-row"><span>يوسف ب</span><span>صفحة عن المطعم</span></div>
-        <div class="team-row"><span>عمر</span><span>صفحة الطلبات المحفوظة</span></div>
+    <!-- القيم -->
+    <section class="section-pad" style="padding-top:0;">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">بنشتغل إزاي</div>
+          <h2>تلات حاجات<br><em>مش بنتنازل عنها.</em></h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="value"><span>١</span><h3>طازة كل يوم</h3><p>بنشتري المكونات كل يوم الصبح، ومفيش حاجة بتتحفظ من يوم ليوم.</p></div>
+        <div class="value"><span>٢</span><h3>على الفحم بجد</h3><p>المشويات بتتعمل وقت الطلب على الفحم، مش على الجريل الكهربا.</p></div>
+        <div class="value"><span>٣</span><h3>سعر على قد الإيد</h3><p>وجبة كاملة تبدأ من ١٤٠ جنيه، من غير أي رسوم مخفية.</p></div>
       </div>
     </section>
 
+    <!-- الحجز -->
+    <section class="reservation" id="reservation">
+      <div>
+        <div class="eyebrow">هنحجزلك مكان</div>
+        <h2>طاولتك<br><em>مستنياك.</em></h2>
+        <p>احجز قبل ما تيجي عشان ما تستناش. اكتب اسمك والموبايل والميعاد وعدد الأفراد.</p>
+        <p class="form-note">الحجز بيتبعت للمطعم على واتساب بعد ما تدوس الزرار.</p>
+      </div>
+      <div class="reservation-card">
+        <h3>احجز طاولة</h3>
+        <label>الاسم
+          <input id="res-name" type="text" placeholder="اسمك إيه؟">
+        </label>
+        <label>رقم الموبايل
+          <input id="res-phone" type="tel" placeholder="01xxxxxxxxx">
+        </label>
+        <div class="form-two">
+          <label>التاريخ
+            <input id="res-date" type="date">
+          </label>
+          <label>عدد الأفراد
+            <select id="res-guests">
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
+            </select>
+          </label>
+        </div>
+        <label>الوقت
+          <select id="res-time">
+            <option>2:00 م</option><option>4:00 م</option><option>6:00 م</option><option>8:00 م</option><option>10:00 م</option><option>12:00 ص</option>
+          </select>
+        </label>
+        <button class="button button-full" onclick="submitReservation()">ابعت الحجز على واتساب</button>
+        <div class="form-success" id="res-success">تم تجهيز رسالة الحجز في واتساب، دوس إرسال.</div>
+      </div>
+    </section>
   </main>
 
-  <!-- ===== الفوتر ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>قطمة</h4>
-          <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتحضّر بعد الطلب.</p>
-        </div>
-        <div>
-          <h4>الصفحات</h4>
-          <p>
-            <a href="index.html">الرئيسية</a><br>
-            <a href="menu.html">المنيو</a><br>
-            <a href="order.html">الأوردر</a><br>
-            <a href="about.html">عن المطعم</a>
-          </p>
-        </div>
-        <div>
-          <h4>تواصل</h4>
-          <p>
-            <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
-            <a href="orders.html">الطلبات المحفوظة (لوحة التحكم)</a>
-          </p>
-        </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>قطمة</h4>
+        <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتعمل بعد الطلب.</p>
       </div>
-      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.<br>
-        الصفحة دي من عمل: <span class="page-owner">يوسف</span></p>
+      <div>
+        <h4>الصفحات</h4>
+        <p>
+          <a href="index.html">الرئيسية</a><br>
+          <a href="menu.html">المنيو</a><br>
+          <a href="order.html">أوردر أونلاين</a><br>
+          <a href="about.html" class="active">عن المطعم</a><br>
+          <a href="contact.html">كلمنا</a
+        </p>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <p>
+          <a href="https://wa.me/201001234567">واتساب</a><br>
+          <a href="https://www.facebook.com/qatma.restaurant">فيسبوك</a><br>
+          <a href="https://www.instagram.com/qatma.restaurant">انستجرام</a><br>
+          <a dir="ltr" href="tel:+201001234567">0100 123 4567</a>
+        </p>
+      </div>
+      <div>
+        <h4>العنوان</h4>
+        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
+      <span>الصفحة دي من عمل: <span class="page-owner">عمر أ</span></span>
     </div>
   </footer>
 
