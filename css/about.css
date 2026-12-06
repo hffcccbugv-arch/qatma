@@ -1,32 +1,18 @@
 /* ==========================================================
-   الملف: css/about.css
-   المسؤول: عمر أ (صفحة عن المطعم والحجز)
+   File: css/about.css
+   Owner: Omar A / عمر أ
    ----------------------------------------------------------
-   تنسيق صفحة عن المطعم: الحكاية، القيم، وفورم الحجز.
+   The story photo and the reservation card on the about page.
    ========================================================== */
 
-/* ---------- ١) الحكاية ---------- */
-.story { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-.story img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
-.story h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 12px; }
-.story h2 em { font-style: normal; color: var(--clay-dark); }
-.story p { color: var(--muted); margin-bottom: 12px; }
-
-/* ---------- ٢) القيم ---------- */
-.value { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.value span { font-size: 20px; color: var(--clay-dark); }
-.value h3 { font-size: 17px; margin: 8px 0 4px; }
-.value p { font-size: 14px; color: var(--muted); }
-
-/* ---------- ٣) الحجز ---------- */
-.reservation { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; padding: 70px 7.5%; background: var(--sage2); }
-.reservation h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 800; margin-bottom: 12px; }
-.reservation h2 em { font-style: normal; color: var(--clay-dark); }
-.reservation p { color: var(--muted); margin-bottom: 16px; }
-.reservation-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-.reservation-card h3 { font-size: 18px; margin-bottom: 16px; }
-
-/* ---------- ٤) الموبايل ---------- */
 @media (max-width: 900px) {
-  .story, .reservation { grid-template-columns: 1fr; padding: 44px 6%; }
+  .story-photo {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 650px) {
+  .reservation-note {
+    margin-top: 22px;
+  }
 }

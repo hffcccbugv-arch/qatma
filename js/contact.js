@@ -1,62 +1,59 @@
-/* ==========================================================
-   الملف: js/contact.js
-   المسؤول: يوسف ب + عمر ب (صفحة كلمنا)
-   ----------------------------------------------------------
-   وظيفتين بس:
-   ١) تلوين النجوم لحد اللي المستخدم يدوس عليه (setStars).
-   ٢) التحقق من الرسالة وعرض رسالة شكر (sendFeedback).
-   ========================================================== */
+/* Contact page: complaint form + star rating + bag counter + mobile menu */
 
-var rating = 0;   // عدد النجوم اللي اختارها المستخدم
+var rating = 0;
+var stars = document.querySelectorAll('[data-rating]');
 
-// النجوم
-function setStars(value) {
-  rating = value;
+for (var i = 0; i < stars.length; i++) {
+  stars[i].addEventListener('click', function () {
+    rating = Number(this.dataset.rating);
 
-  var buttons = document.querySelectorAll('#stars button');
-
-  for (var i = 0; i < buttons.length; i++) {
-    if (i < value) {
-      buttons[i].classList.add('on');    
-    } else {
-      buttons[i].classList.remove('on'); 
+    for (var j = 0; j < stars.length; j++) {
+      if (Number(stars[j].dataset.rating) <= rating) {
+        stars[j].classList.add('selected');
+      } else {
+        stars[j].classList.remove('selected');
+      }
     }
-  }
+
+    document.getElementById('ratingHint').textContent = 'You selected ' + rating + ' out of 5 stars.';
+    document.getElementById('ratingFeedback').textContent = '';
+  });
 }
 
-// إرسال الرسالة
-function sendFeedback() {
-  var name = document.getElementById('msg-name').value;
-  var text = document.getElementById('msg-text').value;
+document.getElementById('submitRating').addEventListener('click', function () {
+  var box = document.getElementById('ratingFeedback');
 
-  if (name === '' || text === '') {
-    alert('اكتب اسمك ورسالتك.');
-    return;
+  if (rating === 0) {
+    box.textContent = 'Please select a star rating first.';
+  } else {
+    box.textContent = 'Thank you for your rating! (This demo does not save ratings to a server.)';
   }
+});
 
-  document.getElementById('msg-success').classList.add('show');
-}
+document.getElementById('complaintForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  document.getElementById('complaintFeedback').textContent =
+    'Thank you for your message. This is a demo form and does not send messages. Please call 0100 123 4567 to contact us.';
+  event.target.reset();
+});
 
-// عدد الأصناف في السلة
-function showCartCount() {
-  var el = document.getElementById('cart-count');
-  if (!el) {
-    return;
-  }
-
-  var saved = localStorage.getItem('qatma_cart');
-  if (!saved) {
-    return;
-  }
-
-  var cart = JSON.parse(saved);
+function updateBagCount() {
+  var saved = localStorage.getItem('qatma_bag');
+  var bag = saved ? JSON.parse(saved) : [];
   var count = 0;
 
-  for (var i = 0; i < cart.length; i++) {
-    count = count + cart[i].qty;
+  for (var i = 0; i < bag.length; i++) {
+    count = count + bag[i].qty;
   }
 
-  el.textContent = count;
+  document.getElementById('headerCartCount').textContent = count;
 }
 
-showCartCount();
+var mobileBtn = document.getElementById('mobileMenuBtn');
+var nav = document.getElementById('mainNav');
+
+mobileBtn.addEventListener('click', function () {
+  nav.classList.toggle('open');
+});
+
+updateBagCount();

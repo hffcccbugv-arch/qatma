@@ -1,10 +1,4 @@
-/* ==========================================================
-   الملف: js/menu.js
-   المسؤول: مازن (صفحة المنيو)
-   ----------------------------------------------------------
-   المنيو معمول زي كتاب: array فيها مسارات الصور،
-   و index بيتحرك صفحتين كل ما تدوس على زرار.
-   ========================================================== */
+/* Menu page: the menu book + bag counter + mobile menu */
 
 var pages = [
   'menu-pages/menu-1.jpg',
@@ -17,13 +11,13 @@ var pages = [
   'menu-pages/menu-8.jpg'
 ];
 
-var index = 0;   // أول صفحة في الكتاب
+var index = 0;
 
-// بيحط الصفحتين اللي عند الـ index في الكتاب
 function showPages() {
-  document.getElementById('page-right').src = pages[index];
-  document.getElementById('page-left').src = pages[index + 1];
-  document.getElementById('page-num').textContent = (index + 1) + ' - ' + (index + 2) + ' من ' + pages.length;
+  document.getElementById('pageRight').src = pages[index];
+  document.getElementById('pageLeft').src = pages[index + 1];
+  document.getElementById('pageNumber').textContent =
+    'PAGES ' + (index + 1) + ' - ' + (index + 2) + ' OF ' + pages.length;
 }
 
 function nextPage() {
@@ -40,27 +34,24 @@ function prevPage() {
   }
 }
 
-// عدد الأصناف في السلة
-function showCartCount() {
-  var el = document.getElementById('cart-count');
-  if (!el) {
-    return;
-  }
-
-  var saved = localStorage.getItem('qatma_cart');
-  if (!saved) {
-    return;
-  }
-
-  var cart = JSON.parse(saved);
+function updateBagCount() {
+  var saved = localStorage.getItem('qatma_bag');
+  var bag = saved ? JSON.parse(saved) : [];
   var count = 0;
 
-  for (var i = 0; i < cart.length; i++) {
-    count = count + cart[i].qty;
+  for (var i = 0; i < bag.length; i++) {
+    count = count + bag[i].qty;
   }
 
-  el.textContent = count;
+  document.getElementById('headerCartCount').textContent = count;
 }
 
+var mobileBtn = document.getElementById('mobileMenuBtn');
+var nav = document.getElementById('mainNav');
+
+mobileBtn.addEventListener('click', function () {
+  nav.classList.toggle('open');
+});
+
 showPages();
-showCartCount();
+updateBagCount();

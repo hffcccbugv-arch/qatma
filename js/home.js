@@ -1,30 +1,22 @@
-/* ==========================================================
-   الملف: js/home.js
-   المسؤول: يوسف أ (صفحة الرئيسية)
-   ----------------------------------------------------------
-   ملف صغير: بيعرض عدد الأصناف اللي في السلة في الهيدر.
-   السلة محفوظة في المتصفح تحت الاسم qatma_cart.
-   ========================================================== */
+/* Home page: bag counter + mobile menu */
 
-function showCartCount() {
-  var el = document.getElementById('cart-count');
-  if (!el) {
-    return;                     
-  }
-
-  var saved = localStorage.getItem('qatma_cart');
-  if (!saved) {
-    return;                     
-  }
-
-  var cart = JSON.parse(saved); 
+function updateBagCount() {
+  var saved = localStorage.getItem('qatma_bag');
+  var bag = saved ? JSON.parse(saved) : [];
   var count = 0;
 
-  for (var i = 0; i < cart.length; i++) {
-    count = count + cart[i].qty;
+  for (var i = 0; i < bag.length; i++) {
+    count = count + bag[i].qty;
   }
 
-  el.textContent = count;
+  document.getElementById('headerCartCount').textContent = count;
 }
 
-showCartCount();
+var mobileBtn = document.getElementById('mobileMenuBtn');
+var nav = document.getElementById('mainNav');
+
+mobileBtn.addEventListener('click', function () {
+  nav.classList.toggle('open');
+});
+
+updateBagCount();

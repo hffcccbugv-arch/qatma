@@ -1,26 +1,24 @@
 /* ==========================================================
-   الملف: css/order.css
-   المسؤول: زياد (صفحة الأوردر أونلاين)
+   File: css/order.css
+   Owner: Ziad / زياد
    ----------------------------------------------------------
-   تنسيق صفحة الأوردر: شبكة الدليفري بالصور، والشيك أوت.
+   The dish photo on a delivery card. Dishes without a photo
+   use the text banner that is already in base.css.
    ========================================================== */
 
-/* ---------- ١) شبكة الدليفري ---------- */
-.delivery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
-.delivery-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
-.delivery-head p { color: var(--muted); font-size: 15px; }
+.product-photo {
+  display: block;
+}
 
-/* ---------- ٢) الشيك أوت ---------- */
-.checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; padding: 10px 7.5% 70px; }
+.product-photo .product-label {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
 
-.checkout-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-.checkout-card h2 { font-size: 19px; margin-bottom: 16px; }
-
-.checkout-summary { display: flex; flex-direction: column; gap: 10px; }
-.summary-line { display: flex; justify-content: space-between; font-size: 14.5px; color: var(--muted); }
-.summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; border-top: 2px solid var(--green); padding-top: 12px; margin-top: 6px; }
-
-/* ---------- ٣) الموبايل ---------- */
-@media (max-width: 900px) {
-  .checkout { grid-template-columns: 1fr; padding: 10px 6% 50px; }
+@media (max-width: 650px) {
+  .product-photo .product-label {
+    top: 9px;
+    left: 9px;
+    padding: 4px 6px;
+  }
 }

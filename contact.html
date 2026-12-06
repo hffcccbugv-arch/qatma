@@ -1,140 +1,89 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     الصفحة: كلمنا: تقييم وشكاوى واقتراحات
-     المسؤول: يوسف ب + عمر ب
-     الملفات: css/base.css + css/contact.css + js/contact.js
-     ----------------------------------------------------------
-     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
+     Page: Contact & feedback
+     Owner: Youssef B + Omar B / يوسف ب + عمر ب
+     Files: css/base.css + css/contact + js/contact.js
      ========================================================== -->
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>كلمنا | قطمة</title>
-  <!-- خطوط جوجل: خط عربي للعناوين وخط للأرقام والنصوص -->
+  <meta name="theme-color" content="#101a2b">
+  <title>Contact — Qatmah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
-
-  <div class="announcement">أكل حلو ومزاج أحلى بيتعمل طازة كل يوم</div>
+  <div class="announcement"><span class="announcement-dot"></span> GOOD FOOD, GOOD MOOD <span class="announcement-sep">✳</span> MADE FRESH EVERY DAY</div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-symbol">ق</span>
-      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
+    <a class="brand" href="index.html" aria-label="Qatmah home">
+      <span class="brand-symbol">q<span>.</span></span>
+      <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html">الرئيسية</a>
-      <a href="menu.html">المنيو</a>
-      <a href="order.html">أوردر أونلاين</a>
-      <a href="about.html">عن المطعم</a>
-      <a href="contact.html" class="active">كلمنا</a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Order online</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <a class="header-cart" href="order.html"><span>السلة</span> <b id="cart-count">0</b></a>
+    <a class="header-cart" href="order.html"><span class="bag-icon">▱</span><span>My bag</span><b id="headerCartCount">0</b></a>
   </header>
 
-
   <main>
-    <div class="page-head">
-      <div class="eyebrow" style="justify-content:center;">رأيك يهمنا</div>
-      <h1>كلمنا</h1>
-      <p>قيّم تجربتك، أو ابعت شكوى أو اقتراح. بنقرا كل حاجة بتوصلنا.</p>
-    </div>
-
-    <section class="section-pad" style="padding-top:10px;">
-      <div class="grid-2 contact-layout">
-
-        <!-- فورم التقييم والشكاوى -->
-        <div class="checkout-card">
-          <h2>قيّم تجربتك</h2>
-
-          <!-- النجوم: كل نجمة زرار، والجافاسكريبت بيلوّن لحد اللي تدوس عليه -->
-          <div class="stars-input" id="stars">
-            <button onclick="setStars(1)">★</button>
-            <button onclick="setStars(2)">★</button>
-            <button onclick="setStars(3)">★</button>
-            <button onclick="setStars(4)">★</button>
-            <button onclick="setStars(5)">★</button>
+    <section class="feedback-section section-pad" id="feedback">
+      <div class="feedback-heading"><div class="eyebrow"><span></span> WE VALUE YOUR FEEDBACK</div><h2>We Value <em>Your Feedback.</em></h2><p>Share a complaint or suggestion, and let us know how your experience was.</p></div>
+      <div class="feedback-grid">
+        <form class="feedback-card" id="complaintForm">
+          <div class="form-card-heading"><span>01 / COMPLAINTS &amp; SUGGESTIONS</span><h3>Complaints &amp; Suggestions</h3><p>Call us at <a href="tel:+201001234567">0100 123 4567</a> or send us a message below.</p></div>
+          <label>Your Name<input name="name" placeholder="Enter your name" required></label>
+          <label>Phone Number<input name="phone" type="tel" placeholder="Your phone number (optional)"></label>
+          <label>Your Message<textarea name="message" rows="4" placeholder="Tell us how we can help..." required></textarea></label>
+          <button class="button button-dark button-full" type="submit">Send Message <span>↗</span></button>
+          <div class="form-feedback" id="complaintFeedback" role="status"></div>
+        </form>
+        <div class="feedback-card rating-card">
+          <div class="form-card-heading"><span>02 / RATE YOUR EXPERIENCE</span><h3>Rate Your Experience</h3><p>Select the number of stars that best describes your visit.</p></div>
+          <div class="rating-stars" id="ratingStars" role="group" aria-label="Rate from one to five stars">
+            <button type="button" data-rating="1" aria-label="One star">★</button><button type="button" data-rating="2" aria-label="Two stars">★</button><button type="button" data-rating="3" aria-label="Three stars">★</button><button type="button" data-rating="4" aria-label="Four stars">★</button><button type="button" data-rating="5" aria-label="Five stars">★</button>
           </div>
-
-          <label>نوع الرسالة
-            <select id="msg-type">
-              <option>تقييم</option>
-              <option>شكوى</option>
-              <option>اقتراح</option>
-              <option>استفسار</option>
-            </select>
-          </label>
-          <label>الاسم
-            <input id="msg-name" type="text" placeholder="اسمك إيه؟">
-          </label>
-          <label>رقم الموبايل (اختياري)
-            <input id="msg-phone" type="tel" placeholder="01xxxxxxxxx">
-          </label>
-          <label>رسالتك
-            <textarea id="msg-text" rows="4" placeholder="اكتب هنا..."></textarea>
-          </label>
-          <button class="button button-full" onclick="sendFeedback()">ابعت الرسالة</button>
-          <div class="form-success" id="msg-success">وصلتنا رسالتك، شكرًا إنك قلت لنا.</div>
+          <p class="rating-hint" id="ratingHint">No rating selected yet.</p>
+          <button class="button button-dark button-full" type="button" id="submitRating">Submit Rating <span>↗</span></button>
+          <div class="form-feedback" id="ratingFeedback" role="status"></div>
         </div>
-
-        <!-- بيانات التواصل -->
-        <div>
-          <div class="contact-card" style="margin-bottom:14px;">
-            <h3>التليفون والواتساب</h3>
-            <p><a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>من ١٢ الظهر لحد ٢ بعد نص الليل.</p>
-          </div>
-          <div class="contact-card" style="margin-bottom:14px;">
-            <h3>العنوان</h3>
-            <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية.</p>
-          </div>
-          <div class="contact-card">
-            <h3>تابعنا</h3>
-            <p>واتساب · فيسبوك · انستجرام<br>كل جديد بينزل على صفحاتنا الأول.</p>
-          </div>
-        </div>
-
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <h4>قطمة</h4>
-        <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتعمل بعد الطلب.</p>
-      </div>
-      <div>
-        <h4>الصفحات</h4>
-        <p>
-          <a href="index.html">الرئيسية</a><br>
-          <a href="menu.html">المنيو</a><br>
-          <a href="order.html">أوردر أونلاين</a><br>
-          <a href="about.html">عن المطعم</a><br>
-          <a href="contact.html" class="active">كلمنا</a
-        </p>
-      </div>
-      <div>
-        <h4>تابعنا</h4>
-        <p>
-          <a href="https://wa.me/201001234567">واتساب</a><br>
-          <a href="https://www.facebook.com/qatma.restaurant">فيسبوك</a><br>
-          <a href="https://www.instagram.com/qatma.restaurant">انستجرام</a><br>
-          <a dir="ltr" href="tel:+201001234567">0100 123 4567</a>
-        </p>
-      </div>
-      <div>
-        <h4>العنوان</h4>
-        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية</p>
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <span class="brand-symbol">q<span>.</span></span>
+        <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
+      </a>
+      <p>
+        Good food. Better moments.<br>That's the Qatmah way.<br>
+        <a href="https://wa.me/201001234567">WhatsApp</a> ·
+        <a href="https://www.facebook.com/">Facebook</a> ·
+        <a href="https://www.instagram.com/">Instagram</a> ·
+        <a href="tel:+201001234567">0100 123 4567</a>
+      </p>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order online</a>
+        <a href="about.html">Our story</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
-      <span>الصفحة دي من عمل: <span class="page-owner">يوسف ب + عمر ب</span></span>
+      <span>© 2026 Qatmah. All rights reserved.</span>
+      <span>MADE FOR GOOD MOMENTS <b>✳</b></span>
     </div>
   </footer>
 

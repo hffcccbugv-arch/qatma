@@ -1,57 +1,54 @@
-/* ==========================================================
-   الملف: js/about.js
-   المسؤول: عمر أ (صفحة عن المطعم والحجز)
-   ----------------------------------------------------------
-   وظيفتين بس:
-   ١) تجهيز رسالة الحجز وفتح واتساب.
-   ٢) عرض عدد الأصناف في السلة.
-   ========================================================== */
+/* Our story page: reservation form + bag counter + mobile menu */
 
-// الحجز
-function submitReservation() {
-  var name = document.getElementById('res-name').value;
-  var phone = document.getElementById('res-phone').value;
-  var date = document.getElementById('res-date').value;
-  var guests = document.getElementById('res-guests').value;
-  var time = document.getElementById('res-time').value;
+var form = document.getElementById('reservationForm');
+var dateField = document.getElementById('reservationDate');
+var feedback = document.getElementById('reservationFeedback');
 
-  if (name === '' || phone === '' || date === '') {
-    alert('اكتب الاسم والموبايل والتاريخ.');
-    return;
-  }
+function setMinDate() {
+  var today = new Date();
+  var local = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
+  dateField.min = local.toISOString().slice(0, 10);
+}
 
-  var message = 'حجز طاولة في قطمة\n';
-  message += 'الاسم: ' + name + '\n';
-  message += 'الموبايل: ' + phone + '\n';
-  message += 'التاريخ: ' + date + '\n';
-  message += 'الوقت: ' + time + '\n';
-  message += 'عدد الأفراد: ' + guests;
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+
+  var data = new FormData(form);
+  var message = 'Reservation at Qatmah\n';
+  message += 'Name: ' + data.get('name') + '\n';
+  message += 'Phone: ' + data.get('phone') + '\n';
+  message += 'Date: ' + data.get('date') + '\n';
+  message += 'Time: ' + data.get('time') + '\n';
+  message += 'Guests: ' + data.get('guests');
 
   window.open('https://wa.me/201001234567?text=' + encodeURIComponent(message), '_blank');
 
-  document.getElementById('res-success').classList.add('show');
-}
+  feedback.textContent = 'Thank you, ' + data.get('name') + '! Your table request for ' +
+    data.get('guests') + ' on ' + data.get('date') + ' at ' + data.get('time') +
+    ' is ready to send on WhatsApp.';
 
-// عدد الأصناف في السلة
-function showCartCount() {
-  var el = document.getElementById('cart-count');
-  if (!el) {
-    return;
-  }
+  form.reset();
+  setMinDate();
+});
 
-  var saved = localStorage.getItem('qatma_cart');
-  if (!saved) {
-    return;
-  }
-
-  var cart = JSON.parse(saved);
+function updateBagCount() {
+  var saved = localStorage.getItem('qatma_bag');
+  var bag = saved ? JSON.parse(saved) : [];
   var count = 0;
 
-  for (var i = 0; i < cart.length; i++) {
-    count = count + cart[i].qty;
+  for (var i = 0; i < bag.length; i++) {
+    count = count + bag[i].qty;
   }
 
-  el.textContent = count;
+  document.getElementById('headerCartCount').textContent = count;
 }
 
-showCartCount();
+var mobileBtn = document.getElementById('mobileMenuBtn');
+var nav = document.getElementById('mainNav');
+
+mobileBtn.addEventListener('click', function () {
+  nav.classList.toggle('open');
+});
+
+setMinDate();
+updateBagCount();

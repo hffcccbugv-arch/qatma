@@ -1,99 +1,92 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     الصفحة: المنيو
-     المسؤول: مازن
-     الملفات: css/base.css + css/menu.css + js/menu.js
-     ----------------------------------------------------------
-     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
+     Page: Menu
+     Owner: Mazen / مازن
+     Files: css/base.css + css/menu + js/menu.js
      ========================================================== -->
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المنيو | قطمة</title>
-  <!-- خطوط جوجل: خط عربي للعناوين وخط للأرقام والنصوص -->
+  <meta name="theme-color" content="#101a2b">
+  <title>Menu — Qatmah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-  <div class="announcement">أكل حلو ومزاج أحلى بيتعمل طازة كل يوم</div>
+  <div class="announcement"><span class="announcement-dot"></span> GOOD FOOD, GOOD MOOD <span class="announcement-sep">✳</span> MADE FRESH EVERY DAY</div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-symbol">ق</span>
-      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
+    <a class="brand" href="index.html" aria-label="Qatmah home">
+      <span class="brand-symbol">q<span>.</span></span>
+      <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html">الرئيسية</a>
-      <a href="menu.html" class="active">المنيو</a>
-      <a href="order.html">أوردر أونلاين</a>
-      <a href="about.html">عن المطعم</a>
-      <a href="contact.html">كلمنا</a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Order online</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <a class="header-cart" href="order.html"><span>السلة</span> <b id="cart-count">0</b></a>
+    <a class="header-cart" href="order.html"><span class="bag-icon">▱</span><span>My bag</span><b id="headerCartCount">0</b></a>
   </header>
 
   <main>
-    <!-- عنوان الصفحة -->
-    <div class="page-head">
-      <div class="eyebrow" style="justify-content:center;">منيو قطمة</div>
-      <h1>المنيو</h1>
-      <p>المنيو كله بالصور والأسعار. دوس على «التالي» عشان تكمّل الصفحات.</p>
-    </div>
-
-    <!-- الكتاب: صفحتين جانب بعض وزرار للتقليب -->
-    <section class="book-wrap">
-      <div class="book">
-        <button class="book-arrow" onclick="prevPage()">السابق</button>
-        <div class="book-pages">
-          <img id="page-right" src="menu-pages/menu-1.jpg" alt="صفحة من المنيو">
-          <img id="page-left" src="menu-pages/menu-2.jpg" alt="صفحة من المنيو">
-        </div>
-        <button class="book-arrow" onclick="nextPage()">التالي</button>
+    <section class="menu-section section-pad" id="menu">
+      <div class="section-top">
+        <div><div class="eyebrow"><span></span> TAKE A LOOK AROUND</div><h2>A menu made<br><em>to make you smile.</em></h2></div>
+        <p>Find your favourites, discover something new<br>and make room for one more bite.</p>
       </div>
-      <div class="book-foot">
-        <span id="page-num">1 - 2 من 8</span>
-        <a class="button" href="order.html">اطلب من المنيو</a>
+      <div class="menu-feature">
+        <div class="menu-feature-copy qatmah-cover">
+          <span class="mini-kicker">WELCOME TO</span>
+          <h3>QATMAH<br><em>قَطْمَة</em></h3>
+          <p>Food brings us together. A taste worth coming back for.</p>
+        </div>
+        <div class="menu-gallery-wrap">
+          <div class="flipbook-top"><span><i></i> QATMAH MENU</span><span id="pageNumber">PAGES 1 - 2 OF 8</span></div>
+          <div class="book">
+            <button class="book-arrow" type="button" onclick="prevPage()">‹ PREV</button>
+            <div class="book-pages">
+              <figure class="menu-page"><img id="pageRight" src="menu-pages/menu-1.jpg" alt="Qatmah menu page"></figure>
+              <figure class="menu-page"><img id="pageLeft" src="menu-pages/menu-2.jpg" alt="Qatmah menu page"></figure>
+            </div>
+            <button class="book-arrow" type="button" onclick="nextPage()">NEXT ›</button>
+          </div>
+          <div class="menu-bottom-note"><span>✳</span> THE WHOLE MENU, ONE PAGE AT A TIME <a href="order.html">ORDER ONLINE →</a></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <h4>قطمة</h4>
-        <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتعمل بعد الطلب.</p>
-      </div>
-      <div>
-        <h4>الصفحات</h4>
-        <p>
-          <a href="index.html">الرئيسية</a><br>
-          <a href="menu.html" class="active">المنيو</a><br>
-          <a href="order.html">أوردر أونلاين</a><br>
-          <a href="about.html">عن المطعم</a><br>
-          <a href="contact.html">كلمنا</a
-        </p>
-      </div>
-      <div>
-        <h4>تابعنا</h4>
-        <p>
-          <a href="https://wa.me/201001234567">واتساب</a><br>
-          <a href="https://www.facebook.com/qatma.restaurant">فيسبوك</a><br>
-          <a href="https://www.instagram.com/qatma.restaurant">انستجرام</a><br>
-          <a dir="ltr" href="tel:+201001234567">0100 123 4567</a>
-        </p>
-      </div>
-      <div>
-        <h4>العنوان</h4>
-        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية</p>
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <span class="brand-symbol">q<span>.</span></span>
+        <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
+      </a>
+      <p>
+        Good food. Better moments.<br>That's the Qatmah way.<br>
+        <a href="https://wa.me/201001234567">WhatsApp</a> ·
+        <a href="https://www.facebook.com/">Facebook</a> ·
+        <a href="https://www.instagram.com/">Instagram</a> ·
+        <a href="tel:+201001234567">0100 123 4567</a>
+      </p>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order online</a>
+        <a href="about.html">Our story</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
-      <span>الصفحة دي من عمل: <span class="page-owner">مازن</span></span>
+      <span>© 2026 Qatmah. All rights reserved.</span>
+      <span>MADE FOR GOOD MOMENTS <b>✳</b></span>
     </div>
   </footer>
 

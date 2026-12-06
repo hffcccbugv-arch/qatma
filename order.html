@@ -1,220 +1,107 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     الصفحة: أوردر أونلاين
-     المسؤول: زياد
-     الملفات: css/base.css + css/order.css + js/order.js
-     ----------------------------------------------------------
-     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
+     Page: Order online
+     Owner: Ziad / زياد
+     Files: css/base.css + css/order + js/order.js
      ========================================================== -->
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أوردر أونلاين | قطمة</title>
-  <!-- خطوط جوجل: خط عربي للعناوين وخط للأرقام والنصوص -->
+  <meta name="theme-color" content="#101a2b">
+  <title>Order online — Qatmah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/order.css">
 </head>
 <body>
-  <div class="announcement">أكل حلو ومزاج أحلى بيتعمل طازة كل يوم</div>
+  <div class="announcement"><span class="announcement-dot"></span> GOOD FOOD, GOOD MOOD <span class="announcement-sep">✳</span> MADE FRESH EVERY DAY</div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-symbol">ق</span>
-      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
+    <a class="brand" href="index.html" aria-label="Qatmah home">
+      <span class="brand-symbol">q<span>.</span></span>
+      <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html">الرئيسية</a>
-      <a href="menu.html">المنيو</a>
-      <a href="order.html" class="active">أوردر أونلاين</a>
-      <a href="about.html">عن المطعم</a>
-      <a href="contact.html">كلمنا</a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Order online</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <a class="header-cart" href="order.html"><span>السلة</span> <b id="cart-count">0</b></a>
+    <button class="header-cart" id="openCart"><span class="bag-icon">▱</span><span>My bag</span><b id="headerCartCount">0</b></button>
   </header>
 
   <main>
-    <!-- عنوان الصفحة -->
-    <div class="page-head">
-      <div class="eyebrow" style="justify-content:center;">دليفري</div>
-      <h1>أوردر أونلاين</h1>
-      <p>اختار أطباقك، عدّل الكميات، وبعدين كمّل بياناتك في الشيك أوت.</p>
-    </div>
-
-    <!-- شبكة الدليفري بالصور -->
-    <section class="section-pad" style="padding-top:20px;">
-      <div class="delivery-head">
-        <div>
-          <h2>أطباقنا <em style="font-style:normal; color:var(--clay-dark);">الجاهزة للتوصيل</em></h2>
-          <p>كل طبق بصورة وسعر، ودوس «أضف» عشان يدخل السلة.</p>
-        </div>
-        <button class="button button-outline" onclick="openCart()">افتح السلة (<span id="cart-count-inline">0</span>)</button>
+    <section class="delivery-section section-pad" id="delivery">
+      <div class="delivery-heading">
+        <div><div class="eyebrow"><span></span> YOUR FAVOURITES, AT YOUR DOOR</div><h2>Order <em>Delivery.</em></h2><p>Choose your favourites, adjust quantities, and add them to your bag.</p></div>
+        <div class="delivery-badge"><span>✳</span><b>GOOD FOOD<br>ON THE WAY</b></div>
       </div>
-
-      <div class="grid-4">
-        <article class="dish">
-          <img src="images/kebab.jpg" alt="كباب مشوي">
-          <div class="dish-body">
-            <h3>كباب مشوي</h3>
-            <div class="dish-foot">
-              <span class="dish-price">210 <small>جنيه</small></span>
-              <button class="button button-small" data-id="kebab" data-name="كباب مشوي" data-price="210" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/shish.jpg" alt="شيش طاووق">
-          <div class="dish-body">
-            <h3>شيش طاووق</h3>
-            <div class="dish-foot">
-              <span class="dish-price">190 <small>جنيه</small></span>
-              <button class="button button-small" data-id="shish" data-name="شيش طاووق" data-price="190" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/chicken.jpg" alt="ربع فرخة مشوية">
-          <div class="dish-body">
-            <h3>ربع فرخة مشوية</h3>
-            <div class="dish-foot">
-              <span class="dish-price">140 <small>جنيه</small></span>
-              <button class="button button-small" data-id="chicken" data-name="ربع فرخة مشوية" data-price="140" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/shawarma.jpg" alt="شاورما فراخ">
-          <div class="dish-body">
-            <h3>شاورما فراخ</h3>
-            <div class="dish-foot">
-              <span class="dish-price">95 <small>جنيه</small></span>
-              <button class="button button-small" data-id="shawarma" data-name="شاورما فراخ" data-price="95" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/salad.jpg" alt="سلطة بلدي">
-          <div class="dish-body">
-            <h3>سلطة بلدي</h3>
-            <div class="dish-foot">
-              <span class="dish-price">35 <small>جنيه</small></span>
-              <button class="button button-small" data-id="salad" data-name="سلطة بلدي" data-price="35" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/hummus.jpg" alt="حمص بالطحينة">
-          <div class="dish-body">
-            <h3>حمص بالطحينة</h3>
-            <div class="dish-foot">
-              <span class="dish-price">30 <small>جنيه</small></span>
-              <button class="button button-small" data-id="hummus" data-name="حمص بالطحينة" data-price="30" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/dessert.jpg" alt="كنافة بالكريمة">
-          <div class="dish-body">
-            <h3>كنافة بالكريمة</h3>
-            <div class="dish-foot">
-              <span class="dish-price">85 <small>جنيه</small></span>
-              <button class="button button-small" data-id="dessert" data-name="كنافة بالكريمة" data-price="85" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-        <article class="dish">
-          <img src="images/lemonade.jpg" alt="ليمون بالنعناع">
-          <div class="dish-body">
-            <h3>ليمون بالنعناع</h3>
-            <div class="dish-foot">
-              <span class="dish-price">40 <small>جنيه</small></span>
-              <button class="button button-small" data-id="lemonade" data-name="ليمون بالنعناع" data-price="40" onclick="addToCart(this)">أضف</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- الشيك أوت -->
-    <section class="checkout">
-      <div class="checkout-card">
-        <h2>ملخص الطلب</h2>
-        <div class="checkout-summary" id="checkout-summary">
-          <p class="summary-line">السلة فاضية لحد دلوقتي.</p>
-        </div>
-        <div class="summary-total"><span>الإجمالي</span><span><span id="checkout-total">0</span> جنيه</span></div>
-      </div>
-
-      <div class="checkout-card">
-        <h2>بيانات التوصيل</h2>
-        <label>الاسم
-          <input id="name" type="text" placeholder="اسمك إيه؟">
-        </label>
-        <label>رقم الموبايل
-          <input id="phone" type="tel" placeholder="01xxxxxxxxx">
-        </label>
-        <label>العنوان
-          <textarea id="address" rows="2" placeholder="الشارع والعلامة المميزة"></textarea>
-        </label>
-        <label>ملاحظات
-          <input id="notes" type="text" placeholder="مثلاً: من غير بصل">
-        </label>
-        <button class="button button-full" onclick="submitOrder()">أكد الطلب على واتساب</button>
-        <p class="form-note">لما تدوس، هيفتح واتساب برسالة فيها طلبك، وانت تبعت الرسالة للمطعم.</p>
-      </div>
+      <div class="category-tabs" id="categoryTabs" aria-label="Menu categories"></div>
+      <div class="delivery-grid" id="deliveryGrid"></div>
+      <div class="delivery-foot"><span>✳</span> YOUR ORDER, YOUR WAY. ADD A LITTLE EXTRA OF WHAT YOU LOVE.</div>
     </section>
   </main>
 
-  <!-- سلة الأوردر: بتظهر لما تدوس على «افتح السلة» -->
-  <div class="cart-overlay" onclick="closeCart()"></div>
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-head">
-      <h2>السلة</h2>
-      <button class="cart-close" onclick="closeCart()">×</button>
-    </div>
-    <div class="cart-items" id="cart-items"></div>
-    <div class="cart-total"><span>الإجمالي</span><span><span id="cart-total">0</span> جنيه</span></div>
-    <button class="button button-full" onclick="closeCart()">كمّل الأوردر</button>
-  </aside>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <h4>قطمة</h4>
-        <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتعمل بعد الطلب.</p>
-      </div>
-      <div>
-        <h4>الصفحات</h4>
-        <p>
-          <a href="index.html">الرئيسية</a><br>
-          <a href="menu.html">المنيو</a><br>
-          <a href="order.html" class="active">أوردر أونلاين</a><br>
-          <a href="about.html">عن المطعم</a><br>
-          <a href="contact.html">كلمنا</a
-        </p>
-      </div>
-      <div>
-        <h4>تابعنا</h4>
-        <p>
-          <a href="https://wa.me/201001234567">واتساب</a><br>
-          <a href="https://www.facebook.com/qatma.restaurant">فيسبوك</a><br>
-          <a href="https://www.instagram.com/qatma.restaurant">انستجرام</a><br>
-          <a dir="ltr" href="tel:+201001234567">0100 123 4567</a>
-        </p>
-      </div>
-      <div>
-        <h4>العنوان</h4>
-        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية</p>
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <span class="brand-symbol">q<span>.</span></span>
+        <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
+      </a>
+      <p>
+        Good food. Better moments.<br>That's the Qatmah way.<br>
+        <a href="https://wa.me/201001234567">WhatsApp</a> ·
+        <a href="https://www.facebook.com/">Facebook</a> ·
+        <a href="https://www.instagram.com/">Instagram</a> ·
+        <a href="tel:+201001234567">0100 123 4567</a>
+      </p>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order online</a>
+        <a href="about.html">Our story</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
-      <span>الصفحة دي من عمل: <span class="page-owner">زياد</span></span>
+      <span>© 2026 Qatmah. All rights reserved.</span>
+      <span>MADE FOR GOOD MOMENTS <b>✳</b></span>
     </div>
   </footer>
+  <div class="drawer-shade" id="drawerShade"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your shopping bag">
+    <div class="drawer-head"><div><span class="eyebrow"><span></span> YOUR ORDER</span><h3>Your bag <small id="drawerCount">0 items</small></h3></div><button class="close-button" id="closeCart" aria-label="Close bag">×</button></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-summary">
+      <div class="summary-row"><span>Subtotal</span><b id="subtotal">EGP 0</b></div>
+      <div class="summary-row"><span>Delivery fee</span><b id="deliveryFee">EGP 35</b></div>
+      <div class="summary-row summary-total"><span>Total</span><b id="grandTotal">EGP 35</b></div>
+      <small>Delivery fee is a sample amount and can be changed.</small>
+      <button class="button button-dark button-full" id="goCheckout">Continue to details <span>↗</span></button>
+    </div>
+  </aside>
+
+  <div class="checkout-shade" id="checkoutShade">
+    <form class="checkout-panel" id="checkoutForm">
+      <button type="button" class="close-button checkout-close" id="closeCheckout">×</button>
+      <div class="eyebrow"><span></span> FINAL STEP</div><h3>Where should we<br><em>bring the good stuff?</em></h3>
+      <p class="checkout-lead">Add your contact details and delivery address.</p>
+      <label>Full name<input name="name" required placeholder="Your full name"></label>
+      <label>Phone number<input name="phone" type="tel" required placeholder="01xxxxxxxxx"></label>
+      <label>Delivery address<textarea name="address" rows="2" required placeholder="Street, area, building, floor..."></textarea></label>
+      <label>Extra notes <span class="optional">(optional)</span><textarea name="notes" rows="2" placeholder="Landmark or anything we should know"></textarea></label>
+      <div class="order-review"><div class="summary-row"><span>Items subtotal</span><b id="checkoutSubtotal">EGP 0</b></div><div class="summary-row"><span>Delivery</span><b id="checkoutDelivery">EGP 35</b></div><div class="summary-row summary-total"><span>Total to pay</span><b id="checkoutGrandTotal">EGP 35</b></div></div>
+      <button class="button button-dark button-full" type="submit">Confirm my order <span>↗</span></button>
+      <div class="form-feedback" id="checkoutFeedback" role="status"></div>
+      <small class="demo-disclaimer">Demo checkout: this website shows a confirmation only. It does not send orders or take payments.</small>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="js/order.js"></script>
 </body>

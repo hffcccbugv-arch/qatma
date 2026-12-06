@@ -1,32 +1,32 @@
-# موقع قطمة — مشروع مادة Web Design & Development
+# Qatmah — Web Design & Development project
 
-موقع مطعم «قطمة» بـ HTML و CSS وجافاسكريبت بسيط، من غير أي فريمورك أو مكتبات.
+A restaurant website built with plain HTML, CSS and JavaScript. No frameworks, no libraries.
 
-## إزاي تفتحه
+## How to open it
 
-افتح ملف `index.html` بالدبل كليك، أو افتح الفولدر في VS Code واضغط
-على `index.html` كليك يمين ← Open with Live Server (لو الامتداد متسطّب).
+Double click `index.html`, or open the folder in VS Code and use Live Server.
 
-## الصفحات ومين عمل إيه
+## Pages and who built what
 
-| الصفحة | صاحبها | ملفاته |
+| Page | Owner | Files |
 |---|---|---|
-| الرئيسية | يوسف أ | `index.html` · `css/home.css` · `js/home.js` |
-| المنيو (كتاب بيتقلب) | مازن | `menu.html` · `css/menu.css` · `js/menu.js` · `menu-pages/` |
-| الأوردر أونلاين | زياد | `order.html` · `css/order.css` · `js/order.js` |
-| عن المطعم والحجز | عمر أ | `about.html` · `css/about.css` · `js/about.js` |
-| التقييم والشكاوى | يوسف ب + عمر ب | `contact.html` · `css/contact.css` · `js/contact.js` |
+| Home | يوسف أ | `index.html` · `css/home.css` · `js/home.js` |
+| Menu (flip book) | مازن | `menu.html` · `css/menu.css` · `js/menu.js` · `menu-pages/` |
+| Order online | زياد | `order.html` · `css/order.css` · `js/order.js` |
+| Our story + reservations | عمر أ | `about.html` · `css/about.css` · `js/about.js` |
+| Contact + feedback | يوسف ب + عمر ب | `contact.html` · `css/contact.css` · `js/contact.js` |
 
-`css/base.css` ملف مشترك بين الخمس صفحات (الألوان، الخطوط، الهيدر، الفوتر، الأزرار) — مسؤول: مازن.
+`css/base.css` is the shared stylesheet (colours, fonts, header, footer, buttons, cards, bag drawer) — owner: مازن.
 
-## فكرة الموقع
+## How it works
 
-- ٥ صفحات HTML كل صفحة ليها ملف CSS وملف JS لوحدها، و`base.css` مشترك.
-- المنيو معمول زي كتاب: صفحتين جانب بعض، وزرار «السابق» و«التالي» بيقلّبوا.
-- السلة بتتخزن في `localStorage` لأن الموقع ستاتيك مفيش سيرفر.
-- الطلب والحجز والرسالة بتتبعت للمطعم عن طريق لينك واتساب (`wa.me`).
+- Five HTML pages, each with its own CSS and JS file, plus one shared stylesheet.
+- The menu is a book: two pages side by side, with prev / next buttons and a page number.
+- The bag is saved in `localStorage` because the site is static (no server).
+- Orders and reservations open WhatsApp with a ready message (`wa.me`).
+- Dish photos live in `images/`, menu pages in `menu-pages/`.
 
-## ملاحظات
+## Notes
 
-- اسم المطعم والعنوان والمنيو والأسعار ورقم الموبايل بيانات تجريبية للمشروع.
-- صور الأطباق وصفحات المنيو صور مجانية من الإنترنت للعرض بس.
+- The restaurant name, address, menu, prices and phone number are demo data for the project.
+- Food photos are free stock photos used for the demo only.

@@ -1,142 +1,83 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     الصفحة: عن المطعم والحجز
-     المسؤول: عمر أ
-     الملفات: css/base.css + css/about.css + js/about.js
-     ----------------------------------------------------------
-     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
+     Page: Our story & reservations
+     Owner: Omar A / عمر أ
+     Files: css/base.css + css/about + js/about.js
      ========================================================== -->
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>عن المطعم | قطمة</title>
-  <!-- خطوط جوجل: خط عربي للعناوين وخط للأرقام والنصوص -->
+  <meta name="theme-color" content="#101a2b">
+  <title>Our story — Qatmah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
-
-  <div class="announcement">أكل حلو ومزاج أحلى بيتعمل طازة كل يوم</div>
+  <div class="announcement"><span class="announcement-dot"></span> GOOD FOOD, GOOD MOOD <span class="announcement-sep">✳</span> MADE FRESH EVERY DAY</div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-symbol">ق</span>
-      <span class="brand-word">قطمة<small>مطعم مشويات</small></span>
+    <a class="brand" href="index.html" aria-label="Qatmah home">
+      <span class="brand-symbol">q<span>.</span></span>
+      <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html">الرئيسية</a>
-      <a href="menu.html">المنيو</a>
-      <a href="order.html">أوردر أونلاين</a>
-      <a href="about.html" class="active">عن المطعم</a>
-      <a href="contact.html">كلمنا</a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Order online</a>
+      <a href="about.html">Our story</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <a class="header-cart" href="order.html"><span>السلة</span> <b id="cart-count">0</b></a>
+    <a class="header-cart" href="order.html"><span class="bag-icon">▱</span><span>My bag</span><b id="headerCartCount">0</b></a>
   </header>
 
-
   <main>
-    <!-- الحكاية -->
-    <section class="section-pad">
-      <div class="story">
-        <img src="images/story.jpg" alt="مشويات على الفحم">
-        <div>
-          <div class="eyebrow">حكايتنا</div>
-          <h2>تعالى زي ما انت.<br><em>وامشي مبسوط.</em></h2>
-          <p>بدأنا سنة ٢٠١٩ بعربية فول وطعمية على ناصية الشارع، وكان كل همّنا إن الأكل يطلع طازة وطعمه زي طعم البيت.</p>
-          <p>بعد سنتين بقى عندنا مطبخ صغير في شارع الثلاثيني، وزدنا المشويات على الفحم والساندوتشات. النهاردة بنطبخ نفس الأكل بنفس الطريقة، بس بقينا نوصّله لحد باب البيت.</p>
-        </div>
-      </div>
+    <section class="story-section" id="story">
+      <div class="story-photo"><div class="photo-sticker">GOOD<br>FOOD<br>CLUB <span>✳</span></div></div>
+      <div class="story-copy"><div class="eyebrow"><span></span> A LITTLE ABOUT QATMAH</div><h2>Come as you are.<br><em>Leave happier.</em></h2><p>We believe a good meal can turn an ordinary day into a lovely memory. Qatmah brings together fresh ingredients, comforting favourites and a warm atmosphere — so every visit feels like a good idea.</p><a class="underlined-link" href="#reservation">GET TO KNOW OUR TABLE <span>↗</span></a></div>
     </section>
 
-    <!-- القيم -->
-    <section class="section-pad" style="padding-top:0;">
-      <div class="section-top">
-        <div>
-          <div class="eyebrow">بنشتغل إزاي</div>
-          <h2>تلات حاجات<br><em>مش بنتنازل عنها.</em></h2>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="value"><span>١</span><h3>طازة كل يوم</h3><p>بنشتري المكونات كل يوم الصبح، ومفيش حاجة بتتحفظ من يوم ليوم.</p></div>
-        <div class="value"><span>٢</span><h3>على الفحم بجد</h3><p>المشويات بتتعمل وقت الطلب على الفحم، مش على الجريل الكهربا.</p></div>
-        <div class="value"><span>٣</span><h3>سعر على قد الإيد</h3><p>وجبة كاملة تبدأ من ١٤٠ جنيه، من غير أي رسوم مخفية.</p></div>
-      </div>
-    </section>
-
-    <!-- الحجز -->
-    <section class="reservation" id="reservation">
-      <div>
-        <div class="eyebrow">هنحجزلك مكان</div>
-        <h2>طاولتك<br><em>مستنياك.</em></h2>
-        <p>احجز قبل ما تيجي عشان ما تستناش. اكتب اسمك والموبايل والميعاد وعدد الأفراد.</p>
-        <p class="form-note">الحجز بيتبعت للمطعم على واتساب بعد ما تدوس الزرار.</p>
-      </div>
-      <div class="reservation-card">
-        <h3>احجز طاولة</h3>
-        <label>الاسم
-          <input id="res-name" type="text" placeholder="اسمك إيه؟">
-        </label>
-        <label>رقم الموبايل
-          <input id="res-phone" type="tel" placeholder="01xxxxxxxxx">
-        </label>
-        <div class="form-two">
-          <label>التاريخ
-            <input id="res-date" type="date">
-          </label>
-          <label>عدد الأفراد
-            <select id="res-guests">
-              <option>٢</option><option>٣</option><option>٤</option><option>٥</option><option>٦</option><option>٧+</option>
-            </select>
-          </label>
-        </div>
-        <label>الوقت
-          <select id="res-time">
-            <option>2:00 م</option><option>4:00 م</option><option>6:00 م</option><option>8:00 م</option><option>10:00 م</option><option>12:00 ص</option>
-          </select>
-        </label>
-        <button class="button button-full" onclick="submitReservation()">ابعت الحجز على واتساب</button>
-        <div class="form-success" id="res-success">تم تجهيز رسالة الحجز في واتساب، دوس إرسال.</div>
-      </div>
+    <section class="reservation-section section-pad" id="reservation">
+      <div class="reservation-intro"><div class="eyebrow"><span></span> WE'LL SAVE YOU A SEAT</div><h2>Your table<br>is <em>waiting.</em></h2><p>Make a reservation and spend less time waiting, more time enjoying. Tell us when you're coming and how many seats you need.</p><div class="reservation-note"><span>♡</span><div><b>Good moments start around a table.</b><small>Fill in the details and send your reservation request.</small></div></div></div>
+      <form class="reservation-card" id="reservationForm">
+        <div class="form-card-heading"><span>01 / RESERVATIONS</span><h3>Book your table</h3><p>We look forward to having you.</p></div>
+        <label>Full name<input name="name" required placeholder="Your name"></label>
+        <div class="form-two"><label>Date<input type="date" name="date" id="reservationDate" required></label><label>Time<select name="time" required><option value="">Select time</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option><option>11:00 PM</option></select></label></div>
+        <div class="form-two"><label>Guests<select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option><option>7+ Guests</option></select></label><label>Phone number<input name="phone" type="tel" required placeholder="01xxxxxxxxx"></label></div>
+        <button class="button button-dark button-full" type="submit">Request reservation <span>↗</span></button>
+        <div class="form-feedback" id="reservationFeedback" role="status"></div>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <h4>قطمة</h4>
-        <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتعمل بعد الطلب.</p>
-      </div>
-      <div>
-        <h4>الصفحات</h4>
-        <p>
-          <a href="index.html">الرئيسية</a><br>
-          <a href="menu.html">المنيو</a><br>
-          <a href="order.html">أوردر أونلاين</a><br>
-          <a href="about.html" class="active">عن المطعم</a><br>
-          <a href="contact.html">كلمنا</a
-        </p>
-      </div>
-      <div>
-        <h4>تابعنا</h4>
-        <p>
-          <a href="https://wa.me/201001234567">واتساب</a><br>
-          <a href="https://www.facebook.com/qatma.restaurant">فيسبوك</a><br>
-          <a href="https://www.instagram.com/qatma.restaurant">انستجرام</a><br>
-          <a dir="ltr" href="tel:+201001234567">0100 123 4567</a>
-        </p>
-      </div>
-      <div>
-        <h4>العنوان</h4>
-        <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية</p>
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <span class="brand-symbol">q<span>.</span></span>
+        <span class="brand-word">qatmah<small>THE GOOD FOOD PLACE</small></span>
+      </a>
+      <p>
+        Good food. Better moments.<br>That's the Qatmah way.<br>
+        <a href="https://wa.me/201001234567">WhatsApp</a> ·
+        <a href="https://www.facebook.com/">Facebook</a> ·
+        <a href="https://www.instagram.com/">Instagram</a> ·
+        <a href="tel:+201001234567">0100 123 4567</a>
+      </p>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order online</a>
+        <a href="about.html">Our story</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 مطعم قطمة · كل الحقوق محفوظة</span>
-      <span>الصفحة دي من عمل: <span class="page-owner">عمر أ</span></span>
+      <span>© 2026 Qatmah. All rights reserved.</span>
+      <span>MADE FOR GOOD MOMENTS <b>✳</b></span>
     </div>
   </footer>
 

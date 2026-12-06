@@ -1,72 +1,19 @@
 /* ==========================================================
-   الملف: css/home.css
-   المسؤول: يوسف أ (صفحة الرئيسية)
+   File: css/home.css
+   Owner: Youssef A / يوسف أ
    ----------------------------------------------------------
-   تنسيق الرئيسية: الهيرو، شريط المميزات، لمحة المنيو،
-   ولمحة عن المطعم.
+   Small fixes for the home page on its own (the hero and the
+   benefits strip). Everything else comes from base.css.
    ========================================================== */
 
-/* ---------- ١) الهيرو ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px;
-  align-items: center;
-  padding: 64px 7.5% 60px;
-}
-
-.hero h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 800; margin-bottom: 16px; }
-.hero h1 em { font-style: normal; color: var(--clay-dark); }
-.hero p { color: var(--muted); font-size: 16.5px; max-width: 40ch; margin-bottom: 26px; }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-.hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
-.hero-proof .stars { color: var(--gold); letter-spacing: 2px; }
-.hero-proof b { display: block; font-size: 14px; }
-.hero-proof small { color: var(--muted); font-size: 12.5px; }
-
-/* الصورة: دايرة خضرا فاتحة وراها */
-.hero-art { position: relative; }
-.hero-art img { border-radius: 50%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 8px solid var(--sage2); }
-.hero-badge {
-  position: absolute;
-  bottom: 10px; right: 10px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 10px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--green);
-}
-
-/* ---------- ٢) شريط المميزات ---------- */
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  padding: 26px 7.5%;
-  border-block: 1px solid var(--line);
-  background: var(--sage2);
-}
-.benefit { display: flex; align-items: center; gap: 10px; }
-.benefit span { font-size: 20px; color: var(--green); }
-.benefit b { display: block; font-size: 14px; }
-.benefit small { color: var(--muted); font-size: 12px; }
-
-/* ---------- ٣) لمحة المنيو ---------- */
-.teaser-img { border-radius: var(--radius); aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); }
-
-/* ---------- ٤) لمحة عن المطعم ---------- */
-.story-teaser { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; padding: 70px 7.5%; background: var(--sage2); }
-.story-teaser img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; }
-.story-teaser h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 800; margin-bottom: 12px; }
-.story-teaser h2 em { font-style: normal; color: var(--clay-dark); }
-.story-teaser p { color: var(--muted); margin-bottom: 20px; }
-
-/* ---------- ٥) الموبايل ---------- */
 @media (max-width: 900px) {
-  .hero, .story-teaser { grid-template-columns: 1fr; padding: 40px 6%; }
-  .hero-art { order: -1; max-width: 340px; margin-inline: auto; }
-  .benefits { grid-template-columns: 1fr 1fr; padding: 22px 6%; }
+  .benefits {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .scroll-cue {
+    display: none;
+  }
 }
