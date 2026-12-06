@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     صفحة "عن المطعم" — الحكاية، المواعيد، العنوان، وطرق التواصل
+     الصفحة: عن المطعم
+     المسؤول: عمر هشام
+     الملفات: css/base.css + css/about.css + js/about.js
+     ----------------------------------------------------------
+     الصفحة فيها: حكاية المطعم، المواعيد والعنوان والتواصل،
+     أسئلة شائعة بتفتح وتقفل، وفريق المشروع.
      ========================================================== -->
 <html lang="ar" dir="rtl">
 <head>
+  <!-- ١) بيانات الصفحة -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>عن المطعم | قطمة</title>
-  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ٢) ملفات التنسيق -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
 
@@ -36,9 +45,9 @@
     </div>
 
     <!-- ===== الحكاية ===== -->
-    <section class="card" style="margin-bottom:24px;">
+    <section class="card story">
       <h2>حكايتنا</h2>
-      <p style="color:var(--muted);">
+      <p>
         بدأنا سنة ٢٠١٩ بعربية فول وطعمية على ناصية الشارع، وكان كل همّنا إن الأكل
         يطلع طازة وطعمه زي طعم البيت. بعد سنتين بقى عندنا مطبخ صغير في شارع الثلاثيني،
         وزدنا المشويات على الفحم والساندوتشات. النهاردة بنطبخ نفس الأكل بنفس الطريقة،
@@ -46,22 +55,22 @@
       </p>
     </section>
 
-    <!-- ===== ٣ أعمدة: المواعيد، العنوان، التواصل ===== -->
-    <div class="visit-grid" style="margin-bottom:24px;">
+    <!-- ===== المواعيد والعنوان والتواصل ===== -->
+    <div class="info-grid">
 
-      <div class="visit-card">
+      <div class="info-card">
         <h3>المواعيد</h3>
         <p>السبت – الخميس: ١٢ الظهر لحد ٢ بعد نص الليل.<br>الجمعة: ١ بعد الصلاة لحد ٢ بعد نص الليل.</p>
       </div>
 
-      <div class="visit-card">
+      <div class="info-card">
         <h3>العنوان</h3>
         <p>شارع الثلاثيني، أمام مسجد الرحمة، الإسماعيلية.<br>
           <a href="https://maps.google.com/?q=Ismailia" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
         </p>
       </div>
 
-      <div class="visit-card">
+      <div class="info-card">
         <h3>التواصل</h3>
         <p>
           تليفون: <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
@@ -71,23 +80,45 @@
 
     </div>
 
-    <!-- ===== أسئلة شائعة ===== -->
-    <section class="card" style="margin-bottom:60px;">
+    <!-- ===== الأسئلة الشائعة: كل سؤال زرار، والجواب تحته ===== -->
+    <section class="card faq">
       <h2>أسئلة بتتكرر</h2>
 
-      <div style="margin-bottom:14px;">
-        <h3 style="font-size:17px;">بتوصّلوا لأي مناطق؟</h3>
-        <p style="color:var(--muted);">بنوصّل كل الإسماعيلية. المناطق البعيدة بنكلم العميل نبلغه برسوم التوصيل قبل ما نطلع.</p>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>بتوصّلوا لأي مناطق؟</span>
+          <span class="plus">+</span>
+        </button>
+        <p class="faq-answer">بنوصّل كل الإسماعيلية. المناطق البعيدة بنكلم العميل نبلغه برسوم التوصيل قبل ما نطلع.</p>
       </div>
 
-      <div style="margin-bottom:14px;">
-        <h3 style="font-size:17px;">الأوردر بياخد قد إيه؟</h3>
-        <p style="color:var(--muted);">من ٢٠ لـ٢٥ دقيقة في وسط البلد، وأكتر شوية في الأوقات المزدحمة.</p>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>الأوردر بياخد قد إيه؟</span>
+          <span class="plus">+</span>
+        </button>
+        <p class="faq-answer">من ٢٠ لـ٢٥ دقيقة في وسط البلد، وأكتر شوية في الأوقات المزدحمة.</p>
       </div>
 
-      <div>
-        <h3 style="font-size:17px;">بتقبلوا الدفع إيه؟</h3>
-        <p style="color:var(--muted);">كاش مع الدليفري، أو تحويل على فودافون كاش. الدفع عند الاستلام متاح برضه.</p>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>بتقبلوا الدفع إيه؟</span>
+          <span class="plus">+</span>
+        </button>
+        <p class="faq-answer">كاش مع الدليفري، أو تحويل على فودافون كاش. الدفع عند الاستلام متاح برضه.</p>
+      </div>
+    </section>
+
+    <!-- ===== فريق المشروع: مين عمل إيه ===== -->
+    <section class="card team">
+      <h2>فريق المشروع</h2>
+      <p class="empty-note">المشروع ده من مادة Web Design &amp; Development، وكل عضو عمل صفحة بنفسه.</p>
+
+      <div class="team-list">
+        <div class="team-row"><span>مازن محمد رشاد</span><span>الرئيسية + لوحة الطلبات + الملف المشترك</span></div>
+        <div class="team-row"><span>يوسف برديسي</span><span>صفحة المنيو</span></div>
+        <div class="team-row"><span>يوسف الناظر</span><span>صفحة الأوردر والسلة</span></div>
+        <div class="team-row"><span>عمر هشام</span><span>صفحة عن المطعم</span></div>
       </div>
     </section>
 
@@ -118,10 +149,11 @@
           </p>
         </div>
       </div>
-      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.<br>
+        الصفحة دي من عمل: <span class="page-owner">عمر هشام</span></p>
     </div>
   </footer>
 
-  <script src="js/cart.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
