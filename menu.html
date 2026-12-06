@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <!-- ==========================================================
-     صفحة المنيو — مطعم قطمة
-     المنيو مقسّم ٥ أقسام، وفوق كل قسم في شريط روابط سريعة.
-     كل صنف معاه زرار "أضف" بيدخّله السلة عن طريق js/cart.js
+     الصفحة: المنيو
+     المسؤول: يوسف برديسي
+     الملفات: css/base.css + css/menu.css + js/menu.js
+     ----------------------------------------------------------
+     كل قسم في الصفحة مكتوب فوقه تعليق بسيط يوضّح وظيفته.
      ========================================================== -->
 <html lang="ar" dir="rtl">
 <head>
@@ -10,7 +12,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المنيو | مطعم قطمة</title>
   <meta name="description" content="منيو مطعم قطمة: مشويات، ساندوتشات، مقبلات، حلويات ومشروبات.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
 
@@ -60,7 +63,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">180 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="kfta" data-name="كفتة مشوية" data-price="180" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="kfta" data-name="كفتة مشوية" data-price="180" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -71,7 +74,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">190 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="shish" data-name="شيش طاووق" data-price="190" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="shish" data-name="شيش طاووق" data-price="190" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -82,7 +85,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">140 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="far5a" data-name="ربع فرخة مشوية" data-price="140" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="far5a" data-name="ربع فرخة مشوية" data-price="140" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -93,7 +96,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">210 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="kabab" data-name="كباب حلبي" data-price="210" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="kabab" data-name="كباب حلبي" data-price="210" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -104,7 +107,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">360 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="mix" data-name="مشكل مشويات" data-price="360" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="mix" data-name="مشكل مشويات" data-price="360" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -123,7 +126,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">95 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="shaw-chicken" data-name="شاورما فراخ" data-price="95" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="shaw-chicken" data-name="شاورما فراخ" data-price="95" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -134,7 +137,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">120 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="shaw-meat" data-name="شاورما لحمة" data-price="120" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="shaw-meat" data-name="شاورما لحمة" data-price="120" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -145,7 +148,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">80 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="kebda" data-name="كبدة إسكندراني" data-price="80" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="kebda" data-name="كبدة إسكندراني" data-price="80" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -156,7 +159,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">75 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="sogok" data-name="سجق بلدي" data-price="75" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="sogok" data-name="سجق بلدي" data-price="75" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -167,7 +170,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">45 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="falafel" data-name="فلافل" data-price="45" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="falafel" data-name="فلافل" data-price="45" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -186,7 +189,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">30 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="tehina" data-name="طحينة" data-price="30" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="tehina" data-name="طحينة" data-price="30" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -197,7 +200,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">35 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="salad" data-name="سلطة بلدي" data-price="35" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="salad" data-name="سلطة بلدي" data-price="35" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -208,7 +211,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">45 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="batates" data-name="بطاطس مقلية" data-price="45" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="batates" data-name="بطاطس مقلية" data-price="45" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -219,7 +222,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">60 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="mahshi" data-name="محشي ورق عنب" data-price="60" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="mahshi" data-name="محشي ورق عنب" data-price="60" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -238,7 +241,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">70 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="omali" data-name="أم علي" data-price="70" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="omali" data-name="أم علي" data-price="70" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -249,7 +252,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">85 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="konafa" data-name="كنافة بالكريمة" data-price="85" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="konafa" data-name="كنافة بالكريمة" data-price="85" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -260,7 +263,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">45 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="rozbelaban" data-name="رز بلبن" data-price="45" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="rozbelaban" data-name="رز بلبن" data-price="45" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -279,7 +282,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">15 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="shai" data-name="شاي" data-price="15" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="shai" data-name="شاي" data-price="15" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -290,7 +293,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">55 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="mango" data-name="عصير مانجو" data-price="55" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="mango" data-name="عصير مانجو" data-price="55" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -301,7 +304,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">40 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="lemon" data-name="ليمون بالنعناع" data-price="40" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="lemon" data-name="ليمون بالنعناع" data-price="40" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -312,7 +315,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">10 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="water" data-name="مياه" data-price="10" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="water" data-name="مياه" data-price="10" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -323,7 +326,7 @@
           </div>
           <div class="menu-item-side">
             <span class="price">20 <small>جنيه</small></span>
-            <button class="btn btn-primary btn-small" data-id="pepsi" data-name="بيبسي" data-price="20" onclick="addItem(this)">أضف</button>
+            <button class="btn btn-primary btn-small" data-id="pepsi" data-name="بيبسي" data-price="20" onclick="addToCart(this)">أضف</button>
           </div>
         </div>
 
@@ -364,10 +367,11 @@
           </p>
         </div>
       </div>
-      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.<br>
+        الصفحة دي من عمل: <span class="page-owner">يوسف برديسي</span></p>
     </div>
   </footer>
 
-  <script src="js/cart.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
