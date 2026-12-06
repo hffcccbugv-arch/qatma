@@ -195,6 +195,20 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--sage); bord
 
 .form-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
+/* رسالة النجاح بعد إرسال فورم */
+.form-success {
+  background: var(--sage2);
+  border: 1px solid #cdd8c8;
+  color: var(--green);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 14px;
+  display: none;
+}
+.form-success.show { display: block; }
+
 /* ---------- ٩) سلة الأوردر (drawer) ---------- */
 .cart-overlay {
   position: fixed; inset: 0;
