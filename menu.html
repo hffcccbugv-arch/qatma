@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     صفحة المنيو — مطعم قطمة
+     المنيو مقسّم ٥ أقسام، وفوق كل قسم في شريط روابط سريعة.
+     كل صنف معاه زرار "أضف" بيدخّله السلة عن طريق js/cart.js
+     ========================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المنيو | مطعم قطمة</title>
+  <meta name="description" content="منيو مطعم قطمة: مشويات، ساندوتشات، مقبلات، حلويات ومشروبات.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">ق</span>
+        <span>قطمة</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a class="active" href="menu.html">المنيو</a>
+        <a href="order.html">الأوردر <span id="cart-count"></span></a>
+        <a href="about.html">عن المطعم</a>
+      </nav>
+      <a class="header-phone" dir="ltr" href="tel:+201001234567">0100 123 4567</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== عنوان الصفحة ===== -->
+    <div class="page-head">
+      <h1>المنيو</h1>
+      <p>اختار اللي يعجبك وزوّده للسلة، وبعدها كمّل الأوردر في صفحة الأوردر.</p>
+    </div>
+
+    <!-- ===== شريط الأقسام: روابط بتنقلك لقسم معين في نفس الصفحة (#id) ===== -->
+    <nav class="cat-nav">
+      <a href="#grill">المشويات</a>
+      <a href="#sandwich">الساندوتشات</a>
+      <a href="#starter">المقبلات</a>
+      <a href="#dessert">الحلويات</a>
+      <a href="#drink">المشروبات</a>
+    </nav>
+
+    <!-- ===== قسم المشويات ===== -->
+    <section class="menu-section" id="grill">
+      <h2>المشويات</h2>
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>كفتة مشوية</h3>
+            <p>لحمة مفرومة بالتوابل على الفحم، مع طحينة وسلطة.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">180 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="kfta" data-name="كفتة مشوية" data-price="180" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>شيش طاووق</h3>
+            <p>صدور فراخ متبلة بالزبادي والليمون، مع بطاطس مقلية.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">190 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="shish" data-name="شيش طاووق" data-price="190" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>ربع فرخة مشوية</h3>
+            <p>فرخة متبلة ومشوية على الفحم، مع أرز أو بطاطس.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">140 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="far5a" data-name="ربع فرخة مشوية" data-price="140" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>كباب حلبي</h3>
+            <p>قطع كباب بالبهارات الحلبية، مع عيش بلدي وطحينة.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">210 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="kabab" data-name="كباب حلبي" data-price="210" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>مشكل مشويات (لشخصين)</h3>
+            <p>كفتة وكباب وشيش طاووق، مع ٢ عيش وسلطتين.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">360 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="mix" data-name="مشكل مشويات" data-price="360" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== قسم الساندوتشات ===== -->
+    <section class="menu-section" id="sandwich">
+      <h2>الساندوتشات</h2>
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>شاورما فراخ</h3>
+            <p>عيش بلدي طازة، شاورما فراخ، طحينة ومخلل.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">95 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="shaw-chicken" data-name="شاورما فراخ" data-price="95" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>شاورما لحمة</h3>
+            <p>لحمة شاورما متبلة، مع طحينة وبقدونس.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">120 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="shaw-meat" data-name="شاورما لحمة" data-price="120" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>كبدة إسكندراني</h3>
+            <p>كبدة بالفلفل والليمون، على الصاج.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">80 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="kebda" data-name="كبدة إسكندراني" data-price="80" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>سجق بلدي</h3>
+            <p>سجق بلدي متبل، مع طماطم وفلفل.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">75 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="sogok" data-name="سجق بلدي" data-price="75" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>فلافل</h3>
+            <p>٤ أقراص فلافل طازة، مع طحينة وسلطة خضراء.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">45 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="falafel" data-name="فلافل" data-price="45" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== قسم المقبلات ===== -->
+    <section class="menu-section" id="starter">
+      <h2>المقبلات</h2>
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>طحينة</h3>
+            <p>طحينة بالليمون والثوم.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">30 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="tehina" data-name="طحينة" data-price="30" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>سلطة بلدي</h3>
+            <p>طماطم وخيار وبصل وبقدونس.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">35 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="salad" data-name="سلطة بلدي" data-price="35" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>بطاطس مقلية</h3>
+            <p>بطاطس مقلية طازة مع كاتشب.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">45 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="batates" data-name="بطاطس مقلية" data-price="45" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>محشي ورق عنب</h3>
+            <p>٤ قطع ورق عنب محشي بالأرز.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">60 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="mahshi" data-name="محشي ورق عنب" data-price="60" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== قسم الحلويات ===== -->
+    <section class="menu-section" id="dessert">
+      <h2>الحلويات</h2>
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>أم علي</h3>
+            <p>أم علي باللبن والمكسرات، تتقدم سخنة.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">70 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="omali" data-name="أم علي" data-price="70" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>كنافة بالكريمة</h3>
+            <p>كنافة طازة بالكريمة والشربات.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">85 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="konafa" data-name="كنافة بالكريمة" data-price="85" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>رز بلبن</h3>
+            <p>رز بلبن بالقرفة، في برطمان.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">45 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="rozbelaban" data-name="رز بلبن" data-price="45" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== قسم المشروبات ===== -->
+    <section class="menu-section" id="drink">
+      <h2>المشروبات</h2>
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>شاي</h3>
+            <p>شاي مصري على الطريقة اللي تحبها.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">15 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="shai" data-name="شاي" data-price="15" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>عصير مانجو</h3>
+            <p>عصير مانجو طبيعي، كوباية كبيرة.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">55 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="mango" data-name="عصير مانجو" data-price="55" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>ليمون بالنعناع</h3>
+            <p>ليمون طازة مع نعناع وثلج.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">40 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="lemon" data-name="ليمون بالنعناع" data-price="40" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>مياه</h3>
+            <p>زجاجة مياه معدنية ٦٠٠ مل.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">10 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="water" data-name="مياه" data-price="10" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h3>بيبسي</h3>
+            <p>كانز بيبسي ٣٣٠ مل.</p>
+          </div>
+          <div class="menu-item-side">
+            <span class="price">20 <small>جنيه</small></span>
+            <button class="btn btn-primary btn-small" data-id="pepsi" data-name="بيبسي" data-price="20" onclick="addItem(this)">أضف</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== دعوة للسلة في آخر الصفحة ===== -->
+    <div class="card" style="margin-bottom:60px; text-align:center;">
+      <h2>خلصت اختيار؟</h2>
+      <p class="empty-note" style="margin-bottom:16px;">السلة محفوظة، تقدر تكمّل الأوردر في أي وقت.</p>
+      <a class="btn btn-primary" href="order.html">روح للسلة والأوردر</a>
+    </div>
+
+  </main>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>قطمة</h4>
+          <p>مطعم مشويات ومأكولات مصرية في الإسماعيلية. كل حاجة بتتحضّر بعد الطلب.</p>
+        </div>
+        <div>
+          <h4>الصفحات</h4>
+          <p>
+            <a href="index.html">الرئيسية</a><br>
+            <a href="menu.html">المنيو</a><br>
+            <a href="order.html">الأوردر</a><br>
+            <a href="about.html">عن المطعم</a>
+          </p>
+        </div>
+        <div>
+          <h4>تواصل</h4>
+          <p>
+            <a dir="ltr" href="tel:+201001234567">0100 123 4567</a><br>
+            <a href="orders.html">الطلبات المحفوظة (لوحة التحكم)</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 مطعم قطمة · كل الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>
