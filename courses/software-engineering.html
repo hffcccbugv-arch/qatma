@@ -11,14 +11,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
 background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
-.wrap{max-width:940px;margin:0 auto}
+.wrap{max-width:900px;margin:0 auto}
 a{color:inherit}
 h1{font-size:33px;margin-bottom:8px;line-height:1.35}
 .en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
 .lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:10px}
 .back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
 .back:hover{text-decoration:underline}
-.sec{margin-top:44px}
+.sec{margin-top:42px}
 .sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .sech .n{width:32px;height:32px;border-radius:9px;background:#96394f;display:flex;align-items:center;
 justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
@@ -28,44 +28,35 @@ justify-content:center;font-weight:700;font-size:15px;flex:0 0 32px}
 .req{list-style:none}
 .req li{position:relative;padding-right:22px;margin-bottom:12px;font-size:15.5px;line-height:1.95;color:#ddd0bd}
 .req li:last-child{margin-bottom:0}
-.req li:before{content:'◆';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
+.req li:before{content:'\25C6';position:absolute;right:0;top:2px;color:#96394f;font-size:10px}
 .req b{color:#fff;font-weight:600}
-.req .sub{display:block;color:#9c8f7e;font-size:14px;margin-top:3px}
+.del{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #22324a;border-radius:12px;
+background:#111d2f;text-decoration:none;margin-bottom:10px;transition:border-color .15s,background .15s}
+a.del:hover{border-color:#96394f;background:#16233a}
+.di{flex:0 0 26px;text-align:center;font-size:14px;padding-top:2px}
+.dt{flex:1}
+.dt b{display:block;font-size:15.5px;margin-bottom:4px;line-height:1.7}
+.dt i{font-style:normal;color:#9c8f7e;font-size:14px;line-height:1.85;display:block}
+.dg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:2px 7px;
+white-space:nowrap;flex:0 0 auto;margin-top:3px}
 .who{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1b2942;font-size:15px}
 .who:last-child{border-bottom:0}
 .who .nm{flex:1}
-.who .files{color:#9c8f7e;font-size:13px;direction:ltr}
+.who .files{color:#9c8f7e;font-size:13px;direction:ltr;text-align:left}
 .who.me{background:#1a2a1f;border-radius:9px;padding:11px 12px;border:1px solid #2c4a35;margin:4px -12px}
 .who.me .nm b{color:#9fd8a0}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
-.chip{background:#16233a;border:1px solid #26374f;border-radius:10px;padding:7px 13px;font-size:13.5px;color:#c3b4a0}
-.chip b{color:#f4ecdd;font-weight:600}
-h3{font-size:17px;margin:26px 0 4px;display:flex;align-items:center;gap:9px}
-h3 .n{width:24px;height:24px;border-radius:50%;background:#2c3f5c;font-size:12px;display:flex;
-align-items:center;justify-content:center;flex:0 0 24px}
-.ghint{color:#8d8172;font-size:13px;margin:0 0 12px 33px}
-.fold{border:1px solid #22324a;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#111d2f}
-.fhead{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#16233a;font-size:15px;
-text-decoration:none}
-.fhead:hover{background:#1b2a45}
-.fhead .nm{flex:1}
-.fhead .ct{color:#8d8172;font-size:12.5px}
-.row{display:flex;align-items:center;gap:11px;padding:9px 14px;border-top:1px solid #1b2942;
-text-decoration:none;font-size:14.5px}
-.row:hover{background:#182742}
-.row .ic{width:26px;text-align:center;font-size:13px;flex:0 0 26px;opacity:.95}
-.row .nm{flex:1;line-height:1.6}
-.row .sz{color:#8d8172;font-size:12.5px;white-space:nowrap;direction:ltr}
-.row .tg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:1px 6px;white-space:nowrap}
-.free{background:#111d2f;border:1px solid #22324a;border-radius:12px;padding:4px 0}
-.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px}
-.own h4{font-size:17px;margin-bottom:10px;color:#9fd8a0}
-.own p{font-size:15.5px;line-height:2;color:#ddd0bd;margin-bottom:10px}
+.own{background:linear-gradient(180deg,#152a1e,#111d2f);border:1px solid #2c4a35;border-radius:14px;padding:20px;margin-top:16px}
+.own h4{font-size:16.5px;margin-bottom:10px;color:#9fd8a0}
 .own ul{list-style:none;margin-top:6px}
 .own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
-.own li:before{content:'←';position:absolute;right:0;color:#9fd8a0}
+.own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
+.qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.qa:last-child{margin-bottom:0}
+.q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
+.a{font-size:15px;color:#b9aa96;line-height:2}
+.a span{color:#6f6558;font-size:13px}
 .note{margin-top:34px;color:#7d7263;font-size:13px;line-height:1.9}
-.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:22px;color:#b9aa96;
+.wait{background:#1b1f2b;border:1px dashed #3a4a63;border-radius:14px;padding:20px;color:#b9aa96;
 font-size:15.5px;line-height:2}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
 @media(max-width:680px){.grid{grid-template-columns:1fr}}
@@ -84,301 +75,47 @@ justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
 </style>
 </head>
 <body><div class="wrap">
-<a class="back" href="index.html">← كل المواد</a>
+<a class="back" href="index.html">&larr; كل المواد</a>
 <h1>هندسة البرمجيات ١</h1>
 <p class="en">Software Engineering 1</p>
-<p class="lead">كورس Software Engineering 1. المادة نظرية: دورة حياة المشروع، الـrequirements، والـJIRA. العملي ملف واحد فيه ١٣ Task، وكل واحد في التيم مسؤول عن شابتر.</p>
+<p class="lead">المادة نظرية، والعملي ملف واحد فيه ١٣ Task وكل واحد مسؤول عن شابتر.</p>
 <div class="sec">
 <div class="sech"><span class="n">١</span><h2>المطلوب في المادة</h2></div>
-<p class="secsub">ده كلام الدكتور بالمعنى، زي ما وصلنا.</p>
-<div class="card"><ul class="req">
-<li>التيم <b>بحد أقصى ٧</b> أفراد.<span class="sub"></span></li>
-<li>نعمل الـ<b>١٣ Task</b> كلهم في ملف واحد، وكل Task فيها Instructions نمشي عليها ونعمل المطلوب بالظبط.<span class="sub"></span></li>
-<li>فيه حاجات بتتعمل على <b>Jira</b> و<b>Trello</b>، نعملها زي ما مكتوب في التاسكات.<span class="sub"></span></li>
-<li>الملف بيتسلّم يوم العملي، ونسيب في آخره مكان نكتب فيه أسماء أفراد التيم.<span class="sub"></span></li>
-<li>المناقشة: نقسم الشباتر بين التيم، وكل واحد يبقى مسؤول عن الشابتر بتاعه — لو التيم ٧ أفراد كل واحد يمسك Chapter.<span class="sub"></span></li>
-<li>الدكتورة بتسأل كل واحد في شابتره، وعن اللي عمله واختاره ليه (مثلاً: لو اخترتوا <b>Generic</b> مش <b>Customized</b>، ليه؟)، وبعدها سؤال شفوي من نفس الشابتر مش من شابتر تاني.<span class="sub"></span></li>
-</ul></div>
+<p class="secsub">كلام الدكتور بالمعنى.</p>
+<div class="card"><ul class="req"><li>التيم <b>بحد أقصى ٧</b> أفراد.</li><li>نعمل الـ<b>١٣ Task</b> كلهم في ملف واحد، وكل Task فيها Instructions نمشي عليها ونعمل المطلوب بالظبط.</li><li>فيه حاجات بتتعمل على <b>Jira</b> و<b>Trello</b>، نعملها زي ما مكتوب في التاسكات.</li><li>الملف بيتسلّم يوم العملي، ونسيب في آخره مكان نكتب فيه أسماء أفراد التيم.</li><li>المناقشة: نقسم الشباتر بين التيم، وكل واحد يبقى مسؤول عن الشابتر بتاعه — لو التيم ٧ أفراد كل واحد يمسك Chapter.</li><li>الدكتورة بتسأل كل واحد في شابتره، وعن اللي عمله واختاره ليه (مثلاً: لو اخترتوا <b>Generic</b> مش <b>Customized</b>، ليه؟)، وبعدها سؤال شفوي من نفس الشابتر مش من شابتر تاني.</li></ul></div>
 </div>
 
 <div class="sec">
-<div class="sech"><span class="n">٢</span><h2>اللي عملناه</h2></div>
-<p class="secsub">كل ملف بلينك — دوس عليه يفتح على Google Drive في تاب جديد.</p>
-<div class="chips">
-<span class="chip"><b>23</b> ملف</span>
-<span class="chip"><b>20</b> PDF</span>
-<span class="chip"><b>3</b> فيديو</span>
-</div>
-<h3><span class="n">01</span>المحاضرات</h3>
-<p class="ghint">سلايدات المحاضرات زي ما نزلت على الدرايف.</p>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1hU8o9c6r3p9V9utOs-Bm_96vL3NVCrqu?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 08</span><span class="ct">1 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1ficbt2KDWy_9pzt_VpCbLT4-OAMEq7gA/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 08.pdf</span>
-        <span class="sz">1.4 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/11k6zooZnEXy1AzPOtXkf849yiI0lImy1?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 07</span><span class="ct">1 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1V-tx_dzqg-s4tI4BB-XNpqM67Ljkk_e5/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 07.pdf</span>
-        <span class="sz">902 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/18Pyo6XIxjWYOJxqN3He6vBU4nClWJZZp?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 06</span><span class="ct">1 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1B_At7avdPiNpiMKcBI4S-lCE8BLQT_Ex/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 06.pdf</span>
-        <span class="sz">898 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1NmVM2ia85AiN9ZPmviBwPE4wLXb6rY4p?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 05</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1lzjycKjztvx5cZNMm7hxUZs2N60EGpsQ/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">L1 S1 Hello! Greetings and Introducing Yourself_copy.pdf</span>
-        <span class="sz">158 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/1Yd0yhSwTzWEtJK43dQYCJ6mOSvr0oT_E/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 05.pdf</span>
-        <span class="sz">361 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1WaysvtppvGtquULVXBMqfsNxcMgS6YMh?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 04</span><span class="ct">1 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1gw_Ps7jiRX3mlWLIbLT6UT5eFUqI7yqN/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 04.pdf</span>
-        <span class="sz">1.1 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1QmKgM7MsXTK3doemgZG6LQRTwi-27M-t?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 03</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/drive/folders/10qPx9enN4CSdnc6JJb5rm-FyOtqBv05x?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▸</span>
-        <span class="nm">📚 NotebookLM • Learning Materials</span>
-        <span class="sz"></span>
-        <span class="tg">فولدر</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/1S0MWzZLj8EDmH5FQayiU1WfKNdB80YQ3/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 03.pdf</span>
-        <span class="sz">927 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1YL7enMleaZUm9Vwg19oXIsHau5J9yIHO?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 02</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/drive/folders/1SRO1ExgBjd_6zBD8kFnxabOR-oFG0t8Z?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▸</span>
-        <span class="nm">📚 NotebookLM • Learning Materials</span>
-        <span class="sz"></span>
-        <span class="tg">فولدر</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/16wJTX8-N5SbvdoUc3rgjteLckmu3ETEf/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 02.pdf</span>
-        <span class="sz">919 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1zZ6H4rMctRQxrggFu-za4vNIKU7GINLc?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 01</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/drive/folders/18vnBaoyuK03Bejo5l39ttljNfZXEwo6r?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▸</span>
-        <span class="nm">📚 NotebookLM • Learning Materials</span>
-        <span class="sz"></span>
-        <span class="tg">فولدر</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/12T4obUlkSc6KDytWnDFphQjfM2QlO47J/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 01.pdf</span>
-        <span class="sz">567 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<h3><span class="n">02</span>السكاشن</h3>
-<p class="ghint">ريكوردينج السكشن مع ملفات الكود اللي اتكتبت فيه.</p>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1eRK-g0M3q7v3hMHItpMNkjS1wSl9dzJF?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 03</span><span class="ct">1 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/10keykyAyDBUrRMx18UgpkbhJaqJGRf2M/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#d0687f">▶</span>
-        <span class="nm">Lab 03 — JIRA — Recording.mp4</span>
-        <span class="sz">114.6 MB</span>
-        <span class="tg">فيديو</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1GEnthpf61zYMJIhT3jUlXRLU6M6KsQ3e?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 02</span><span class="ct">1 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1Sliw2OY2I1oW6VgW5-rlBnrWsX5xtpf-/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#d0687f">▶</span>
-        <span class="nm">Lab 02 — Recording.mp4</span>
-        <span class="sz">142.9 MB</span>
-        <span class="tg">فيديو</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1WMXffipln_ys69PdaWjOqlz_NcgVs8Ud?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 01</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/13OXRFHRRnLXsauvxcbu928hwjqpViVWa/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#d0687f">▶</span>
-        <span class="nm">Lab 01 — Recording.mp4</span>
-        <span class="sz">103.2 MB</span>
-        <span class="tg">فيديو</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/1PRlB-s6v1ZmmjOUK8hgesgu3mtK7Gws_/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lab 01.pdf</span>
-        <span class="sz">4.0 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<h3><span class="n">03</span>الواجبات</h3>
-<p class="ghint">الواجبات المطلوبة وملفات الحل.</p>
-<div class="free">
-      <a class="row" href="https://drive.google.com/file/d/1sg5QhAnZVqi4POsMNkATTb1bnHEfBZkm/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Practical Tasks.pdf</span>
-        <span class="sz">1.4 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<h3><span class="n">04</span>كتب ومراجع</h3>
-<p class="ghint">الكتاب الأساسي والوركبوك وأسئلة محلولة.</p>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1d3IanC3Deuldg8JcIfykCw_XcMvDhSV0?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Get Ready For MID TERM Exam</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/1gw7dCTxE7icUoVCSo_NAKEbwBV0eZ6pc/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Book Questions CH 1~4 — Answered.pdf</span>
-        <span class="sz">48 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/1NrW8pKoYZNegsysY7jKhN89SgTRcGHkw/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Final Exams CH 1~4 — Answered.pdf</span>
-        <span class="sz">47 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="fold">
-<a class="fhead" href="https://drive.google.com/drive/folders/1-wRoLgZZm1bUeWk_jknmdX0tx3y9s1ME?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Books</span><span class="ct">2 ملف</span></a>
-      <a class="row" href="https://drive.google.com/file/d/18neE7kguZ1dFfpbBabxvsiSsJ7xAOn5r/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Main Book.pdf</span>
-        <span class="sz">2.6 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-      <a class="row" href="https://drive.google.com/file/d/12okwa7hzXAxMtdLYmw7Rn0XYZqVs1wUH/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Work Book.pdf</span>
-        <span class="sz">308 KB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<h3><span class="n">05</span>امتحانات</h3>
-<p class="ghint">ميد تيرمات سنين فاتت، بعضها بالإجابات.</p>
-<h3><span class="n">06</span>الخلاصات</h3>
-<p class="ghint">ملخص المحاضرات والشابترات: العربي فوق والإنجليزي تحته.</p>
-<div class="free">
-      <a class="row" href="https://drive.google.com/file/d/1M9o6pKBHBfIhJoLW0Crz4vulpDIWou6W/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 04 — Kholast El Kholasa.pdf</span>
-        <span class="sz">3.8 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="free">
-      <a class="row" href="https://drive.google.com/file/d/10LTvsVWRDJs6FxBPSnyTkU11kv0G1dye/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 05 — Kholast El Kholasa.pdf</span>
-        <span class="sz">3.2 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="free">
-      <a class="row" href="https://drive.google.com/file/d/1jBGKqowwadPnhEtPj0yulE976fuNQg9v/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 03 — Kholast El Kholasa.pdf</span>
-        <span class="sz">3.0 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="free">
-      <a class="row" href="https://drive.google.com/file/d/1Z6o-V4i5bj_1DvWkCo3Gg1Bj2L-gn1vF/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 02 — Kholast El Kholasa.pdf</span>
-        <span class="sz">3.4 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
-<div class="free">
-      <a class="row" href="https://drive.google.com/file/d/1mnYNLB1KVFcjoSqswylKLnBx7Jbu7FXP/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
-        <span class="ic" style="color:#e8c9a0">▤</span>
-        <span class="nm">Lecture 01 — Kholast El Kholasa.pdf</span>
-        <span class="sz">1.8 MB</span>
-        <span class="tg">PDF</span>
-      </a>
-
-</div>
+<div class="sech"><span class="n">٢</span><h2>اللي هنسلمه</h2></div>
+<p class="secsub">الحاجات اللي احنا عملناها بإيدينا وبنسلّمها فعلاً — كل واحدة وشرحها تحتها.</p>
+<a class="del" href="https://drive.google.com/file/d/1bFxhvioq9fty7NyksleBK4zovh9ypwGL/view" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>ملف الـ ١٣ Task النهائي</b><i>ده اللي بيتسلّم يوم العملي: الـ ١٣ تاسك كلهم في ملف واحد، وأسماء التيم في الآخر.</i></span><span class="dg">PDF</span></a>
+<a class="del" href="https://drive.google.com/file/d/1-xLgwt5LCVnFjaTlgcw7mjwlPMoPNCQl/view" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>سلايدات العرض</b><i>العرض اللي بيشرح الشغل باختصار — لو الدكتور طلبت عرض في العملي.</i></span><span class="dg">PDF</span></a>
+<a class="del" href="https://drive.google.com/file/d/1sg5QhAnZVqi4POsMNkATTb1bnHEfBZkm/view" target="_blank" rel="noopener"><span class="di">&#9636;</span><span class="dt"><b>الـ Tasks الأصلية من الدكتور</b><i>الملف اللي نزل فيه تعليمات كل Task. مش بنسلّمه — ده المرجع لو حد سأل عن المطلوب بالظبط.</i></span><span class="dg">مرجع</span></a>
 </div>
 
 <div class="sec">
-<div class="sech"><span class="n">٣</span><h2>التقسيم على التيم</h2></div>
-<p class="secsub">مين مسؤول عن إيه.</p>
-<div class="wait">التقسيم النهائي لسه بيتحدد مع التيم. القاعدة من الدكتور واضحة: التيم بحد أقصى ٧، وكل واحد يمسك <b>شابتر</b> كامل. أول ما تتقسم، التقسيم هيتكتب هنا.</div>
+<div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
+<p class="secsub">التيم ٤ أفراد والـ ١٣ Task اتقسمت كده. الشباتر نفسها (٧ شباتر) لسه بتتقسم عليهم — الجزء ده هيتكتب هنا أول ما يتحدد.</p>
+<div class="card">
+<div class="who"><span class="nm"><b>يوسف بغدادي</b></span><span class="files">Task 1 · 5 · 7</span></div>
+<div class="who"><span class="nm"><b>يوسف حسانين</b></span><span class="files">Task 2 · 8 · 11</span></div>
+<div class="who"><span class="nm"><b>يوسف أ</b></span><span class="files">Task 3 · 9 · 10</span></div>
+<div class="who me"><span class="nm"><b>مازن</b></span><span class="files">Task 4 · 12 · 13</span></div>
+<div class="who"><span class="nm"><b>الكل</b></span><span class="files">Task 6 + المراجعة النهائية</span></div>
+</div>
+<div class="own"><h4>انت ماسك <b>Task 4</b> و<b>Task 12</b> و<b>Task 13</b>، وشاركت في <b>Task 6</b> والمراجعة النهائية.</h4><ul><li><b>Task 4 — Process Methodology Selection</b>: اخترنا Agile، وليه مناسب للمطعم، وليه Waterfall مش مناسب، والمخاطر وحلولها.</li><li><b>Task 12 — Dynamic Testing</b>: الأربع مستويات (unit, integration, system, acceptance) وإزاي الـ test cases بتتنفّذ عليهم.</li><li><b>Task 13 — Identifying Testing Types</b>: functional و non-functional، و black-box و white-box، وفين كل نوع بيتطبق في قطمة.</li><li><b>Task 6 — Scrum</b>: مشترك بين الكل، والمراجعة النهائية للملف قبل التسليم.</li></ul></div>
 </div>
 
 <div class="sec">
-<div class="sech"><span class="n">٤</span><h2>انت مسؤول عن إيه</h2></div>
-<p class="secsub">الجزء بتاعك انت، واللي هتتسأل فيه.</p>
-<div class="own">
-<h4>انت مسؤول عن <b>شابتر</b> كامل من الشباتر، وعن الـ Tasks اللي بتتطلب فيه.</h4>
-<ul>
-<li>الشابتر بتاعك لسه بيتحدد مع التيم — أول ما يتقسم اكتبه هنا.</li>
-<li>لازم تعرف <b>ليه</b> الفريق اختار <b>Generic</b> ولا <b>Customized</b> في التاسكات، مش بس إنه اختار.</li>
-<li>لازم تعرف تعمل الـ Tasks على <b>Jira</b> و<b>Trello</b> بإيدك، مش بس تشوفها.</li>
-</ul>
-<h4 style="margin-top:18px">الأسئلة اللي متوقعة في المناقشة</h4><ul>
-<li>إيه الفرق بين <b>Generic</b> و<b>Customized</b> في الـ software process، وليه اخترتوا واحد منهم؟</li>
-<li>إيه اللي في شابترك بالظبط، وإيه أهم حاجة فيه؟</li>
-<li>إزاي الـ <b>requirements</b> بتتحول لـ tasks على Jira؟</li>
-<li>السؤال الشفوي بيبقى من نفس شابترك — فمتذاكرش شابتر حد تاني وتنسى شابترك.</li>
-</ul></div>
+<div class="sech"><span class="n">٤</span><h2>أسئلة المناقشة</h2></div>
+<p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
+<div class="qa"><div class="q">ليه Agile مش Waterfall؟</div><div class="a"><span>تقولها كده: </span>لأن المطعم بيتغير بسرعة: المنيو والأسعار والعروض. Waterfall بيثبّت المتطلبات من الأول وده مش مناسب هنا. Agile بيقسم الشغل sprints كل واحد أسبوعين، وكل sprint بيطلع حاجة شغالة صاحب المطعم يشوفها ويعلّق عليها.</div></div>
+<div class="qa"><div class="q">إيه مخاطر Agile وإزاي حليتوها؟</div><div class="a"><span>تقولها كده: </span>أربع حاجات: scope creep — بنحلها بـ backlog مرتب والـ sprint بيتقفل أول ما يبدأ. ضعف التوثيق — كل sprint فيه note قصير وtest cases. الاعتماد على العميل — review ثابت ٣٠ دقيقة وفي بديل لو مش موجود. صعوبة توقع التاريخ — بنحسب الـ velocity من أول sprintين.</div></div>
+<div class="qa"><div class="q">يعني إيه Dynamic Testing؟</div><div class="a"><span>تقولها كده: </span>إننا نشغّل النظام ببيانات حقيقية على أربع مستويات: unit للدوال، integration لترابط الأجزاء، system للنظام كله، وacceptance مع صاحب المطعم.</div></div>
+<div class="qa"><div class="q">إيه الفرق بين black-box و white-box؟</div><div class="a"><span>تقولها كده: </span>black-box: بندخل من الشاشة ونقارن النتيجة بالمتوقع من غير ما نبص على الكود. white-box: بنختبر الدوال نفسها وكل branch فيها.</div></div>
+<div class="qa"><div class="q">إيه الـ Definition of Done عندكم؟</div><div class="a"><span>تقولها كده: </span>الكارت خلص لما يبقى اتعمل، وراجعه عضو تاني، واتنفّذ عليه الـ test case بتاعه.</div></div>
+<div class="qa"><div class="q">لو سألتك انت عملت إيه في التيم؟</div><div class="a"><span>تقولها كده: </span>أنا ماسك Task 4 و12 و13: اختيار الـ process وليه، والـ dynamic testing بمستوياته، وأنواع الـ testing وفين كل نوع بيتطبق. وشاركت في Task 6 بتاع Scrum والمراجعة النهائية للملف.</div></div>
 </div>
 
-<p class="note">كل الملفات على Google Drive وبتفتح في تاب جديد. الأسماء زي ما هي على الدرايف بالظبط، علشان تلاقي أي حاجة بسهولة.</p>
+<p class="note">اللينكات بتفتح على Google Drive أو على الموقع في تاب جديد.</p>
 </div></body></html>
