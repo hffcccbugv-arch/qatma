@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هياكل البيانات | قطمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1727;color:#f4ecdd;font-family:'Cairo',sans-serif;padding:44px 20px 90px;
+background-image:radial-gradient(circle at 20% 0%,#2a3f5f55,transparent 45%)}
+.wrap{max-width:940px;margin:0 auto}
+a{color:inherit}
+h1{font-size:33px;margin-bottom:8px;line-height:1.35}
+.en{color:#8d8172;font-size:15px;direction:ltr;margin-bottom:22px}
+.lead{color:#c3b4a0;font-size:16.5px;line-height:2;margin-bottom:28px}
+.back{display:inline-block;color:#e8c9a0;font-size:14px;text-decoration:none;margin-bottom:26px}
+.back:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.chip{background:#16233a;border:1px solid #26374f;border-radius:10px;padding:7px 13px;font-size:13.5px;color:#c3b4a0}
+.chip b{color:#f4ecdd;font-weight:600}
+h2{font-size:20px;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+h2 .n{width:26px;height:26px;border-radius:50%;background:#96394f;font-size:13px;display:flex;
+align-items:center;justify-content:center;flex:0 0 26px}
+.ghint{color:#8d8172;font-size:13.5px;margin:0 0 14px 36px}
+.fold{border:1px solid #22324a;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#111d2f}
+.fhead{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#16233a;font-size:15px;
+text-decoration:none}
+.fhead:hover{background:#1b2a45}
+.fhead .nm{flex:1}
+.fhead .ct{color:#8d8172;font-size:12.5px}
+.row{display:flex;align-items:center;gap:11px;padding:9px 14px;border-top:1px solid #1b2942;
+text-decoration:none;font-size:14.5px}
+.row:hover{background:#182742}
+.row .ic{width:26px;text-align:center;font-size:13px;flex:0 0 26px;opacity:.95}
+.row .nm{flex:1;line-height:1.6}
+.row .sz{color:#8d8172;font-size:12.5px;white-space:nowrap;direction:ltr}
+.row .tg{color:#8d8172;font-size:11.5px;border:1px solid #2a3a52;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.free{background:#111d2f;border:1px solid #22324a;border-radius:12px;padding:4px 0}
+.note{margin-top:36px;color:#7d7263;font-size:13px;line-height:1.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card{background:#16233a;border:1px solid #26374f;border-radius:14px;padding:18px;text-decoration:none;
+display:block;transition:border-color .15s,background .15s}
+.card:hover{border-color:#96394f;background:#1b2a45}
+.card .num{width:34px;height:34px;border-radius:50%;background:#96394f;display:flex;align-items:center;
+justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.card b{display:block;font-size:18px;margin-bottom:3px}
+.card i{font-style:normal;color:#8d8172;font-size:13px;direction:ltr;display:block}
+.card .st{margin-top:12px;font-size:12.5px;color:#c3b4a0}
+.card.soon{opacity:.72}
+.card.soon .num{background:#3a4a63}
+.badge{display:inline-block;background:#1f3b2e;color:#8fd6a8;border-radius:6px;padding:2px 8px;font-size:11.5px}
+.badge.wait{background:#3a3325;color:#e0c58a}
+</style>
+</head>
+<body><div class="wrap">
+<a class="back" href="index.html">← كل المواد</a>
+<h1>هياكل البيانات</h1>
+<p class="en">Data Structures</p>
+<p class="lead">كورس Data Structures. من الـarrays والـlinked lists لحد الـstack والـqueue والأشجار. ٦ محاضرات، ٤ سكاشن بكود C++ جاهز، الواجب الأول، ميد تيرمات من ٢٠٢٠ لـ٢٠٢٦ بعضها بالإجابات، الكتاب والكتاب الإضافي، وخلاصة الشابترات.</p>
+<div class="chips">
+<span class="chip"><b>28</b> ملف</span>
+<span class="chip"><b>19</b> PDF</span>
+<span class="chip"><b>3</b> فيديو</span>
+</div>
+<h2><span class="n">01</span>المحاضرات</h2>
+<p class="ghint">سلايدات المحاضرات زي ما نزلت على الدرايف.</p>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1X-ED215ki9fbY7NXNCM7tx2HIRoVCkIv?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 06</span><span class="ct">1 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/19NHcR26LP5p7RuoEcxGZff23CuhMDYGY/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 06 — Chapter 05.pdf</span>
+        <span class="sz">968 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1-467UqkzlFJigJs0R7PEGpusjHdV9ybx?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 05</span><span class="ct">1 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/17P1qlskkS0Y6bP2Rr-c8Sa9xWYnJ4aUV/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 05 — Chapter 04.pdf</span>
+        <span class="sz">946 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1hpekyU_1VYnHG99hMpTT4HO2tx4itTwO?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 04</span><span class="ct">1 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1Db4NryAJLNw-GzstZ-OdGGKhbR_odDYA/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 04 — Chapter 03 — Part 03.pdf</span>
+        <span class="sz">658 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1oR7vaul3ZLjsz20EH5eGiuFNfjk4sUUr?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 03</span><span class="ct">1 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/14x7rRNpH_GhkreJIVmLmSMKTD3lvgNkM/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 03 — Chapter 03 — Part 02.pdf</span>
+        <span class="sz">817 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1ntJNOSJxL6vizZTGFVvNo3Cfx80Ji9UP?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 02</span><span class="ct">3 ملف</span></a>
+      <a class="row" href="https://drive.google.com/drive/folders/1rGmnTrFA10hHUnPJVWuEPPccyZnX3pJF?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▸</span>
+        <span class="nm">📚 NotebookLM • Learning Materials</span>
+        <span class="sz"></span>
+        <span class="tg">فولدر</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1-r3syoAx4BnWqQ3YDW_KBpdLQq4S2xBY/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 02 — Chapter 03 — Part 01.pdf</span>
+        <span class="sz">489 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1q5ydcSbcHqGrFWbgs0xcyR8vXp0qwg_v/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 02 — Chapter 02.pdf</span>
+        <span class="sz">168 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1PWtIYu4bck3RQ9NZIj65MmlM7uRkVU3X?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lecture 01</span><span class="ct">2 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1lzmjyhbUHFhkwqZwl2JKiYoG-UizVGkH/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Lecture 01 — Chapter 01.pdf</span>
+        <span class="sz">1.0 MB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/drive/folders/18giQQSIRexD637-GEvoNAvywNVE8_Rf-?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▸</span>
+        <span class="nm">📚 NotebookLM • Learning Materials</span>
+        <span class="sz"></span>
+        <span class="tg">فولدر</span>
+      </a>
+
+</div>
+<h2><span class="n">02</span>السكاشن</h2>
+<p class="ghint">ريكوردينج السكشن مع ملفات الكود اللي اتكتبت فيه.</p>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1gxUPNiPlLEcUv-ouX-LlH9GbYkvQeyOU?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 04</span><span class="ct">2 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1FtEBC-myFk75-wdOsHAWOyz-0zBHwm-k/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#9fd8a0">{ }</span>
+        <span class="nm">Lab 04 — Stack.txt</span>
+        <span class="sz">1 KB</span>
+        <span class="tg">كود</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1GQn8nQE9PfuFYc5YWyfZ4KjBECz3ZGGH/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#d0687f">▶</span>
+        <span class="nm">Lab 04 — Recording.mp4</span>
+        <span class="sz">245.3 MB</span>
+        <span class="tg">فيديو</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1bSitJJQjwO96-GhC8SzTthm36pRTyAJL?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 03</span><span class="ct">2 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1zztAcfkn_PgYY7glBS6Jc6y5KXM68d4t/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#d0687f">▶</span>
+        <span class="nm">Lab 03 — Recording.mp4</span>
+        <span class="sz">188.4 MB</span>
+        <span class="tg">فيديو</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/164j5Nn_Tbef8YaqHHfdYcBUWDNJgrH16/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#9fd8a0">{ }</span>
+        <span class="nm">Lab 03 — Circular List.txt</span>
+        <span class="sz">2 KB</span>
+        <span class="tg">كود</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1T_0ZctjwCbA4holqrXS5DDbiIeRt2vBq?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 02</span><span class="ct">2 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1RtZoLrUVonxW-kZvXiLVxIq7kOO-6Gi2/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#9fd8a0">{ }</span>
+        <span class="nm">Lab 02 — Single List.txt</span>
+        <span class="sz">2 KB</span>
+        <span class="tg">كود</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1wTJwBpNkSJs5SwPcp4Os6cUike8nzhee/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#d0687f">▶</span>
+        <span class="nm">Lab 02 — Recording.mp4</span>
+        <span class="sz">303.7 MB</span>
+        <span class="tg">فيديو</span>
+      </a>
+
+</div>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1pfcIj5BUm0YrMkesCmyCdO2YHTWSd3Gn?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Lab 01</span><span class="ct">1 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1FcONkCdGtIHtq0YX-QoGN9EMtGjjNWzO/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#9fd8a0">{ }</span>
+        <span class="nm">Lab 01.txt</span>
+        <span class="sz">2 KB</span>
+        <span class="tg">كود</span>
+      </a>
+
+</div>
+<h2><span class="n">03</span>الواجبات</h2>
+<p class="ghint">الواجبات المطلوبة وملفات الحل.</p>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1ebpDvytQ2OeRom9uhPEK_uOe0sGbpjZ6?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Assignment 01</span><span class="ct">1 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/19MIo-1Meuqts9HI5Wv9ijJL3aXR2y4tF/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Assignment 01.pdf</span>
+        <span class="sz">169 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<h2><span class="n">04</span>كتب ومراجع</h2>
+<p class="ghint">الكتاب الأساسي والوركبوك وأسئلة محلولة.</p>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1ukw6jfByJBoT22XLRez4aNWHmqJLP3Lx?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">Books</span><span class="ct">2 ملف</span></a>
+      <a class="row" href="https://drive.google.com/file/d/1mdBdr7ZlRCgI28zevvtS6bNXuezHZaix/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Main Book.pdf</span>
+        <span class="sz">7.7 MB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1y0VD0S8BTOD1by7v35cvocLvKv52h8v1/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Extra Book.pdf</span>
+        <span class="sz">13.4 MB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<h2><span class="n">05</span>امتحانات</h2>
+<p class="ghint">ميد تيرمات سنين فاتت، بعضها بالإجابات.</p>
+<div class="fold">
+<a class="fhead" href="https://drive.google.com/drive/folders/1eYp9FoDHHY69Ybu5NUbKRcVEDa9LOmOJ?authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener"><span class="ic" style="color:#e8c9a0">▸</span><span class="nm">01 — Mid Term</span><span class="ct">8 ملف</span></a>
+      <a class="row" href="https://docs.google.com/document/d/1vh_da40eqfWT-Ko95nzrOz_-1GlL_R8z/edit?usp=drivesdk&amp;ouid=101551491293546083864&amp;rtpof=true&amp;sd=true&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#c8b6a0">¶</span>
+        <span class="nm">DS_mid exam_SWE_answer.docx</span>
+        <span class="sz">85 KB</span>
+        <span class="tg">مستند</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1lMiFhbaDvVihgtLUfjUEQzGKPQlVPnlf/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS Mid-term 2020-2021 +Answers.pdf</span>
+        <span class="sz">717 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1JI32RxG_qTt-uzCXGUR0ioYd9qtExLd_/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS Mid-term 2024-2025.pdf</span>
+        <span class="sz">755 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/13VH2FL-Eie80xrVgs60066_StIYE0E2r/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS SE Mid-term 2025-2026 +Answers.pdf</span>
+        <span class="sz">465 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1ePHeSvk-4HIPGtv8JUIEYnYbHjPotXqP/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS Mid-term 2023-2024 +Answers.pdf</span>
+        <span class="sz">864 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1rlSMfjYUFxxvHFdW93jnK8aa6OYZ28ko/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS Mid-term 2025-2026 +Answers.pdf</span>
+        <span class="sz">2.1 MB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/1jjrgpwlpY-y0-kAGuux230Bo4Zad5ABk/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS Mid-term 2021-2022 +Answers.pdf</span>
+        <span class="sz">868 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+      <a class="row" href="https://drive.google.com/file/d/13B0Ss4Up7H8T4LdRsa6heBQeVbp0AlJG/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">DS Mid-term 2022-2023 +Answers.pdf</span>
+        <span class="sz">484 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<h2><span class="n">06</span>الخلاصات</h2>
+<p class="ghint">ملخص المحاضرات والشابترات: العربي فوق والإنجليزي تحته.</p>
+<div class="free">
+      <a class="row" href="https://drive.google.com/file/d/1SD6Jb_vkuze1OeGqR317HR2o-84Y5x41/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Linked Lists — Kholast El Kholasa.pdf</span>
+        <span class="sz">241 KB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<div class="free">
+      <a class="row" href="https://docs.google.com/document/d/1laUoEbEGMnDEpvdPsINnZZipHPv460kR/edit?usp=drivesdk&amp;ouid=101551491293546083864&amp;rtpof=true&amp;sd=true&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#9fd8a0">{ }</span>
+        <span class="nm">Linked Lists — Kholast El Kholasa.md</span>
+        <span class="sz">21 KB</span>
+        <span class="tg">كود</span>
+      </a>
+
+</div>
+<div class="free">
+      <a class="row" href="https://drive.google.com/file/d/1WpdYxcxohSWhLTz1bfxiNt5rhgzgzG9T/view?usp=drivesdk&amp;authuser=hffcccbugv%40gmail.com" target="_blank" rel="noopener">
+        <span class="ic" style="color:#e8c9a0">▤</span>
+        <span class="nm">Chapter 01 &amp; 02 — Kholast El Kholasa.pdf</span>
+        <span class="sz">6.0 MB</span>
+        <span class="tg">PDF</span>
+      </a>
+
+</div>
+<p class="note">كل الملفات على Google Drive وبتفتح في تاب جديد. الأسماء زي ما هي على الدرايف بالظبط، علشان تلاقي أي حاجة بسهولة.</p>
+</div></body></html>
