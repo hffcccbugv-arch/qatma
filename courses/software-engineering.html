@@ -51,6 +51,15 @@ white-space:nowrap;flex:0 0 auto;margin-top:3px}
 .own li{position:relative;padding-right:20px;margin-bottom:9px;font-size:15px;line-height:1.9;color:#c9bca8}
 .own li:before{content:'\2190';position:absolute;right:0;color:#9fd8a0}
 .qa{border-right:3px solid #96394f;padding-right:14px;margin-bottom:20px}
+.chap{background:#111d2f;border:1px solid #2c4a35;border-radius:14px;padding:20px 22px;margin-top:16px}
+.chap h4{font-size:17px;color:#9fd8a0;margin-bottom:4px}
+.chap .cn{color:#8d8172;font-size:13px;margin-bottom:16px}
+.chap h5{font-size:15px;color:#e8c9a0;margin:18px 0 8px}
+.chap p{font-size:15px;line-height:2.05;color:#ddd0bd;margin-bottom:8px}
+.chap b{color:#fff;font-weight:600}
+.chap ul{list-style:none;margin:4px 0 0}
+.chap li{position:relative;padding-right:18px;margin-bottom:10px;font-size:15px;line-height:1.95;color:#c9bca8}
+.chap li:before{content:'2';position:absolute;right:0;color:#9fd8a0}
 .qa:last-child{margin-bottom:0}
 .q{font-size:15.5px;font-weight:600;margin-bottom:6px;line-height:1.8}
 .a{font-size:15px;color:#b9aa96;line-height:2}
@@ -95,7 +104,7 @@ justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
 
 <div class="sec">
 <div class="sech"><span class="n">٣</span><h2>التقسيم / انت مسؤول عن إيه</h2></div>
-<p class="secsub">التيم ٤ أفراد والـ ١٣ Task اتقسمت كده. الشباتر نفسها (٧ شباتر) لسه بتتقسم عليهم — الجزء ده هيتكتب هنا أول ما يتحدد.</p>
+<p class="secsub">التيم ٤ أفراد، والـ ١٣ Task اتقسمت كده. وشابتر مازن هو <b>Task 4</b> — Process Methodology Selection.</p>
 <div class="card">
 <div class="who"><span class="nm"><b>يوسف بغدادي</b></span><span class="files">Task 1 · 5 · 7</span></div>
 <div class="who"><span class="nm"><b>يوسف حسانين</b></span><span class="files">Task 2 · 8 · 11</span></div>
@@ -103,7 +112,27 @@ justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
 <div class="who me"><span class="nm"><b>مازن</b></span><span class="files">Task 4 · 12 · 13</span></div>
 <div class="who"><span class="nm"><b>الكل</b></span><span class="files">Task 6 + المراجعة النهائية</span></div>
 </div>
-<div class="own"><h4>انت ماسك <b>Task 4</b> و<b>Task 12</b> و<b>Task 13</b>، وشاركت في <b>Task 6</b> والمراجعة النهائية.</h4><ul><li><b>Task 4 — Process Methodology Selection</b>: اخترنا Agile، وليه مناسب للمطعم، وليه Waterfall مش مناسب، والمخاطر وحلولها.</li><li><b>Task 12 — Dynamic Testing</b>: الأربع مستويات (unit, integration, system, acceptance) وإزاي الـ test cases بتتنفّذ عليهم.</li><li><b>Task 13 — Identifying Testing Types</b>: functional و non-functional، و black-box و white-box، وفين كل نوع بيتطبق في قطمة.</li><li><b>Task 6 — Scrum</b>: مشترك بين الكل، والمراجعة النهائية للملف قبل التسليم.</li></ul></div>
+<div class="own"><h4>انت ماسك <b>Task 4</b> (وده <b>شابترك</b> في المناقشة) و<b>Task 12</b> و<b>Task 13</b>، وشاركت في <b>Task 6</b> والمراجعة النهائية.</h4><ul><li><b>Task 4 — Process Methodology Selection</b>: شابترك. Agile وليه، والمخاطر الأربعة وحلولها، وإزاي الـ sprint بيمشي (الشرح كامل تحت).</li><li><b>Task 12 — Dynamic Testing</b>: الأربع مستويات (unit, integration, system, acceptance) وإزاي الـ test cases بتتنفّذ عليهم.</li><li><b>Task 13 — Identifying Testing Types</b>: functional و non-functional، و black-box و white-box، وفين كل نوع بيتطبق في قطمة.</li><li><b>Task 6 — Scrum</b>: مشترك بين الكل، والمراجعة النهائية للملف قبل التسليم.</li></ul></div>
+<div class="chap">
+<h4>شابترك: Task 4 &mdash; Process Methodology Selection</h4>
+<p class="cn">ده اللي هتقوله في المناقشة عن شابترك. اقراه مرة واحدة قبل العملي.</p>
+
+<h5>ليه Agile مش Waterfall في قطمة</h5>
+<p>قطمة مطعم، والمطعم بيتغيّر أسرع من أي خطة: المنيو بيتغيّر مع الموسم ومع اللي المورد بيجيبه، والأسعار بتتحرك، والعروض بتتقرر قبلها بأيام، وطرق الدفع نفسها بتتغيّر في سنة. لو ثبّتنا المتطلبات من الأول (Waterfall) هنطلع نظام بيوصف المطعم يوم ما وقّعنا الورق، مش يوم ما النظام هينزل.</p>
+<p>Agile بيقسم الشغل sprints كل واحد أسبوعين، وكل sprint بيطلع حتة شغالة صاحب المطعم يفتحها ويجربها: الأول المنيو والأقسام، بعدين الأوردر، بعدين شاشة المطبخ، بعدين التقارير. وأي تغيير جديد يخش الـ sprint اللي بعده بتكلفة صغيرة.</p>
+<p><b>وليه Waterfall مش مناسب:</b> Waterfall بينفع لو المتطلبات ثابتة ومفهومة ومش هتتغير &mdash; وتلاتتهم مش موجودين هنا. صاحب المطعم بيغيّر رأيه أول ما يشوف شاشة، والعمال بيكتشفوا إنهم محتاجين حالة أوردر تانية، وأسئلة زي «إزاي نعرض صنف خلص» محدش يعرف يجاوبها على الورق. في Waterfall الاكتشاف ده بييجي بعد ما التصميم اتوافق عليه، والتغيير بيبقى إعادة كتابة. في Agile بييجي في الـ sprint review والتغيير رخيص.</p>
+
+<h5>المخاطر الأربعة وإزاي بنتحكم فيها</h5>
+<ul>
+<li><b>Scope creep</b> &mdash; كل فكرة جديدة بتبان رخيصة. التحكم: backlog واحد مرتبه صاحب المطعم، والـ sprint بيتقفل أول ما يبدأ، وأي فكرة جديدة تروح للـ backlog مش للـ sprint اللي شغال.</li>
+<li><b>توثيق ضعيف</b> &mdash; فرق Agile بتنسى تكتب. التحكم: كل sprint فيه note قصير بالمتطلبات وtest cases اللي اتبنت، وTrello هو السجل للي اتوافق عليه وامتى.</li>
+<li><b>الاعتماد على توفر العميل</b> &mdash; Agile محتاج صاحب المطعم في الـ review. التحكم: review ثابت ٣٠ دقيقة في آخر كل sprint، وبديل محدد (مدير الفرع) لو مش موجود.</li>
+<li><b>صعوبة توقع تاريخ النهاية</b> &mdash; التحكم: بنحسب الـ velocity من أول sprintين ونخطط باقي الشغل على أساسه، مش على تخمين من الأول.</li>
+</ul>
+
+<h5>الـ sprint بيمشي إزاي عملياً</h5>
+<p>sprint أسبوعين: <b>sprint planning</b> في الأول، <b>daily stand-up</b> قصير كل يوم، <b>sprint review</b> مع صاحب المطعم في الآخر، و<b>retrospective</b> بعدها. الـ backlog على <b>Trello</b>، وكل كارت عليه اسم صاحبه وchecklist، عشان تقسيم الشغل يبان للتيم كله في أي وقت. والـ <b>Definition of Done</b> للكارت: اتعمل، وراجعه عضو تاني، واتنفّذ عليه الـ test case بتاعه.</p>
+</div>
 </div>
 
 <div class="sec">
@@ -111,9 +140,9 @@ justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
 <p class="secsub">دي اللي متوقع تتسأل فيها، وكل سؤال تحته إجابة تقدر تقولها بصوتك.</p>
 <div class="qa"><div class="q">ليه Agile مش Waterfall؟</div><div class="a"><span>تقولها كده: </span>لأن المطعم بيتغير بسرعة: المنيو والأسعار والعروض. Waterfall بيثبّت المتطلبات من الأول وده مش مناسب هنا. Agile بيقسم الشغل sprints كل واحد أسبوعين، وكل sprint بيطلع حاجة شغالة صاحب المطعم يشوفها ويعلّق عليها.</div></div>
 <div class="qa"><div class="q">إيه مخاطر Agile وإزاي حليتوها؟</div><div class="a"><span>تقولها كده: </span>أربع حاجات: scope creep — بنحلها بـ backlog مرتب والـ sprint بيتقفل أول ما يبدأ. ضعف التوثيق — كل sprint فيه note قصير وtest cases. الاعتماد على العميل — review ثابت ٣٠ دقيقة وفي بديل لو مش موجود. صعوبة توقع التاريخ — بنحسب الـ velocity من أول sprintين.</div></div>
+<div class="qa"><div class="q">الـ sprint بيمشي إزاي عندكم، وإيه الـ Definition of Done؟</div><div class="a"><span>تقولها كده: </span>sprint أسبوعين: planning في الأول، daily stand-up قصير، review مع صاحب المطعم، وretrospective في الآخر. الـ backlog على Trello وكل كارت عليه اسم صاحبه وchecklist. والكارت خلص لما يبقى اتعمل، وراجعه عضو تاني، واتنفّذ عليه الـ test case بتاعه.</div></div>
 <div class="qa"><div class="q">يعني إيه Dynamic Testing؟</div><div class="a"><span>تقولها كده: </span>إننا نشغّل النظام ببيانات حقيقية على أربع مستويات: unit للدوال، integration لترابط الأجزاء، system للنظام كله، وacceptance مع صاحب المطعم.</div></div>
 <div class="qa"><div class="q">إيه الفرق بين black-box و white-box؟</div><div class="a"><span>تقولها كده: </span>black-box: بندخل من الشاشة ونقارن النتيجة بالمتوقع من غير ما نبص على الكود. white-box: بنختبر الدوال نفسها وكل branch فيها.</div></div>
-<div class="qa"><div class="q">إيه الـ Definition of Done عندكم؟</div><div class="a"><span>تقولها كده: </span>الكارت خلص لما يبقى اتعمل، وراجعه عضو تاني، واتنفّذ عليه الـ test case بتاعه.</div></div>
 <div class="qa"><div class="q">لو سألتك انت عملت إيه في التيم؟</div><div class="a"><span>تقولها كده: </span>أنا ماسك Task 4 و12 و13: اختيار الـ process وليه، والـ dynamic testing بمستوياته، وأنواع الـ testing وفين كل نوع بيتطبق. وشاركت في Task 6 بتاع Scrum والمراجعة النهائية للملف.</div></div>
 </div>
 
