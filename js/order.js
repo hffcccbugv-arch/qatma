@@ -330,7 +330,7 @@ document.getElementById('checkoutForm').addEventListener('submit', function (eve
     message += 'ملاحظات: ' + data.get('notes') + '\n';
   }
 
-  window.open('https://wa.me/201270781980?text=' + encodeURIComponent(message), '_blank');
+  window.open('https://wa.me/201000000000?text=' + encodeURIComponent(message), '_blank');
 
   document.getElementById('checkoutFeedback').innerHTML =
     '<b>شكرًا يا ' + data.get('name') + '!</b><br>طلبك جاهز تبعته على واتساب.';

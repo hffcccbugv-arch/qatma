@@ -21,7 +21,7 @@ form.addEventListener('submit', function (event) {
   message += 'الوقت: ' + data.get('time') + '\n';
   message += 'عدد الأفراد: ' + data.get('guests');
 
-  window.open('https://wa.me/201270781980?text=' + encodeURIComponent(message), '_blank');
+  window.open('https://wa.me/201000000000?text=' + encodeURIComponent(message), '_blank');
 
   feedback.textContent = 'شكرًا يا ' + data.get('name') + '! حجزك جاهز تبعته على واتساب.';
 
