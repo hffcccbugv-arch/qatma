@@ -25,6 +25,7 @@
 
   function setText(node, text) {
     if (!node || !text) return;
+    if (!/\d+(?:\.\d+)?\s*دقيقة/.test(node.textContent)) return;
     node.textContent = node.textContent.replace(/\d+(?:\.\d+)?\s*دقيقة/, text);
   }
 
@@ -40,9 +41,9 @@
     })).then(function (durations) {
       links.forEach(function (link, i) {
         var t = fmt(durations[i]);
-        setText(targetOf(link), t);
         var slot = link.querySelector('.vdur');
-        if (slot && t) slot.textContent = t;
+        if (slot && t) { slot.textContent = t; return; }
+        setText(targetOf(link), t);
       });
       totals(links, durations);
     });
