@@ -2,16 +2,5 @@
    File: css/contact.css
    Owner: Youssef B + Omar B / يوسف ب + عمر ب
    ----------------------------------------------------------
-   The feedback page: the two cards sit side by side on a
-   desktop and stack on a smaller screen.
+   The feedback page: the complaints card.
    ========================================================== */
-
-@media (max-width: 900px) {
-  .feedback-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.rating-hint {
-  margin-top: 4px;
-}
