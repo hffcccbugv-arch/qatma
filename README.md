@@ -10,17 +10,22 @@ Double click `index.html`, or open the folder in VS Code and use Live Server.
 
 | Page | Owner | Files |
 |---|---|---|
-| Home | يوسف أ | `index.html` · `css/home.css` · `js/home.js` |
-| Menu (flip book) | مازن | `menu.html` · `css/menu.css` · `js/menu.js` · `menu-pages/` |
-| Order online | زياد | `order.html` · `css/order.css` · `js/order.js` |
-| Our story + reservations | عمر أ | `about.html` · `css/about.css` · `js/about.js` |
-| Contact & feedback | يوسف ب + عمر ب | `contact.html` · `css/contact.css` · `js/contact.js` |
+| Home | يوسف أ | `index.html` · `css/home.css` |
+| Menu (flip book) | مازن | `menu.html` · `css/menu.css` · `menu-pages/` |
+| Order online | زياد | `order.html` · `css/order.css` |
+| Our story + reservations | عمر أ | `about.html` · `css/about.css` |
+| Contact & feedback | يوسف ب + عمر ب | `contact.html` · `css/contact.css` |
 
 `css/base.css` is the shared stylesheet (colours, fonts, header, footer, buttons, cards, bag drawer) — owner: مازن.
 
+`js/qatma.js` is the only JavaScript file in the site and every page loads it: the bag counter
+in the header, the mobile menu, the menu flip book, the reservation form (past-date check +
+WhatsApp message), the complaint form, and the whole order page (products, categories,
+quantities, bag, totals, checkout). Each part runs only when its elements are on the page.
+
 ## How it works
 
-- Five HTML pages, each with its own CSS and JS file, plus one shared stylesheet.
+- Five HTML pages, one shared stylesheet (`css/base.css`), one CSS file per page, and one script for the whole site (`js/qatma.js`).
 - The menu is a book: two pages side by side, with prev / next buttons and a page number.
 - The bag is saved in `localStorage` because the site is static (no server).
 - Orders and reservations open WhatsApp with a ready message (`wa.me`).
